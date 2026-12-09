@@ -1,0 +1,47 @@
+import QuantumAlgorithmResearch.Concepts.GraphDecomposition.BagDPBound
+import QuantumAlgorithmResearch.Concepts.GraphDecomposition.JoinCostBound
+import QuantumAlgorithmResearch.Concepts.GraphDecomposition.SignatureBound
+import QuantumAlgorithmResearch.Concepts.GraphDecomposition.UpperBoundLaw
+
+/-!
+# Axiom audit of the retained graph-decomposition source declarations
+
+All 33 explicitly named graph-decomposition theorems are audited. The
+repository's compile-time audit additionally checks every library theorem
+against `{propext, Classical.choice, Quot.sound}`. The audit covers upper bounds
+and concrete instances.
+-/
+
+#print axioms CircuitSimulationCostFrontier.stepCost_le
+#print axioms CircuitSimulationCostFrontier.totalCost_le
+#print axioms CircuitSimulationCostFrontier.demoIntroduce_bound
+#print axioms CircuitSimulationCostFrontier.demoIntroduce_cost
+#print axioms CircuitSimulationCostFrontier.demoJoin_bound
+#print axioms CircuitSimulationCostFrontier.demoJoin_cost
+#print axioms CircuitSimulationCostFrontier.tableSize_le
+#print axioms CircuitSimulationCostFrontier.joinCost_le
+#print axioms CircuitSimulationCostFrontier.joinCost_le_leaf
+#print axioms CircuitSimulationCostFrontier.natCard_range_mulVecLin
+#print axioms CircuitSimulationCostFrontier.signature_card
+#print axioms CircuitSimulationCostFrontier.signature_card_le
+#print axioms CircuitSimulationCostFrontier.X3_rank_le_three
+#print axioms CircuitSimulationCostFrontier.X3_signatureFinset_card
+#print axioms CircuitSimulationCostFrontier.X3_signature_bound
+#print axioms CircuitSimulationCostFrontier.fullSignature_card
+#print axioms CircuitSimulationCostFrontier.cutRank_le_fullRank
+#print axioms CircuitSimulationCostFrontier.X1_rank_le_one
+#print axioms CircuitSimulationCostFrontier.X1_signatureFinset_card
+#print axioms CircuitSimulationCostFrontier.X1_signature_bound
+#print axioms CircuitSimulationCostFrontier.cutRank_le_of_mem
+#print axioms CircuitSimulationCostFrontier.node_table_card_le
+#print axioms CircuitSimulationCostFrontier.tableEntries_le
+#print axioms CircuitSimulationCostFrontier.internalCount_succ_le_leafCard
+#print axioms CircuitSimulationCostFrontier.internalCount_le_leafCard
+#print axioms CircuitSimulationCostFrontier.total_table_le
+#print axioms CircuitSimulationCostFrontier.X06_rank_le_two
+#print axioms CircuitSimulationCostFrontier.demoTreeX3_count
+#print axioms CircuitSimulationCostFrontier.demoTreeX3_leaves
+#print axioms CircuitSimulationCostFrontier.demoTreeX3_cutRank
+#print axioms CircuitSimulationCostFrontier.demoTreeX3_disjoint
+#print axioms CircuitSimulationCostFrontier.X01_rank_le_two
+#print axioms CircuitSimulationCostFrontier.demoTreeX1_cutRank
