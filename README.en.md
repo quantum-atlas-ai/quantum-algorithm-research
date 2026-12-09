@@ -1,6 +1,6 @@
 # QuantumAlgorithmResearch
 
-Lean 4 formalization of the general quantum algorithm research line; the current contents cover quantum amplitude estimation and search. This repository is a public snapshot exported from the QuantumAtlas open-question research repository: it contains only Lean sources, strict consumers and a short formalization note — no question cards, research drafts or internal review records.
+Lean 4 formalization of the general quantum algorithm research line; the units cover quantum amplitude estimation and search, quantum linear-system solving, quantum signal processing, open-system and HAM-T simulation, graph queries and finite-field search. This repository is a public snapshot exported from the QuantumAtlas open-question research repository: it contains only Lean sources, strict consumers and a short formalization note — no question cards, research drafts or internal review records.
 
 - Package: `QuantumAlgorithmResearch`; test library: `QuantumAlgorithmResearchTests`.
 - Toolchain: `leanprover/lean4:v4.35.0`, `autoImplicit = false`.
@@ -9,7 +9,7 @@ Lean 4 formalization of the general quantum algorithm research line; the current
 
 ## Contents
 
-201 library modules and 107 strict consumers, organized by research unit:
+396 library modules and 144 strict consumers, organized by research unit:
 
 | Unit | Modules | Contents |
 | --- | ---: | --- |
@@ -21,6 +21,17 @@ Lean 4 formalization of the general quantum algorithm research line; the current
 | `HybridQueryCounting` | 1 | Finite-population block counting with bounded coherent query blocks (`FinitePopulationBlock`) |
 | `MarkedCollisionQuery` | 1 | Boundary certificates of the marked-collision gadget (`WitnessBoundary`); combinatorial identities and exact small-dimension certificates only, no query lower bound |
 | `WeldedTreePath` | 1 | Witness reconstruction on the welded-tree path (`Witness`) |
+| `ExplicitQLSQueryToGateGap` | 26 | Explicit high-precision linear-system solutions: query lower bounds from masked degrees, triangular block solutions and progress budgets on fixed-weight graphs; on the upper-bound side the word-level circuits and gate counts of batched lookup, Batcher sorting, prefix scans and paid scans, finite-precision phase readout, and the guarded error ledger of Richardson iteration |
+| `QlsParallelDepth` | 86 | Parallel query depth of high-precision quantum linear-system solving: the geometric compensating clock of a segmented history, Bell-bridge contraction, coefficient envelopes and tail bounds of the Fourier-filter LCU, the spectral frame of the masked point walk, ticket clocks and native rational weights, and gate accounting on the physical tape model |
+| `SumQLSMinimumEnergyLift` | 22 | Near-minimum-energy lifts of Sum-QLS right-hand sides: row-space projections and spectral-floor equivalences, regularized tail energy, the 3-CNF local Hamiltonian with its rectangular factor, fixed-gate decoding, and a uniform bounded-error decider on encoded inputs |
+| `SymmetricQSPNewton` | 1 | A restricted zero-initialized Newton family for symmetric QSP: the exact real rotation product, a sparse Jacobian candidate, scalar Newton contraction and a uniform residual bound |
+| `QuasistaticQSP` | 7 | First-order operator-robust QSP under quasi-static drift: the exact three-query replacement error, compilation of arbitrary odd phase tables with the physical pulse budget, the query-count congruence, and the three- and five-query optima |
+| `HamTExtension` | 11 | Periodic extension for standard HAM-T access: the Seeley extension operator, Fourier position probabilities on the period-two clock, and the half-open-grid Gram polynomials with the endpoint leverage product |
+| `LocalLindbladCircuits` | 1 | Finite time-ordered dilation of time-dependent local Lindblad dynamics: the population ledger and the cutoff constants |
+| `BooleanSemiringMatmul` | 1 | A relaxed one-singleton promise family for Boolean semiring matrix multiplication: the exact count of the gap between the strict and the relaxed query model |
+| `CouplingQsampleLifting` | 7 | qsample lifting of quantized couplings: a fixed-error counterexample for the reset and cyclic-shift family, the stationary-mass formula, and the necessary order of inverse-minimum-mass prefactors |
+| `SinglePairResistance` | 27 | Quantum queries for single-pair effective resistance on bounded-degree expanders: rank-one current witnesses, clipped diffusion, the spectral gap of the explicit MGG expanders, the word-query lower bound and the `13n`-scan upper bound |
+| `FiniteFieldZeroSum` | 6 | Finite-field vector zero-sum search: the problem model and threshold bounds, Olson's nonvanishing lemma and ideal-power filtration, EGZ block search, the recursion state machine and a computable selection rule |
 
 The scope of each unit and the boundaries that are not covered are in [docs/formalization.md](docs/formalization.md). `verification/QuantumAlgorithmResearchTests/` holds the strict consumers: independent modules that import the library interfaces and check public theorem types, definitional unfolding and small-instance conclusions. `AxiomAudit.lean` audits the axiom closure of every theorem in the library at compile time; only `propext`, `Classical.choice` and `Quot.sound` are allowed, and any other axiom fails the build.
 

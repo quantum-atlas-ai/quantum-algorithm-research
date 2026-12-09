@@ -1,11 +1,13 @@
 module
 
+import QuantumAlgorithmResearch.BooleanSemiringMatmul.PromiseFamily
 import QuantumAlgorithmResearch.HybridQueryCounting.FinitePopulationBlock
 import QuantumAlgorithmResearch.InverseFreeAmplitudeAmplification.BlockedRational
+import QuantumAlgorithmResearch.LocalLindbladCircuits.FiniteDilation
 import QuantumAlgorithmResearch.MarkedCollisionQuery.WitnessBoundary
 
 /-!
-# Consumers of finite certificates for three open questions
+# Consumers of finite certificates for five open questions
 
 The module checks the exported interfaces together, including reduction of the
 inverse-free amplifier's forward and readout counters in a downstream module.
@@ -42,4 +44,18 @@ example :
 
 example : 576 * 3 > 2 * 625 ∧ 369 * 3 < 2 * 625 :=
   ⟨uniformForward_beats_twoResets.1, uniformForward_beats_twoResets.2.2.2⟩
+end
+
+section
+open LocalLindbladCircuits
+
+example : fullPermanent = fullIdeal ∧ fullReused = fullIdeal + 1 :=
+  full_jump_population_ledger
+end
+
+section
+open BooleanSemiringMatmul
+
+example (f : (Fin 3 → Fin 2) → Fin 3) : Finset.card (successFinset 3 2 f) ≤ 8 :=
+  (elementDistinctness_n3_q2 f).1
 end

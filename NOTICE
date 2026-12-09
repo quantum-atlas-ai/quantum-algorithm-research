@@ -61,3 +61,34 @@ QuantumAmplitudeSearchTests to QuantumAlgorithmResearchTests, so that the packag
 name matches the repository now that further general quantum algorithm units
 are added. Module paths and namespace prefixes follow the same rename. The
 export record above describes the original export and keeps the former names.
+
+Second batch (2026-12-10): eleven general quantum algorithm units with 195
+library modules and 37 strict consumers were added from commit
+35f0d26d7a0f7f9a0ea94d0f6fc05e5c4bf98527 of the same source repository: ExplicitQLSQueryToGateGap, QlsParallelDepth,
+SumQLSMinimumEnergyLift, SymmetricQSPNewton, QuasistaticQSP, HamTExtension,
+LocalLindbladCircuits, BooleanSemiringMatmul, CouplingQsampleLifting,
+SinglePairResistance and FiniteFieldZeroSum. Changes:
+- the namespace prefix QatlibOpenQuestions.OpenQuestions and the former root
+  QuantumAlgorithmOpenQuestion.FiniteFieldZeroSum became QuantumAlgorithmResearch,
+  the former root Qatlib.CouplingQsampleLifting became
+  QuantumAlgorithmResearch.CouplingQsampleLifting, and QatlibOpenQuestionsTests
+  became QuantumAlgorithmResearchTests; module paths follow the same rule.
+  Namespaces that carry no shared prefix (ExplicitQLS, SumQLSSat, SumQLSRound2,
+  SumQLSRound3, QuasistaticQSP, HamTExtension, and the sub-namespaces declared
+  inside the units) keep their names;
+- the research-tracking line (oq_implements or oq_supports) was removed from
+  the module docstring of 177 library modules (177 lines);
+- comments in 11 modules were reworded so that they no longer
+  refer to the research cards, their identifiers or the research drafts of the
+  source repository; the wording changes are listed in the pull request;
+- the strict consumer ColdPursueCertificatesARegression.lean received the two
+  parts of this batch; its other two parts stay in the source repository, and
+  no statement was changed on either side.
+Outside comments, every exported file equals the source file after the
+module-path and namespace rename, byte for byte.
+SinglePairResistance/MGG/ keeps proofs adapted from the Apache-2.0 project
+girving/aks (commit c7fb62ed80a4a610f87f34db0082cadbd7c00c9f, directory
+AKS/MGG); their license text is kept at SinglePairResistance/MGG/LICENSE.
+After this batch the transitive Qatlib import closure of this repository has
+302 modules, all byte-identical between the two Qatlib revisions
+named above.

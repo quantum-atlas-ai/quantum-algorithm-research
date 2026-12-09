@@ -1,6 +1,6 @@
 # QuantumAlgorithmResearch
 
-通用量子算法研究主线的 Lean 4 形式化，当前收录量子振幅估计与搜索。本仓是从 QuantumAtlas 开放问题研究仓按主线抽出的公开快照：只含 Lean 源码、严格消费者与一份简要的形式化笔记，不含问题卡、研究稿或内部评审记录。
+通用量子算法研究主线的 Lean 4 形式化，单元覆盖量子振幅估计与搜索、量子线性系统求解、量子信号处理、开放系统与 HAM-T 模拟、图上查询和有限域搜索。本仓是从 QuantumAtlas 开放问题研究仓按主线抽出的公开快照：只含 Lean 源码、严格消费者与一份简要的形式化笔记，不含问题卡、研究稿或内部评审记录。
 
 - 包名：`QuantumAlgorithmResearch`；测试库：`QuantumAlgorithmResearchTests`。
 - 工具链：`leanprover/lean4:v4.35.0`，`autoImplicit = false`。
@@ -9,7 +9,7 @@
 
 ## 内容
 
-201 个库模块、107 个严格消费者，按研究单元组织：
+396 个库模块、144 个严格消费者，按研究单元组织：
 
 | 单元 | 模块 | 内容 |
 | --- | ---: | --- |
@@ -21,6 +21,17 @@
 | `HybridQueryCounting` | 1 | 有界相干查询块下的有限总体分块计数（`FinitePopulationBlock`） |
 | `MarkedCollisionQuery` | 1 | 标记碰撞小工具的边界证书（`WitnessBoundary`），只含组合恒等式与小维数精确证书，不含查询下界 |
 | `WeldedTreePath` | 1 | 焊接树路径的见证重构（`Witness`） |
+| `ExplicitQLSQueryToGateGap` | 26 | 显式高精度线性系统解：固定重量图的掩码度数、三角块解与进度预算给出的查询下界；上界侧的批查找、Batcher 排序、前缀扫描与付费扫描的字级线路及门数，有限精度相位读出与 Richardson 迭代的守卫误差账本 |
+| `QlsParallelDepth` | 86 | 高精度量子线性系统解的并行查询深度：分段历史的几何补偿时钟、Bell 桥收缩、傅里叶滤波 LCU 的系数包络与尾界、掩码点游走的谱框架、票时钟与原生有理权重，以及物理带模型上的门数记账 |
+| `SumQLSMinimumEnergyLift` | 22 | Sum-QLS 右端的近最小能量提升：行空间投影与谱底等价、正则化尾能量、3-CNF 局部 Hamiltonian 与矩形因子、固定门解码、编码输入上的统一有界误差判定器 |
+| `SymmetricQSPNewton` | 1 | 对称 QSP 的受限零初值 Newton 族：实旋转乘积、稀疏 Jacobi 候选、标量 Newton 收缩与一致残余界 |
+| `QuasistaticQSP` | 7 | 准静态漂移下的一阶算符鲁棒 QSP：三次查询替换误差、任意奇数相位表的编译与物理脉冲预算、查询数的同余与三、五次查询的最优值 |
+| `HamTExtension` | 11 | 标准 HAM-T 访问的周期延拓：Seeley 延拓算子、周期二时钟上的 Fourier 位置概率、半开网格的 Gram 多项式与端点杠杆乘积 |
+| `LocalLindbladCircuits` | 1 | 时变局部 Lindblad 动力学的有限时间有序膨胀：布居账本与截断常数 |
+| `BooleanSemiringMatmul` | 1 | 布尔半环矩阵乘法的松弛单元素承诺族：严格与松弛查询模型之差的精确计数 |
+| `CouplingQsampleLifting` | 7 | 量子化耦合的 qsample 提升：重置与循环移位族的固定误差反例、平稳质量公式与逆最小质量前因子的必要阶 |
+| `SinglePairResistance` | 27 | 有界度扩展图上单对有效电阻的量子查询：秩一电流见证、截断扩散、显式 MGG 扩展图的谱隙、字查询下界与 `13n` 次扫描的上界 |
+| `FiniteFieldZeroSum` | 6 | 有限域向量零和搜索：问题模型与阈值界、Olson 非消失引理与理想幂过滤、EGZ 块搜索、递归状态机与可计算选择规则 |
 
 各单元的形式化范围与未覆盖边界见 [docs/formalization.md](docs/formalization.md)。`verification/QuantumAlgorithmResearchTests/` 下是严格消费者：它们以独立模块导入库接口，核对公开定理的类型、定义展开与小实例结论。`AxiomAudit.lean` 在编译期审计库中全部定理的公理闭包，只允许 `propext`、`Classical.choice`、`Quot.sound`，遇到其他公理会使构建失败。
 
