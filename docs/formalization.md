@@ -279,3 +279,38 @@
 - 可执行判定与实现：`RationalGram`、`RationalLDLSource` 与 `RationalLDLComplex` 给出有理 LDL 判据，`DyadicCompiler`、`DyadicSelectWord`、`DyadicOAA` 与 `DyadicScheduleHybrid` 给出 dyadic 有理旋转编译器，`GrandBooleanExecution`、`GrandDAGBuilder` 与 GrandDAG 开头的其余模块给出 grand 源前端、计数数组、清理扫描器及其复杂度账本，`RegisteredScanController` 与 RegisteredScan 开头的其余模块给出登记扫描的控制器与测量续接，`ContextualProgram`、`ContextualImplementation` 与 `ContextualApproximation` 给出上下文步程序及其误差。
 
 边界：多数结论以语句中写明的合法性、不可约、间隔或精度前提成立；`SharedRationalFullQuantumRayleighAndCenteredBridge` 只证明了它列出的第一节。各模块的假设以其声明为准。
+
+## `Concepts/QuantumCircuit`（7 个模块）
+
+`Bennett` 在命名空间 `QuantumAlgorithmResearch.Concepts.QuantumCircuit.Bennett` 中，给出可逆反计算的提升、复制与复制排列；其余六个模块在 `QuantumAlgorithmResearch.TrotterDissipation.NormalizedTarget` 中：`KrausWorkspaceReadout`（`complete_kraus_has_unitary_readout`）与 `SuccessReadoutRank`（`choi_rank_eq_successKraus_columns_rank`）给出完全 Kraus 族的工作区读出与成功读出的 Choi 秩，`WeightedChoiCalibration`、`PolarWorkspaceAlignment`（`polar_three_pass_corner`、`polar_three_pass_leakage`）、`DirectionalTargetPrecision` 与 `NormalizedTargetPrecision` 给出加权 Choi 探测、两能级成功角的极对齐与目标精度。
+
+## `Concepts/TrotterCircuitAlgebra`（56 个模块）
+
+各模块在自己的研究子命名空间中（如 TrotterConnectedIsingResearch、TrotterLongRangeResearch、TrotterNearOppositeResearch），这些子命名空间不带公共前缀；多数模块带 module 头，只导出公开部分。`RealMatrixCoordinates`（`realExpProduct`）定义实矩阵坐标与指数字；`ConnectedIsingCoefficientSeries`、`ConnectedIsingFifthLie`（`fifthLieCombination`）、`WeightedFifthLie`（`fourth_fifth_defect_lie`）与 `WeightedFifthCoefficient` 给出连通 Ising 链的规范系数与五阶缺陷的 Lie 恒等式，`ConnectedIsingComplexifiedNorm`、`ConnectedIsingSpectralLog` 与 `ConnectedIsingTraceAlgebra` 给出复化范数、谱对数与迹的循环约化；`LongRangeExpInterval`、`LongRangeLogInterval`、`LongRangeLogExpDecay`（`logExpDecayInterval_spec`）、`LongRangeSuzukiPath`、`LongRangeSegmentSelector` 与 `LongRangeShellBudget` 给出长程相互作用的衰减包络、有理区间与 Suzuki 路径；`NearOppositePolynomialMass`、`NearOppositePolynomialEval` 与 `NonquadraticExponentialStability` 等给出近对角字的多项式质量与非二次族的中心。
+
+边界：这些模块为 `TrotterCommutatorTightness` 提供端点，本身不含该单元的两侧界。各模块的假设以其声明为准。
+
+## `TrotterDissipation`（67 个模块）
+
+命名空间 `QuantumAlgorithmResearch.TrotterDissipation`，全部模块带 module 头。研究对象是由 Hermite 矩阵 H 与半正定矩阵 L 给出的耗散演化。
+
+- 稳定性：`DissipativeSpectrum`（`imaginary_eigenvector_iff`、`spectrum_re_neg_of_no_darkState`）给出耗散特征值与虚轴暗态的判据，`DarkState`（`not_exponentiallyStable_of_darkState`）与 `Stability`（`exponentiallyStable_iff_no_darkState`）证明指数稳定当且仅当没有暗态，`DarkStateModel` 给出相应的词汇。
+- 成功模型：`Model`（`PreservesTargetRays`、`TraceContractive`、`UniformSuccess`、`conditionNumber`）定义精确投影模拟的单输入成功模型；`PureOutput`、`PureOutputConsumers`（`pureOutput_success_le_conditionNumber`）、`RayRigidity`（`rayCorrect_iff_scalar`）与 `Consumers`（`achievable_uniform_success_iff`）刻画单支模型中可达的一致成功率：它不超过条件数的平方的逆，并且这个界可以达到。
+- 确定性近似：`DeterministicQubitModel`、`DeterministicQubitLower`（`deterministic_error_lower_bound`）与 `DeterministicQubitUpper`（`explicit_channel_optimal_error`）给出单份量子比特目标的尖锐确定性近似误差及其显式信道，`DeterministicQubitMatrixModel`（`euclideanConditionNumber`）把它推广到任意可逆矩阵目标，`DeterministicQubitFamilyModel` 给出整个对角族的版本，`DeterministicQutritModel`（`algebraicParameter`）给出一个固定的 qutrit 目标及其代数参数。
+- 有限重数与 Kraus 仪器：`FiniteMultiplicity`（`finite_elimination`）、`FiniteMultiplicityBlock`、`FiniteMultiplicityTransport`、`FiniteMultiplicityKraus`、`FiniteMultiplicityKrausConsumers`（`lift_instrument_physical`）与 `FiniteMultiplicitySuccess` 给出有限误差下的重数消去、固定的 Kraus 仪器及其成功概率。
+- 归一化目标：`NormalizedTargetLCHS`（`structured_readout_target_precision`）、`NormalizedTargetTwirl`（`quarterPhaseTwirl`）、`NormalizedTargetFourRailDomination`、`NormalizedTargetReadout`、`NormalizedTargetSqrt`、`NormalizedTargetPurification` 与 `NormalizedTargetNativePostprocess` 给出 LCHS 读出、相位 twirl、四轨返回与各种精度；`StructuredLCHSModel` 与 `StructuredLCHSConsumer` 给出结构化的 LCHS 目标，`RationalHardFamily` 给出条件数很大的有理实例。
+
+边界：确定性近似的结论只覆盖写入语句的目标族，是多份、后选择与门费用之外的单份模型；各模块的假设以其声明为准。
+
+## `TrotterCommutatorTightness`（229 个模块）
+
+各模块在自己的研究子命名空间中（如 TrotterConnectedIsingResearch、TrotterPauliResearch、TrotterNearOppositeResearch、TrotterNonquadraticResearch、TrotterLongRangeResearch），合同模块在 `QuantumAlgorithmResearch.TrotterDissipation` 之下。研究对象是二阶 Suzuki（Strang）字与精确指数之差的范数：对若干词族证明误差由首项交换子给出，并在小时间窗内给出相互匹配的上界与下界。
+
+- Pauli 词：`PauliFourthOrderCoefficient`、`PauliBudgetExact`（`budgetPolynomial`）、`OrderedBlockBudget`（`actual_pauli_ordered_upper`）与 `PauliAccuracyVisits` 给出五个 XZZX 块的词的系数、误差与访问次数；`ActualPauliTensorLowerBound`（`actual_pauli_tensor_saturation`、`actual_pauli_tensor_necessary_steps`）在张量幂上给出饱和下界与必要的步数。
+- 连通 Ising 链：`ConnectedIsingMajorana`、`ConnectedIsingQuadratic` 与 `ConnectedIsingFrame` 给出 Jordan–Wigner 矩阵、典型反交换关系与 Majorana 二次算子；`ConnectedIsingFifthCoefficient`、`ConnectedIsingFifthLie` 与 `ConnectedIsingFifthNorm`（`actual_fourth_fifth_norm`）给出五阶缺陷的 Lie 恒等式与范数界；`ConnectedIsingUniformLower`（`original_ising_uniform_lower`）与 `ConnectedIsingUniformUpper`（`original_ising_uniform_two_sided`）证明当 n ≥ 2 且 |t| ≤ 1/60000 时，r 步字的误差不小于 n|t|⁵/(40πr⁴)（与 1 取最小），且不超过 6n|t|⁵/r⁴（与 2 取最小）。
+- 近对角 Strang 字：`NearOppositeBase`、`NearOppositeLeading`、`NearOppositeTangent`、`NearOppositeErrorSeries`、`NearOppositeBudgetEnvelope` 与 `NearOppositeTensor`（`near_tensor_saturated_lower`）给出一阶变分、收敛的误差级数、前缀预算包络与全 N 饱和。
+- 非二次链：`NonquadraticInput`、`NonquadraticLeadingCommutator`、`NonquadraticNoncancellation`、`NonquadraticSaturationWindow`（`saturation_center_error_le`）与 `NonquadraticFullCenter` 给出纵向场链的首项交换子、不消去性与饱和时间窗。
+- 长程相互作用：`LongRangeCutoffSelector`、`LongRangeLatticeTruncation`、`LongRangeLatticeSources`、`LongRangeNativeFamilyResources` 与 `LongRangeCertifiedLatticeSimulation`（`certified_lattice_full_target`）给出衰减包络下的截断、原生字与有限格点上的完整目标误差。
+- 合同：`Contracts`、`StabilityContracts`（`stability_iff`）、`PureOutputContracts` 与 `DeterministicQubitContracts` 等模块以命题的形式重述耗散单元的结论，供独立的消费者核对。
+
+边界：两侧界只在各语句写明的窗口与词族上成立，常数不是最优的；一般偶阶、局部 observable、非酉乘性、时变高阶与有限门、位、空间等情形仍是残余。各模块的假设以其声明为准。

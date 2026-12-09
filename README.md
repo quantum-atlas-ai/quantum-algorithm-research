@@ -1,6 +1,6 @@
 # QuantumAlgorithmResearch
 
-通用量子算法研究主线的 Lean 4 形式化，单元覆盖量子振幅估计与搜索、量子线性系统求解、量子信号处理、开放系统与 HAM-T 模拟、图上查询、有限域搜索、Gibbs 父 Hamiltonian 的谱隙比较，量子信号处理多项式的零裕量谱分解和周期 Q1 有限元算子的量子访问，历史态的时间积分估计、交换子敏感 LCHS 的联合率与重标度制备、经典耦合的量子提升及其 warm start 与可执行实现，以及随之发布的无权 Quantum Max-Cut 机具。本仓是从 QuantumAtlas 开放问题研究仓按主线抽出的公开快照：只含 Lean 源码、严格消费者与一份简要的形式化笔记，不含问题卡、研究稿或内部评审记录。
+通用量子算法研究主线的 Lean 4 形式化，单元覆盖量子振幅估计与搜索、量子线性系统求解、量子信号处理、开放系统与 HAM-T 模拟、图上查询、有限域搜索、Gibbs 父 Hamiltonian 的谱隙比较，量子信号处理多项式的零裕量谱分解和周期 Q1 有限元算子的量子访问，历史态的时间积分估计、交换子敏感 LCHS 的联合率与重标度制备、经典耦合的量子提升及其 warm start 与可执行实现，随之发布的无权 Quantum Max-Cut 机具，以及耗散 LCHS 模拟和 Trotter 产品公式交换子误差界的紧性。本仓是从 QuantumAtlas 开放问题研究仓按主线抽出的公开快照：只含 Lean 源码、严格消费者与一份简要的形式化笔记，不含问题卡、研究稿或内部评审记录。
 
 - 包名：`QuantumAlgorithmResearch`；测试库：`QuantumAlgorithmResearchTests`。
 - 工具链：`leanprover/lean4:v4.35.0`，`autoImplicit = false`。
@@ -9,7 +9,7 @@
 
 ## 内容
 
-3468 个库模块、1398 个严格消费者，按研究单元组织：
+3827 个库模块、1493 个严格消费者，按研究单元组织：
 
 | 单元 | 模块 | 内容 |
 | --- | ---: | --- |
@@ -45,6 +45,10 @@
 | `QuantumMaxCutConstructive` | 447 | 无权 Quantum Max-Cut 的可构造近似（优化应用的机具）：按 1/4 归一化的单重态边项与标量模型，三角形、星、圈与块图等小图的谱界，高斯方向与三行 Gram 舍入，匹配增广 SDP 松弛与混合证书，部分纠缠对与 UPM 宏的局部线路，以及 Pell 网格、Machin 与 Cayley 相位、dyadic 平方根等精确有理机器。完整有限算法的目标命题只有定义，没有证明 |
 | `CouplingWarmStart` | 62 | 量子化耦合的可制备 warm start 与实际费用：经典耦合矩阵的平稳加权提升及其迹保持，经典预热、相干 warm 参考与逐步实现误差的迹距离界，势函数给出的存活概率指数衰减，图上硬核 Gibbs 律的站点更新与 Hamming 收缩，以及选择器、比较器工厂和原生线路等付费实现 |
 | `CouplingCPCharacterization` | 467 | 经典耦合量子提升的完全正性分类与可执行实现：三态与五态耦合的字面提升及 grand 耦合阈值，一般耦合源的平稳比提升、Choi 运输与固定对角刚性，纯不动点的相位调制 qsample 表示，成对存活、合并与量子混合的联系，相位商与谱综合（可逆 Rayleigh 商、KMS 内积与细致平衡、量子 Dirichlet 与 Poincaré 不等式、Cesàro 平均），惰性与刷新耦合、Doeblin 小化与步数，图上的色硬核源，以及 dyadic 旋转编译器、grand 源前端、登记扫描控制器与上下文程序等付费字 |
+| `Concepts/QuantumCircuit` | 7 | Bennett 反计算与成功读出的仪器代数：可逆反计算的提升与复制、完全 Kraus 族的工作区读出、成功读出的 Choi 秩、加权 Choi 探测、两能级成功角的极对齐与目标精度 |
+| `Concepts/TrotterCircuitAlgebra` | 56 | Trotter 线路代数的通用端点：实矩阵坐标与指数字，连通 Ising 链的规范系数与五阶缺陷的 Lie 恒等式，长程相互作用的衰减包络、有理指数与对数区间及 Suzuki 路径，近对角字的多项式质量，以及非二次族的中心与稳定性 |
+| `TrotterDissipation` | 67 | 耗散 LCHS 模拟：虚轴暗态的谱判据与指数稳定的充要条件，单份量子比特与 qutrit 目标的确定性近似的尖锐误差（由 Euclidean 条件数给出），精确投影模拟的成功模型与可达的一致成功率，有限误差下的重数消去与固定 Kraus 仪器，以及归一化目标的精度（LCHS 读出、相位 twirl 与四轨返回） |
+| `TrotterCommutatorTightness` | 229 | Trotter 产品公式交换子误差界的紧性：四个词族上相互匹配的上下界——Pauli 词的系数、配对相位与张量幂饱和，连通 Ising 链的 Jordan–Wigner 表示与一致小窗两侧界，近对角 Strang 字的一阶变分与全 N 饱和，非二次链的首项交换子与饱和时间窗；长程相互作用的衰减截断与原生格点模拟，以及重述耗散单元结论的合同 |
 
 各单元的形式化范围与未覆盖边界见 [docs/formalization.md](docs/formalization.md)。`verification/QuantumAlgorithmResearchTests/` 下是严格消费者：它们以独立模块导入库接口，核对公开定理的类型、定义展开与小实例结论。`AxiomAudit.lean` 在编译期审计库中全部定理的公理闭包，只允许 `propext`、`Classical.choice`、`Quot.sound`，遇到其他公理会使构建失败。`GraphDecomposition/AxiomAudit.lean` 另对图分解单元的 33 个具名定理逐条列出 `#print axioms`。
 
