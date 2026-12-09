@@ -77,7 +77,8 @@ SinglePairResistance and FiniteFieldZeroSum. Changes:
   SumQLSRound3, QuasistaticQSP, HamTExtension, and the sub-namespaces declared
   inside the units) keep their names;
 - the research-tracking line (oq_implements or oq_supports) was removed from
-  the module docstring of 177 library modules (177 lines);
+  the module docstring of 175 library modules and from the header comment of
+  2 strict consumers (177 lines);
 - comments in 11 modules were reworded so that they no longer
   refer to the research cards, their identifiers or the research drafts of the
   source repository; the wording changes are listed in the pull request;
