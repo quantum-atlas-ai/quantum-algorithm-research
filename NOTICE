@@ -1,0 +1,56 @@
+QuantumAmplitudeSearch
+Copyright 2026 Qatlib Contributors.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The Lean sources in this repository were exported as a clean snapshot from a
+private repository of the QuantumAtlas open-question research line. The export
+changed module paths and namespace prefixes and removed internal tracking
+references from comments. The proofs are unchanged.
+
+Source: commit a60fd1982d154458703520e96cc42f30b8c3c73a of the QuantumAtlas
+open-question research repository (the removal pull request of the preceding
+machine-learning batch). The 201 library modules and the 104 consumers that
+belong only to this line are byte-identical to their state on that repository's
+main branch at commit ee30f61596fa666f42fef4662028bf2d50b62be3. The three
+shared consumers are taken from the source commit, where the machine-learning
+examples had already been removed by the preceding batch; the examples kept
+here are unchanged with respect to both commits.
+
+Scope: 201 library modules in eight units (InverseFreeAmplitudeEstimation,
+InvFreeAmpRate, InverseFreeAmplitudeAmplification, OrderedSearch,
+OrderedSearchConstants, HybridQueryCounting, MarkedCollisionQuery,
+WeldedTreePath) and 107 strict consumers.
+
+Changes:
+- the namespace prefixes QatlibOpenQuestions.OpenQuestions and
+  QatlibDev.OpenQuestions became QuantumAmplitudeSearch, and
+  QatlibOpenQuestionsTests became QuantumAmplitudeSearchTests; module paths
+  follow the same rule. Declarations in a namespace directly below
+  QatlibOpenQuestions (for example QatlibOpenQuestions.OrderedSearchConstants)
+  moved to the corresponding QuantumAmplitudeSearch namespace;
+- the research-tracking line (oq_implements or oq_supports) was removed from
+  the module docstring of six library modules;
+- two doc comments that referred to an internal research pull request by its
+  number were reworded neutrally;
+- three redundant root-namespace entries (open QatlibDev) were dropped from
+  three open commands; the references in those files were already fully
+  qualified, and their statements are unchanged;
+- three strict consumers (ColdPursueCertificatesARegression.lean,
+  ColdPursuitFiniteModels.lean and TenPursueConsolidationRegression.lean under
+  verification/QuantumAmplitudeSearchTests/) keep only the examples that belong
+  to this research line; their statements are unchanged, and the remaining
+  examples stay in the source repository;
+- verification/QuantumAmplitudeSearchTests/AxiomAudit.lean and the two
+  aggregate files are new.
+
+Outside comments, every exported file equals the source file after the
+module-path and namespace rename, byte for byte, with the single exception of
+the three open commands described above. Namespaces that do not start with one
+of the replaced prefixes keep their original names.
+
+The dependency Qatlib is pinned at 724710d0eb110c0f5c28c9e1efa3a9e8f2c251d7.
+The 295 Qatlib modules in this repository's transitive import closure are
+byte-identical to their state at 70cd56c9acc34b252bae8bc44fa8ed7329d655c2,
+the revision the source repository was locked at, and the two revisions pin
+the same versions of every other dependency.
