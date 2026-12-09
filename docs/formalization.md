@@ -240,3 +240,42 @@
 - 测量型多乘积公式与原调度：`MeasuredMPFConsumer`（`measured_frequency_simulation`）对 Hermitian LCHS 频率族给出测量型多乘积公式模拟的联合成功与解码输出，`MeasuredMPFDepthBudget` 以及 MeasuredMPF 开头的其余模块给出深度预算与各项修正；`RawSchedule`（`raw_generated_schedule_correct_and_work`）以及 RawScheduleProducer、RawScheduleDAG 开头的模块给出原输入的无归一化参数前端及其整数调用账。
 
 边界：本单元闭合的是反对易对合族的重标度制备及其实现链。一般 LCHS 任务下核、求积与内模拟的联合最优率及匹配下界没有在本单元内闭合，`JointRateConsumers` 与 `JointCertificateBarrier` 给出的是比较规格与障碍；测量型频率模拟本身不证明外层的耗散积分和频率一致的求积界。各模块的假设以其声明为准。
+
+## `QuantumMaxCut`（1 个模块）
+
+命名空间 `QuantumAlgorithmResearch.QuantumMaxCut.GaussianPair`。`Basic` 只有引理 `map_withDensity_measurableEquiv`：对可测等价 e，带密度的测度沿 e 推移等于推移后的测度带上密度 f ∘ e⁻¹。
+
+## `QuantumMaxCutConstructive`（447 个模块）
+
+命名空间 `QuantumAlgorithmResearch.QuantumMaxCutConstructive`。研究对象是无权简单图 G = (V, E) 上的 Quantum Max-Cut：在量子态上最大化 H_G = ∑ (I − X_iX_j − Y_iY_j − Z_iZ_j)/ 4 的期望，并求可制备态的近似比。本单元属于优化应用的机具，不是通用算法研究的对象；它随 LCHS 分量一起发布，因为随后一批加入的 Trotter 交换子收紧单元引用它的内部机具。
+
+- 模型与边项：`Model` 定义目标比值 `targetRatio`、候选路线的理想比值 `idealRatio`（7679/12500）、有限精度比值 `finiteRatio`（61431/100000）以及 `localGain`、`correlationLower` 与 `certificateGap`；`SingletHamiltonian`（`qmcEdgeTerm`、`qmcEdgeTerm_eq_outerProduct_singlet`）证明按 1/4 归一化的边项恰是单重态投影子；`ScalarCertificate`（`certificateGap_inner`、`idealCertificateGap_left`）与 `MixtureCertificate`（`negativeCorrelation_mixture_bound`）给出标量与混合的代数证书，`PriorCertificate`（`priorCap`）给出一类已有标量证书的上界。
+- 小图谱界：`TriangleSpectralBound`（`triangleGramDet`）给出三顶点 Bloch 向量的 Gram 行列式与三角形 `K₃` 的精确谱界；`CliqueCasimirAndBipartiteDecomposition`、`StarBoundsAndGramRounding`（`embeddedTriangleHamiltonian_sq`）、`CompleteFiveAndSubcubicApproximation`、`FiveCycleUnconditionalAndSubcubic`、`SevenCycleUnconditionalAndSixVertex`、`NineCycleUnconditionalAndCutVertex`、`BlockGraphAndSevenVertexApproximation`、`OctahedronAndCompleteSixClassification`、`FiveWheelAndSixVertexClassification`、`SixPageBookAndDoubleRoofedNonagon` 与 `TriangularPrismAndOddCycleChords` 给出圈、完全图、块图和其他小图的谱上界与匹配多面体分解；`PhysicalMatchingSpectralBound`（`weighted_singlet_norm_le_matching_bound`）在每个匹配的权不超过 B 的前提下给出加权单重态和的范数界。
+- 舍入与松弛：`GaussianPairModel`、`GaussianDirectionCap`、`GaussianLaplaceRepresentation` 与 `GaussianSameLawMoments` 建立高斯对测度与方向均值，`JointRoundingAndPrecisionBridge` 给出三行 Gram 舍入；`MatchingAugmentedSDP` 给出匹配增广的 Gram SDP 松弛，`MatchedPairEnergy`、`MatchingRelaxationRounding`、`ConservativeMatchingRounding`、`ApproximateMatchingRounding`、`WholeGraphMatchingEnergy`、`SupportFunctionRounding` 与 `GeneralGraphStateRounding`（`generalGraph_quantumState_idealRatio`）把松弛解舍入到匹配与图态，`EndToEndQuantumApproximation` 给出 Pauli-Gram 因子分解、可测匹配选择与无条件比较，`BoundedMatchingSearch`、`MatchingConflictGraph` 与 `RegularizedConflictCycles` 处理匹配的冲突图。
+- 态与线路：`PairState`（`canonicalPairState`）与 `PairWordResources` 给出部分纠缠对及其字，`PhysicalGlobalState` 给出真正的 n 比特全局 UPM 态与两比特约化密度矩阵，`UPMMacroPreparation`、`UPMMacroAssembly`、`UPMDensityError` 与 `ExecutableUPM` 给出 UPM 宏的局部线路、装配与密度误差，`LocalMacroCompiler`（`oneWordMatrix`）与 `FixedGateExecution` 给出宏编译器与固定门字母表；`SpinorFrame`、`RationalFrameCoordinates` 与 `PellMeshCoverage`（`meshCodes_cover_su2`）给出自旋框架与覆盖 SU(2) 的有限 Pell 网格。
+- 精确有理机器：`PaidDyadicSqrtStep`、`PaidScaledDyadicSqrt`、`PaidClogCeilStep`、`PaidMachinAtan`、`PaidMachinPiSource`、`PaidCayleyPhaseSource`、`PaidRedundantFractionAddition`、`PaidRedundantFractionDivision`、`PaidPellSearchStep` 与 `PaidSchmidtSpinors` 等模块在栈机器上实现平方根、对数、Machin 与 Cayley 相位、分数运算、Pell 搜索与 Schmidt 分解，`PellSelectedR05Word` 与 `PellReciprocalR05Word` 生成固定门的 R05 字，并逐项给出费用与位宽界。
+- 有限算法合同：`FiniteAlgorithmContract` 定义 `graphHamiltonian`、操作码解码与目标命题 `CompleteFiniteAlgorithmClaim`。
+
+边界：`CompleteFiniteAlgorithmClaim` 只有定义，没有证明；从图输入出发的生产程序、它的全部费用以及任意简单图上的无条件比值没有在本单元内闭合，候选路线的常数是解析推导值，不是已证的算法保证。把 5/8 的存在性变成有效构造，或严格提高无条件的构造性保证，仍是未解决的问题。各模块的假设以其声明为准。
+
+## `CouplingWarmStart`（62 个模块）
+
+命名空间 `QuantumAlgorithmResearch.CouplingWarmStart`。研究对象是经典耦合的量子提升的 warm start：给定严格正的平稳律 π 与列随机的耦合矩阵 C，`Kernel`（`couplingLift`、`qsampleMatrix`）定义平稳加权的伴随映射，证明它的 m 次幂等于 C^m 的提升，并在加权对角平稳的条件下证明迹保持。完全正性是显式的合法性假设，不是结论。
+
+- 误差界：`Potential`（`survival_le_uniform_potential_exp`）用势函数给出成对存活概率的上界 B·exp(−κm)；`Main`（`paid_coupling_implemented_bound`）给出实现输出与 qsample 矩阵的迹距离界，右端是经典 TV 距离、存活概率、装载误差与每步实现误差之和；`Consumers`（`implemented_paid_preheat_linear`）把经典预热与量子调用分别计费，`OperatorWarm`（`operator_warm_implemented_bound`）处理相干的 warm 参考，`CenteredChi`、`CenteredSupport`、`ChiTrace`、`PureChi` 与 `LaplacianTransport` 给出中心化输入的范数与迹界。
+- 硬核模型：`HardCoreModel`、`HardCoreGibbs`（`hcGibbs`）、`HardCoreWeights` 与 `HardCoreRaw` 定义合法位形、Gibbs 律与热浴更新，`HardCoreContraction` 给出 Hamming 距离收缩，`HardCoreEndpoint`（`hcMarginal_stationary`）证明站点平均边缘以 Gibbs 律为平稳律，`HardCoreSchedule`（`hcStageBudget`）给出更新预算，`HardCoreWord`、`HardCoreRegister` 与 `HardCorePhysical` 给出相干更新的门字与物理寄存器。
+- 付费实现：`FiniteController`（`hcFiniteController_integer_budget`）给出有界公平比特的预热控制器，`GrandCoupling`（`grandKernel`）给出共享随机映射，`ComparatorFactory`、`FactoryPrecision`（`factoryRationalAmplitude_bounds`）与 `FactoryNativeAttempt` 给出比较器工厂及其舍入误差，`NativeGraph`、`NativeMeasuredRun` 与 `NativePreheatedController` 给出原生图更新字与测量运行，`PhysicalRun`（`hcFullRun_step_error`）给出全 n 比特寄存器上的 CPTP 执行。
+
+边界：迹距离界以装载误差和每步实现误差为前提，不包含这些误差自身的来源；完全正性何时成立由 `CouplingCPCharacterization` 单元研究。各模块的假设以其声明为准。
+
+## `CouplingCPCharacterization`（467 个模块）
+
+命名空间 `QuantumAlgorithmResearch.CouplingCPCharacterization`，一般源的部分在子命名空间 General。研究对象是经典耦合的量子提升何时完全正，以及把这样的提升做成可执行的量子程序。
+
+- 字面耦合：`Core`（`sourceLift`、`IsGrand`）定义三态耦合及其平稳比提升，`Channel`（`sourceLift_eq_measurePrepare`）证明该提升等于测量–制备表达式并由此证明 Choi 正性，`Classical`（`binaryWitness_coupling`）给出经典合法性与 grand 耦合阈值的充要条件，`GrandObstruction`（`gibbs_not_grand`）证明两个字面的五态耦合不容许任何有限共享随机映射。
+- 一般源：`GeneralSource`（`IncrementLawEndpoint`）定义一般耦合源，`GeneralWeightedSource`（`weightedLift`、`reshuffled`、`choiWeight`）与 `GeneralWeightedChannel`（`weightedLift_trace`）给出平稳比提升、它的 Choi 运输与迹保持，`GeneralDiagonal`（`weightedLift_fixed_diagonal`）证明不动矩阵的对角元是 π 乘以它的迹，`GeneralPureFixed`（`pure_fixed_phase_representation`）证明每个纯不动密度都是相位调制的 qsample，`GeneralPhaseQuotient`、`GeneralPhaseCharacters` 与 `GeneralPhaseStability` 刻画相位商与相位特征。
+- 混合与谱：`GeneralPairSurvival`（`survival`）、`GeneralCoalescenceMixing`、`GeneralDiagonalMixingCriterion` 与 `GeneralDoeblinCouplingCharacterization` 把经典的成对存活与对角目标的亏量联系起来，`GeneralUnifiedMixingDecomposition` 给出相位与合并的统一分解；`GeneralReversibleRayleighQuotientAndSpectralGap`、`GeneralReversibleSpectralAndLazyRefreshBridge`、`GeneralFullQuantumRayleighQuotientAndSpectralGap`（`centeredFullOperator`）、`GeneralQuantumKMSInnerProductAndDetailedBalance` 与 `GeneralFullQuantumDirichletAndPoincareInequality` 给出可逆层面与全算子层面的 Rayleigh 商、KMS 内积、细致平衡、Dirichlet 与 Poincaré 不等式，`GeneralCesaroMixingAndProjectorSynthesis`（`stationaryProjector`）给出 Cesàro 平均与平稳投影子，`GeneralLazyAndRefreshCouplingBridge`、`GeneralUniformMinorizationAndErgodicBridge` 与 `GeneralQuantitativeStepComplexity`（`quantitativeMixingSteps`）给出惰性与刷新耦合、Doeblin 小化与显式步数。
+- 图上的源：`GraphModel`、`GraphWeights`、`GraphSource`（`originalGraphCoupling`）与 `GraphSite` 给出色硬核位形、Gibbs 权、热浴耦合与站点 Kraus 算子，`AugmentedLift`、`AugmentedSource`、`FreshStepSemantics` 与 `OriginalTraceDistance` 给出增广提升、重试与迹距离收敛。
+- 可执行判定与实现：`RationalGram`、`RationalLDLSource` 与 `RationalLDLComplex` 给出有理 LDL 判据，`DyadicCompiler`、`DyadicSelectWord`、`DyadicOAA` 与 `DyadicScheduleHybrid` 给出 dyadic 有理旋转编译器，`GrandBooleanExecution`、`GrandDAGBuilder` 与 GrandDAG 开头的其余模块给出 grand 源前端、计数数组、清理扫描器及其复杂度账本，`RegisteredScanController` 与 RegisteredScan 开头的其余模块给出登记扫描的控制器与测量续接，`ContextualProgram`、`ContextualImplementation` 与 `ContextualApproximation` 给出上下文步程序及其误差。
+
+边界：多数结论以语句中写明的合法性、不可约、间隔或精度前提成立；`SharedRationalFullQuantumRayleighAndCenteredBridge` 只证明了它列出的第一节。各模块的假设以其声明为准。

@@ -1,0 +1,127 @@
+import QuantumAlgorithmResearch.CouplingCPCharacterization.GrandDAGPureDegreeExplicitMonomialBoundsAndRatioBridge
+set_option backward.isDefEq.respectTransparency false
+/-!
+# Wave 24 Regression Tests: Explicit Closed-Form Monomial Bounds & Lazy-vs-Swap Scaling Factor Bridge
+
+Verifies all exported declarations, concrete evaluations, and standard axiom footprints from
+`GrandDAGPureDegreeExplicitMonomialBoundsAndRatioBridge.lean`.
+-/
+
+set_option autoImplicit false
+set_option warningAsError true
+
+namespace QuantumAlgorithmResearchTests.CouplingCPPureDegreeMonomialBoundsRegression
+
+open QuantumAlgorithmResearch.CouplingCPCharacterization
+
+-- Part 1: Explicit monomial equalities & degree bounds for `cesaroCumulativePureDegreeEnvelope`
+#check @cesaroCumulativePureDegreeEnvelope_descriptorBits
+#check @cesaroCumulativePureDegreeEnvelope_hostScale
+#check @cesaroCumulativePureDegreeEnvelope_layoutWidth_eq
+#check @cesaroCumulativePureDegreeEnvelope_layoutWidth_le
+#check @cesaroCumulativePureDegreeEnvelope_wordGates_eq
+#check @cesaroCumulativePureDegreeEnvelope_wordGates_le
+#check @cesaroCumulativePureDegreeEnvelope_controllerSteps_eq
+#check @cesaroCumulativePureDegreeEnvelope_controllerSteps_le
+#check @cesaroCumulativePureDegreeEnvelope_driverBudgetBits_eq
+#check @cesaroCumulativePureDegreeEnvelope_driverBudgetBits_le
+#check @cesaroCumulativePureDegreeEnvelope_initialEmitBudgetBits_eq
+#check @cesaroCumulativePureDegreeEnvelope_initialEmitBudgetBits_le
+#check @cesaroCumulativePureDegreeEnvelope_quantumQueries_eq
+#check @cesaroCumulativePureDegreeEnvelope_quantumGates_eq
+#check @cesaroCumulativePureDegreeEnvelope_quantumGates_le
+#check @cesaroCumulativePureDegreeEnvelope_quantumMeasurements_eq
+#check @cesaroCumulativePureDegreeEnvelope_quantumMeasurements_le
+#check @monomial_bounds_of_le_cesaroCumulativePureDegreeEnvelope
+
+-- Part 2: Four canonical cumulative bivariate regime monomial bounds
+#check @canonicalCoalescingCesaroCumulativeBivariate_monomial_bounds
+#check @rationalRefreshHorizonCesaroCumulativeBivariate_monomial_bounds
+#check @canonicalSwapRefresh3CesaroCumulativeBivariate_monomial_bounds
+#check @canonicalLazyRefresh3CesaroCumulativeBivariate_monomial_bounds
+
+-- Part 3: Marginal bivariate dominance and marginal pure-degree block monomial bounds
+#check @iteratedConvexMixtureMarginalBivariate_le_marginalPureDegreeBlock
+#check @canonicalCoalescingMarginalBivariate_le_marginalPureDegreeBlock
+#check @rationalRefreshHorizonMarginalBivariate_le_marginalPureDegreeBlock
+#check @canonicalSwapRefresh3MarginalBivariate_le_marginalPureDegreeBlock
+#check @canonicalLazyRefresh3MarginalBivariate_le_marginalPureDegreeBlock
+#check @iteratedConvexMixtureMarginalPureDegreeBlock_monomial_bounds
+#check @canonicalCoalescingMarginalPureDegreeBlock_monomial_bounds
+#check @rationalRefreshHorizonMarginalPureDegreeBlock_monomial_bounds
+#check @canonicalSwapRefresh3MarginalPureDegreeBlock_monomial_bounds
+#check @canonicalLazyRefresh3MarginalPureDegreeBlock_monomial_bounds
+
+-- Part 4: Lazy-vs-Swap sample increment and pure-degree scaling factor bridge
+#check @canonicalLazyRefresh3MarginalSampleIncrement_eq_swapRefresh3
+#check @canonicalLazyRefresh3CesaroSampleCount_eq_swapRefresh3
+#check @canonicalLazyRefresh3MarginalSampleIncrement_eq_two_mul_swapRefresh3
+#check @canonicalLazyRefresh3CesaroSampleCount_add_one_eq_two_mul_swapRefresh3
+#check @canonicalLazyRefresh3CesaroSampleCount_le_two_mul_swapRefresh3
+#check @cesaroCumulativePureDegreeEnvelope_lazyRefresh3_le_two_mul_swapRefresh3
+#check @canonicalLazyRefresh3MarginalPureDegreeBlock_eq_two_scale_at_shared_U
+
+-- Part 5: Master synthesis
+#check @grandDAG_pure_degree_explicit_monomial_bounds_and_ratio_master_synthesis
+
+-- Concrete numerical checks by `decide`
+example :
+    (cesaroCumulativePureDegreeEnvelope 3 2 5 7).layoutWidth = 11000 * 3 * 2 ^ 3 ∧
+    (cesaroCumulativePureDegreeEnvelope 3 2 5 7).wordGates = 1300000 * 3 * 2 ^ 4 ∧
+    (cesaroCumulativePureDegreeEnvelope 3 2 5 7).transcriptControllerSteps =
+      1300010 * 3 * 2 ^ 5 ∧
+    (cesaroCumulativePureDegreeEnvelope 3 2 5 7).quantumGates =
+      1300004 * 3 * 2 ^ 5 ∧
+    (cesaroCumulativePureDegreeEnvelope 3 2 5 7).quantumMeasurements = 3 * 2 ^ 2 := by
+  decide
+
+example :
+    canonicalLazyRefresh3MarginalSampleIncrement (2 * 5) =
+      2 * canonicalSwapRefresh3MarginalSampleIncrement 5 ∧
+    canonicalLazyRefresh3CesaroSampleCount (2 * 5) 4 + 1 =
+      2 * canonicalSwapRefresh3CesaroSampleCount 5 4 := by
+  decide
+
+-- Axiom audit
+#print axioms cesaroCumulativePureDegreeEnvelope_descriptorBits
+#print axioms cesaroCumulativePureDegreeEnvelope_hostScale
+#print axioms cesaroCumulativePureDegreeEnvelope_layoutWidth_eq
+#print axioms cesaroCumulativePureDegreeEnvelope_layoutWidth_le
+#print axioms cesaroCumulativePureDegreeEnvelope_wordGates_eq
+#print axioms cesaroCumulativePureDegreeEnvelope_wordGates_le
+#print axioms cesaroCumulativePureDegreeEnvelope_controllerSteps_eq
+#print axioms cesaroCumulativePureDegreeEnvelope_controllerSteps_le
+#print axioms cesaroCumulativePureDegreeEnvelope_driverBudgetBits_eq
+#print axioms cesaroCumulativePureDegreeEnvelope_driverBudgetBits_le
+#print axioms cesaroCumulativePureDegreeEnvelope_initialEmitBudgetBits_eq
+#print axioms cesaroCumulativePureDegreeEnvelope_initialEmitBudgetBits_le
+#print axioms cesaroCumulativePureDegreeEnvelope_quantumQueries_eq
+#print axioms cesaroCumulativePureDegreeEnvelope_quantumGates_eq
+#print axioms cesaroCumulativePureDegreeEnvelope_quantumGates_le
+#print axioms cesaroCumulativePureDegreeEnvelope_quantumMeasurements_eq
+#print axioms cesaroCumulativePureDegreeEnvelope_quantumMeasurements_le
+#print axioms monomial_bounds_of_le_cesaroCumulativePureDegreeEnvelope
+#print axioms canonicalCoalescingCesaroCumulativeBivariate_monomial_bounds
+#print axioms rationalRefreshHorizonCesaroCumulativeBivariate_monomial_bounds
+#print axioms canonicalSwapRefresh3CesaroCumulativeBivariate_monomial_bounds
+#print axioms canonicalLazyRefresh3CesaroCumulativeBivariate_monomial_bounds
+#print axioms iteratedConvexMixtureMarginalBivariate_le_marginalPureDegreeBlock
+#print axioms canonicalCoalescingMarginalBivariate_le_marginalPureDegreeBlock
+#print axioms rationalRefreshHorizonMarginalBivariate_le_marginalPureDegreeBlock
+#print axioms canonicalSwapRefresh3MarginalBivariate_le_marginalPureDegreeBlock
+#print axioms canonicalLazyRefresh3MarginalBivariate_le_marginalPureDegreeBlock
+#print axioms iteratedConvexMixtureMarginalPureDegreeBlock_monomial_bounds
+#print axioms canonicalCoalescingMarginalPureDegreeBlock_monomial_bounds
+#print axioms rationalRefreshHorizonMarginalPureDegreeBlock_monomial_bounds
+#print axioms canonicalSwapRefresh3MarginalPureDegreeBlock_monomial_bounds
+#print axioms canonicalLazyRefresh3MarginalPureDegreeBlock_monomial_bounds
+#print axioms canonicalLazyRefresh3MarginalSampleIncrement_eq_swapRefresh3
+#print axioms canonicalLazyRefresh3CesaroSampleCount_eq_swapRefresh3
+#print axioms canonicalLazyRefresh3MarginalSampleIncrement_eq_two_mul_swapRefresh3
+#print axioms canonicalLazyRefresh3CesaroSampleCount_add_one_eq_two_mul_swapRefresh3
+#print axioms canonicalLazyRefresh3CesaroSampleCount_le_two_mul_swapRefresh3
+#print axioms cesaroCumulativePureDegreeEnvelope_lazyRefresh3_le_two_mul_swapRefresh3
+#print axioms canonicalLazyRefresh3MarginalPureDegreeBlock_eq_two_scale_at_shared_U
+#print axioms grandDAG_pure_degree_explicit_monomial_bounds_and_ratio_master_synthesis
+
+end QuantumAlgorithmResearchTests.CouplingCPPureDegreeMonomialBoundsRegression

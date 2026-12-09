@@ -181,3 +181,33 @@ After this batch the transitive Qatlib import closure of this repository has
 named above, and one, Qatlib.Papers.GroverAES15.GroverLedger, differs only in
 that a public import of Mathlib.Tactic became a plain import at the newer
 revision. No file of this batch was changed on that account.
+
+Sixth batch (2026-12-10): four units with 977 library modules and 562 strict
+consumers were added from commit 35f0d26d7a0f7f9a0ea94d0f6fc05e5c4bf98527 of the same source
+repository: QuantumMaxCut (1), QuantumMaxCutConstructive (447),
+CouplingWarmStart (62) and CouplingCPCharacterization (467). Changes:
+- the namespace prefix QatlibDev.OpenQuestions and the prefix
+  QuantumAlgorithmOpenQuestion.OpenQuestions of CouplingCPCharacterization
+  became QuantumAlgorithmResearch, and so did the public-library roots
+  Qatlib.CouplingWarmStart and Qatlib.CouplingCPCharacterization that
+  these two units use for their namespaces; module paths follow the same
+  rule, and sub-namespaces keep their names; the test root
+  QatlasOpenQuestionTests became QuantumAlgorithmResearchTests;
+- comments in 37 files were reworded: the identifier of a
+  statement in the source repository was dropped, the paths that
+  located its research drafts were reduced to file names, "card" in the
+  sense of that statement became "statement", four comments no longer
+  name the source repository, and two sentences of work status were
+  removed; the round, route and goal labels are kept, and the wording
+  changes are listed in the pull request;
+- in the consumer QuantumMaxCutConstructiveRegression the import of
+  another consumer that is not part of this batch,
+  PaidRawMachineCallRegression, was replaced by the import of the
+  public-library module that it imports alone; it holds examples only,
+  so the same names are visible. No statement changed.
+Outside comments and that import line, every exported file equals the
+source file after the module-path and namespace rename, byte for byte.
+After this batch the transitive Qatlib import closure of this repository has
+1229 modules; 1228 are byte-identical between the two Qatlib revisions
+named above, and the remaining one is the GroverLedger module of the fifth
+batch, which differs in the same single import line.
