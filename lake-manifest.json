@@ -113,7 +113,7 @@
    "inherited": true,
    "configFile": "lakefile.toml"}
 ],
- "name": "QuantumAmplitudeSearch",
+ "name": "QuantumAlgorithmResearch",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

@@ -1,4 +1,4 @@
-name = "QuantumAmplitudeSearch"
+name = "QuantumAlgorithmResearch"
 keywords = [
   "lean4",
   "mathlib",
@@ -10,7 +10,7 @@ keywords = [
   "quantum-search",
   "query-complexity",
 ]
-defaultTargets = ["QuantumAmplitudeSearch", "QuantumAmplitudeSearchTests"]
+defaultTargets = ["QuantumAlgorithmResearch", "QuantumAlgorithmResearchTests"]
 platformIndependent = true
 allowNonModules = true
 
@@ -27,11 +27,11 @@ rev = "724710d0eb110c0f5c28c9e1efa3a9e8f2c251d7"
 # warnings there, so the exported proofs stay byte-identical to the verified
 # sources instead of being edited to satisfy a stricter local gate.
 [[lean_lib]]
-name = "QuantumAmplitudeSearch"
-globs = ["QuantumAmplitudeSearch", "QuantumAmplitudeSearch.+"]
+name = "QuantumAlgorithmResearch"
+globs = ["QuantumAlgorithmResearch", "QuantumAlgorithmResearch.+"]
 
 [[lean_lib]]
-name = "QuantumAmplitudeSearchTests"
+name = "QuantumAlgorithmResearchTests"
 srcDir = "verification"
-globs = ["QuantumAmplitudeSearchTests", "QuantumAmplitudeSearchTests.+"]
+globs = ["QuantumAlgorithmResearchTests", "QuantumAlgorithmResearchTests.+"]
 leanOptions = { warningAsError = true }

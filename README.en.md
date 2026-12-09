@@ -1,8 +1,8 @@
-# QuantumAmplitudeSearch
+# QuantumAlgorithmResearch
 
-Lean 4 formalization of the quantum amplitude estimation and search research line. This repository is a public snapshot exported from the QuantumAtlas open-question research repository: it contains only Lean sources, strict consumers and a short formalization note — no question cards, research drafts or internal review records.
+Lean 4 formalization of the general quantum algorithm research line; the current contents cover quantum amplitude estimation and search. This repository is a public snapshot exported from the QuantumAtlas open-question research repository: it contains only Lean sources, strict consumers and a short formalization note — no question cards, research drafts or internal review records.
 
-- Package: `QuantumAmplitudeSearch`; test library: `QuantumAmplitudeSearchTests`.
+- Package: `QuantumAlgorithmResearch`; test library: `QuantumAlgorithmResearchTests`.
 - Toolchain: `leanprover/lean4:v4.35.0`, `autoImplicit = false`.
 - Dependency: the public [`qatlib`](https://github.com/quantum-atlas-ai/qatlib) library pinned at `724710d0eb110c0f5c28c9e1efa3a9e8f2c251d7` (with its transitive dependencies Mathlib, Physlib, …). No private dependency.
 - License: Apache-2.0; provenance and the exact export changes are in [NOTICE](NOTICE).
@@ -22,7 +22,7 @@ Lean 4 formalization of the quantum amplitude estimation and search research lin
 | `MarkedCollisionQuery` | 1 | Boundary certificates of the marked-collision gadget (`WitnessBoundary`); combinatorial identities and exact small-dimension certificates only, no query lower bound |
 | `WeldedTreePath` | 1 | Witness reconstruction on the welded-tree path (`Witness`) |
 
-The scope of each unit and the boundaries that are not covered are in [docs/formalization.md](docs/formalization.md). `verification/QuantumAmplitudeSearchTests/` holds the strict consumers: independent modules that import the library interfaces and check public theorem types, definitional unfolding and small-instance conclusions. `AxiomAudit.lean` audits the axiom closure of every theorem in the library at compile time; only `propext`, `Classical.choice` and `Quot.sound` are allowed, and any other axiom fails the build.
+The scope of each unit and the boundaries that are not covered are in [docs/formalization.md](docs/formalization.md). `verification/QuantumAlgorithmResearchTests/` holds the strict consumers: independent modules that import the library interfaces and check public theorem types, definitional unfolding and small-instance conclusions. `AxiomAudit.lean` audits the axiom closure of every theorem in the library at compile time; only `propext`, `Classical.choice` and `Quot.sound` are allowed, and any other axiom fails the build.
 
 ## Build
 

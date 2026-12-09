@@ -1,8 +1,8 @@
-# QuantumAmplitudeSearch
+# QuantumAlgorithmResearch
 
-量子振幅估计与搜索研究主线的 Lean 4 形式化。本仓是从 QuantumAtlas 开放问题研究仓按主线抽出的公开快照：只含 Lean 源码、严格消费者与一份简要的形式化笔记，不含问题卡、研究稿或内部评审记录。
+通用量子算法研究主线的 Lean 4 形式化，当前收录量子振幅估计与搜索。本仓是从 QuantumAtlas 开放问题研究仓按主线抽出的公开快照：只含 Lean 源码、严格消费者与一份简要的形式化笔记，不含问题卡、研究稿或内部评审记录。
 
-- 包名：`QuantumAmplitudeSearch`；测试库：`QuantumAmplitudeSearchTests`。
+- 包名：`QuantumAlgorithmResearch`；测试库：`QuantumAlgorithmResearchTests`。
 - 工具链：`leanprover/lean4:v4.35.0`，`autoImplicit = false`。
 - 依赖：公开库 [`qatlib`](https://github.com/quantum-atlas-ai/qatlib) 锁定在 `724710d0eb110c0f5c28c9e1efa3a9e8f2c251d7`（及其传递依赖 Mathlib、Physlib 等），无其他私有依赖。
 - 许可证：Apache-2.0；来源与导出改动见 [NOTICE](NOTICE)。
@@ -22,7 +22,7 @@
 | `MarkedCollisionQuery` | 1 | 标记碰撞小工具的边界证书（`WitnessBoundary`），只含组合恒等式与小维数精确证书，不含查询下界 |
 | `WeldedTreePath` | 1 | 焊接树路径的见证重构（`Witness`） |
 
-各单元的形式化范围与未覆盖边界见 [docs/formalization.md](docs/formalization.md)。`verification/QuantumAmplitudeSearchTests/` 下是严格消费者：它们以独立模块导入库接口，核对公开定理的类型、定义展开与小实例结论。`AxiomAudit.lean` 在编译期审计库中全部定理的公理闭包，只允许 `propext`、`Classical.choice`、`Quot.sound`，遇到其他公理会使构建失败。
+各单元的形式化范围与未覆盖边界见 [docs/formalization.md](docs/formalization.md)。`verification/QuantumAlgorithmResearchTests/` 下是严格消费者：它们以独立模块导入库接口，核对公开定理的类型、定义展开与小实例结论。`AxiomAudit.lean` 在编译期审计库中全部定理的公理闭包，只允许 `propext`、`Classical.choice`、`Quot.sound`，遇到其他公理会使构建失败。
 
 ## 构建
 

@@ -1,4 +1,4 @@
-QuantumAmplitudeSearch
+QuantumAlgorithmResearch
 Copyright 2026 Qatlib Contributors.
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
@@ -54,3 +54,10 @@ The 295 Qatlib modules in this repository's transitive import closure are
 byte-identical to their state at 70cd56c9acc34b252bae8bc44fa8ed7329d655c2,
 the revision the source repository was locked at, and the two revisions pin
 the same versions of every other dependency.
+
+Package rename (2026-12-10): the package was renamed from
+QuantumAmplitudeSearch to QuantumAlgorithmResearch, and the test library from
+QuantumAmplitudeSearchTests to QuantumAlgorithmResearchTests, so that the package
+name matches the repository now that further general quantum algorithm units
+are added. Module paths and namespace prefixes follow the same rename. The
+export record above describes the original export and keeps the former names.
