@@ -106,8 +106,14 @@ repository: GibbsParentHamiltonian (393) and GibbsParentForm (2). Changes:
   the research drafts of the source repository, its internal unit
   identifiers, pull request numbers or review wording; the wording changes
   are listed in the pull request;
-- no statement was changed. Outside comments, every exported file equals the
-  source file after the module-path and namespace rename, byte for byte.
+- the compatibility bridge at the end of
+  GibbsParentHamiltonian/ProductStateDomination.lean was removed. It
+  re-exported three names under a second legacy root; the rename maps that
+  root to the namespace of the original declarations, so the bridge would
+  export the namespace to itself. The three names are unchanged;
+- no statement was changed. Outside comments and that bridge, every exported
+  file equals the source file after the module-path and namespace rename,
+  byte for byte.
 After this batch the transitive Qatlib import closure of this repository has
 592 modules, all byte-identical between the two Qatlib revisions
 named above.

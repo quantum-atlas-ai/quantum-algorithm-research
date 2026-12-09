@@ -9396,10 +9396,3 @@ theorem tfim2Asm_eigen_corner (J h β : ℝ) (hJ : 0 < J) (hh : 0 < h) :
 end PairAssembly2Connect
 
 end QuantumAlgorithmResearch.GibbsParentHamiltonian
-
--- Keep the baseline scratch consumer's spelling while the declarations
--- retain their original public namespace.
-namespace QuantumAlgorithmResearch.GibbsParentHamiltonian
-export QuantumAlgorithmResearch.GibbsParentHamiltonian
-  (tfimQForm tfim_wpf_to_QF tfim_hcmp_sum)
-end QuantumAlgorithmResearch.GibbsParentHamiltonian
