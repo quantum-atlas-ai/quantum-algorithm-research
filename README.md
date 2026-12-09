@@ -1,6 +1,6 @@
 # QuantumAlgorithmResearch
 
-通用量子算法研究主线的 Lean 4 形式化，单元覆盖量子振幅估计与搜索、量子线性系统求解、量子信号处理、开放系统与 HAM-T 模拟、图上查询、有限域搜索、Gibbs 父 Hamiltonian 的谱隙比较，以及量子信号处理多项式的零裕量谱分解和周期 Q1 有限元算子的量子访问。本仓是从 QuantumAtlas 开放问题研究仓按主线抽出的公开快照：只含 Lean 源码、严格消费者与一份简要的形式化笔记，不含问题卡、研究稿或内部评审记录。
+通用量子算法研究主线的 Lean 4 形式化，单元覆盖量子振幅估计与搜索、量子线性系统求解、量子信号处理、开放系统与 HAM-T 模拟、图上查询、有限域搜索、Gibbs 父 Hamiltonian 的谱隙比较，量子信号处理多项式的零裕量谱分解和周期 Q1 有限元算子的量子访问，以及历史态的时间积分估计和交换子敏感 LCHS 的联合率与重标度制备。本仓是从 QuantumAtlas 开放问题研究仓按主线抽出的公开快照：只含 Lean 源码、严格消费者与一份简要的形式化笔记，不含问题卡、研究稿或内部评审记录。
 
 - 包名：`QuantumAlgorithmResearch`；测试库：`QuantumAlgorithmResearchTests`。
 - 工具链：`leanprover/lean4:v4.35.0`，`autoImplicit = false`。
@@ -9,7 +9,7 @@
 
 ## 内容
 
-1760 个库模块、644 个严格消费者，按研究单元组织：
+2491 个库模块、836 个严格消费者，按研究单元组织：
 
 | 单元 | 模块 | 内容 |
 | --- | ---: | --- |
@@ -39,6 +39,8 @@
 | `MultivarQsp` | 3 | 多变量 QSP 编码核心的补充结论：系数按正常数缩放时质量、制备与 LCU 酉的缩放，有理权重数据的 dyadic 值与位宽，成对制备读出的 Hadamard 与相位字 |
 | `RitzQuantumAccess` | 325 | 周期 Q1 有限元算子的量子访问：质量与刚度矩阵的 Fourier 对角化；约化 Ritz、Green、新节点提升、质量振幅与转移算子的块编码及其 QFT、均值线路；门数与线宽的多项式界和绝对精度；加权胞元装配、Schur 补的稳定性与逆；移位 Schur 权搜索、参考根与付费幂、几何选择器 |
 | `Concepts/GraphDecomposition` | 6 | 图分解的费用界：GF(2) 割签名的秩界、袋动态规划转移与汇合费用的上界、分解树表规模界，以及对称乘积三次缺陷的局部化壳层和关联界 |
+| `DenseHistory` | 300 | 历史态的局部截断与稠密输出：局部 Z/ZZ 链上时间积分 J = ∫⟨ψ(t), O(t)ψ(t)⟩dt 的估计。零频密度增广与正 sinc 幂核的有限窗滤波、Bohr 间隔与中点求积、光锥截断的局域性比较；二进制与 Pauli 时钟字、Taylor LCU 字、边界 Majorana 积分的稠密 ODE 与稀疏作用两条路线、带费用账本的振幅估计与读出，以及两类困难族的查询下界 |
+| `LCHSCommutatorScaling` | 431 | 交换子敏感 LCHS 的联合率与重标度制备：一对反对易酉对合的重标度三项 LCU 线路及其精确 Gram 范数与成功概率；核、求积与内模拟联合率的比较与正证书障碍；连通核 Banach 尺度流、旋转正规形、Pauli 权重壳层与暗子空间 Schur 约化等分析结论；逐位有限栈机器上的 Taylor/Horner 记录、相位与系数生成；native 字编译器、带重试的控制器及其时空界；测量型多乘积公式消费者 |
 
 各单元的形式化范围与未覆盖边界见 [docs/formalization.md](docs/formalization.md)。`verification/QuantumAlgorithmResearchTests/` 下是严格消费者：它们以独立模块导入库接口，核对公开定理的类型、定义展开与小实例结论。`AxiomAudit.lean` 在编译期审计库中全部定理的公理闭包，只允许 `propext`、`Classical.choice`、`Quot.sound`，遇到其他公理会使构建失败。`GraphDecomposition/AxiomAudit.lean` 另对图分解单元的 33 个具名定理逐条列出 `#print axioms`。
 
