@@ -144,3 +144,24 @@
 - `EGZSearch`（EGZ 块搜索的可计算外壳及其枚举成本模型）、`R1Recursion`（递归状态机与单步合并成本账本）、`Selection`（由抽屉原理的证明得到的可计算选择规则，`firstCollision_isSome`）。
 
 边界：均匀 `poly(np)` 时间内求解的问题仍未解决。
+
+## `GibbsParentHamiltonian`（393 个模块）
+
+命名空间 `QuantumAlgorithmResearch.GibbsParentHamiltonian` 及各模块声明的子命名空间。研究对象是 Gibbs 父 Hamiltonian：把 KMS 对称的 Gibbs 生成元写成非交换一阶算子的正平方积分，比较替换积分权重（CKG 连续权重、DLL 时间平均，以及各自的阻尼形式）后各父算子的能量与最小正谱隙。有限模型与证书复用公开库的 `Qatlib.Concepts.GibbsSource.*` 与 `Qatlib.Papers.GibbsSampl26.*`。
+
+- 有限字证书与单节点谱隙：`FiniteCellWordRecovery`、`FiniteCellWordGap`、`FiniteCellWordClockGap`（`actual_damped_gap_floor`、`diagonal_actual_damped_gap_floor`）与 `DiagonalCellWordCertificate`。
+- 三能级固定投影族：`ThreeLevelWordDual`、`ThreeLevelPhysicalBridge`、`ThreeLevelThermalBridge`、`ThreeLevelClockInvariantForm`（`physicalTimeAverage_comparison`）、`ThreeLevelCollisionGap`、`ThreeLevelCollisionCoverage`（`physical_gap_interval`、`spectral_gap_interval`）与 `ThreeLevelOrder201Gap`。
+- 三能级完整五变量立方体：`ThreeLevelFullCubeFiniteReduction` 把正性义务化为显式残差矩阵的有限正性；`ThreeLevelFullCubeGap` 的 `clockGap_comparison_twenty_of_finite_PSD`、`physicalGap_interval_twenty_of_finite_PSD` 在该前提下给出 20 倍时钟比较与物理谱隙区间。
+- 时钟与有限节点规则：`HarmonicClockLowerBound`（`harmonicClock_card_lower_bound`）、`HarmonicClockAttainment`、`HarmonicThreeNode`、`GaussianClockTrace`、`GaussianClockRayleigh`、`DimerClockGapFloor`、`PairedShellClock`、`CentroidConvolvedRuleData`、`SechDyadicRuleData`、`DllCertifiedNodeSpectrum`（`physicalLocalPauliDllNodePositiveGap`）、`CenteredCkgNodeSpectrum`、`IncrementalCkgNodeSpectrum`、`SymmetricCkgNodeSpectrum`。
+- 交换 Pauli 积模型与完整对角模型：`CommutingPauliComparison`（`physicalPauliProductDll_comparison`、`physicalPauliProductCkg_comparison`）、`CommutingPauliEvenComparison`、`CommutingPauliSupportComparison`、`FullDiagonalPauliExactGap`（`fullDiagonalPauli_gaps_eq_population`）、`FullPopulationSpectrum`（`fullPopulationGap_pos`）、`OneAtomGaussianComparison`、`OneAtomQuadraticAccuracy`。
+- 阻尼核与跨族比较：`DampedCrossFamilyComparison`（`physicalCkgDampedEnergy_le_dllDampedEnergy`）、`GeneralDllDampedKernel`、`DllDampedKernelGeneral`、`GeneralDllDampedSpectrum`（`physicalLocalPauliDllDampedPositiveGap_formGap`）、`DampedGap`。
+- 真正非交换的 Pauli 积 Hamiltonian：`NoncommutingPauliGradient`、`HermitianCommutatorSeries`、`NoncommutingSharpModular`、`IteratedPauliSourceGradient` 给出局部模乘子与嵌套交换子估计；`NoncommutingHighTemperatureComparison`、`NoncommutingCenteredComparison`、`NoncommutingEvenComparison`（`physicalPauliProductDllDampedEnergy_two_sided_noncommuting_evenTime`）、`NoncommutingTenthComparison`、`NoncommutingCkgNodeBounds` 给出 DLL 与 CKG 的能量及谱隙比较。
+- 平方梯度恢复：`BalancedCarGradientGap`、`TemperatureCarGradientGap`、`NonorthogonalCarRecovery`、`PartialPolarRecovery`（`partialPolar_gibbs_recovery`）、`LocalRecoveryPhysicalGap`（`physicalDll_positiveGap_of_recoveryFrame`）。
+- 能带与慢子空间泄漏：`EnergyBandLeakage`、`LowSpectralBandLeakage`、`LowSpectralTraceLeakage`、`BlockResidualLeakage`、`BlockSpectralCertification`、`CenteredResidualProjection`、`GaussianModeIsolation`。
+- 单站点支配与两比特胞元：`ProductStateDomination`（`twoLevelRatio_lt_three_halves` 给出两能级模型的 `3/2` 上界）、`SplitPairDomination`、`EntangledCellGeometry`、`EntangledSchurKernel`、`ExchangeCellFrame`、`ParityCellWordTwo`。
+
+边界：若干结论以语句中写明的有限证书、有限正性或参数窗口为前提，例如三能级立方体的结论只在显式残差矩阵半正定时成立，非交换比较只在各自陈述的参数窗口内成立；完整立方体的数值正性、普遍字证书的构造与问题级的一般谱隙下界没有在本单元内闭合。各模块的假设以其声明为准。
+
+## `GibbsParentForm`（2 个模块）
+
+命名空间 `QuantumAlgorithmResearch.GibbsParentForm.FormAlgebra`。`PauliCommutant` 给出 CSS Pauli 矩阵的基本恒等式，并用 `singleSitePauli_commutant_scalar` 证明与全部单站点 Pauli X、Z 矩阵交换的矩阵是标量；`PauliCommutantFin` 是公开库对应结论的相容命名（`singleSitePauli_commutant_scalar_fin`、`card_regIndexEquiv`），为既有消费者保留原声明名。

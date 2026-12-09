@@ -1,6 +1,6 @@
 # QuantumAlgorithmResearch
 
-通用量子算法研究主线的 Lean 4 形式化，单元覆盖量子振幅估计与搜索、量子线性系统求解、量子信号处理、开放系统与 HAM-T 模拟、图上查询和有限域搜索。本仓是从 QuantumAtlas 开放问题研究仓按主线抽出的公开快照：只含 Lean 源码、严格消费者与一份简要的形式化笔记，不含问题卡、研究稿或内部评审记录。
+通用量子算法研究主线的 Lean 4 形式化，单元覆盖量子振幅估计与搜索、量子线性系统求解、量子信号处理、开放系统与 HAM-T 模拟、图上查询、有限域搜索，以及 Gibbs 父 Hamiltonian 的谱隙比较。本仓是从 QuantumAtlas 开放问题研究仓按主线抽出的公开快照：只含 Lean 源码、严格消费者与一份简要的形式化笔记，不含问题卡、研究稿或内部评审记录。
 
 - 包名：`QuantumAlgorithmResearch`；测试库：`QuantumAlgorithmResearchTests`。
 - 工具链：`leanprover/lean4:v4.35.0`，`autoImplicit = false`。
@@ -9,7 +9,7 @@
 
 ## 内容
 
-396 个库模块、144 个严格消费者，按研究单元组织：
+791 个库模块、338 个严格消费者，按研究单元组织：
 
 | 单元 | 模块 | 内容 |
 | --- | ---: | --- |
@@ -32,6 +32,8 @@
 | `CouplingQsampleLifting` | 7 | 量子化耦合的 qsample 提升：重置与循环移位族的固定误差反例、平稳质量公式与逆最小质量前因子的必要阶 |
 | `SinglePairResistance` | 27 | 有界度扩展图上单对有效电阻的量子查询：秩一电流见证、截断扩散、显式 MGG 扩展图的谱隙、字查询下界与 `13n` 次扫描的上界 |
 | `FiniteFieldZeroSum` | 6 | 有限域向量零和搜索：问题模型与阈值界、Olson 非消失引理与理想幂过滤、EGZ 块搜索、递归状态机与可计算选择规则 |
+| `GibbsParentHamiltonian` | 393 | Gibbs 父 Hamiltonian 的保谱权重简化：CKG 连续权重、DLL 时间平均及各自阻尼形式下父算子的能量和最小正谱隙比较；含有限字证书与单节点谱隙、三能级固定投影族的碰撞面谱隙、谐波与有限节点时钟、交换和真正非交换的 Pauli 积模型、CAR 平方梯度恢复、慢子空间泄漏与两比特胞元支配 |
+| `GibbsParentForm` | 2 | Pauli 交换子的有限指标相容命名：`FormAlgebra.PauliCommutantFin` 转发公开库的三个声明，`FormAlgebra.PauliCommutant` 证明单站点 Pauli 交换子是标量 |
 
 各单元的形式化范围与未覆盖边界见 [docs/formalization.md](docs/formalization.md)。`verification/QuantumAlgorithmResearchTests/` 下是严格消费者：它们以独立模块导入库接口，核对公开定理的类型、定义展开与小实例结论。`AxiomAudit.lean` 在编译期审计库中全部定理的公理闭包，只允许 `propext`、`Classical.choice`、`Quot.sound`，遇到其他公理会使构建失败。
 
