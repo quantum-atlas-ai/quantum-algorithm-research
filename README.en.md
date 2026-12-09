@@ -1,6 +1,6 @@
 # QuantumAlgorithmResearch
 
-Lean 4 formalization of the general quantum algorithm research line; the units cover quantum amplitude estimation and search, quantum linear-system solving, quantum signal processing, open-system and HAM-T simulation, graph queries and finite-field search. This repository is a public snapshot exported from the QuantumAtlas open-question research repository: it contains only Lean sources, strict consumers and a short formalization note — no question cards, research drafts or internal review records.
+Lean 4 formalization of the general quantum algorithm research line; the units cover quantum amplitude estimation and search, quantum linear-system solving, quantum signal processing, open-system and HAM-T simulation, graph queries, finite-field search, and spectral gaps of Gibbs parent Hamiltonians. This repository is a public snapshot exported from the QuantumAtlas open-question research repository: it contains only Lean sources, strict consumers and a short formalization note — no question cards, research drafts or internal review records.
 
 - Package: `QuantumAlgorithmResearch`; test library: `QuantumAlgorithmResearchTests`.
 - Toolchain: `leanprover/lean4:v4.35.0`, `autoImplicit = false`.
@@ -9,7 +9,7 @@ Lean 4 formalization of the general quantum algorithm research line; the units c
 
 ## Contents
 
-396 library modules and 144 strict consumers, organized by research unit:
+791 library modules and 338 strict consumers, organized by research unit:
 
 | Unit | Modules | Contents |
 | --- | ---: | --- |
@@ -32,6 +32,8 @@ Lean 4 formalization of the general quantum algorithm research line; the units c
 | `CouplingQsampleLifting` | 7 | qsample lifting of quantized couplings: a fixed-error counterexample for the reset and cyclic-shift family, the stationary-mass formula, and the necessary order of inverse-minimum-mass prefactors |
 | `SinglePairResistance` | 27 | Quantum queries for single-pair effective resistance on bounded-degree expanders: rank-one current witnesses, clipped diffusion, the spectral gap of the explicit MGG expanders, the word-query lower bound and the `13n`-scan upper bound |
 | `FiniteFieldZeroSum` | 6 | Finite-field vector zero-sum search: the problem model and threshold bounds, Olson's nonvanishing lemma and ideal-power filtration, EGZ block search, the recursion state machine and a computable selection rule |
+| `GibbsParentHamiltonian` | 393 | Spectrum-preserving weight simplification of Gibbs parent Hamiltonians: energy and least positive gap comparisons of the parents under the CKG continuous weight, the DLL time average and their damped forms; finite-word certificates and single-node gaps, collision-face gaps of the three-level fixed projection family, harmonic and finite-node clocks, commuting and genuinely noncommuting Pauli-product models, CAR squared-gradient recovery, slow-subspace leakage and two-qubit cell domination |
+| `GibbsParentForm` | 2 | Compatibility names for the finite-index Pauli commutant: `FormAlgebra.PauliCommutantFin` forwards three declarations of the public library, and `FormAlgebra.PauliCommutant` proves that the single-site Pauli commutant is scalar |
 
 The scope of each unit and the boundaries that are not covered are in [docs/formalization.md](docs/formalization.md). `verification/QuantumAlgorithmResearchTests/` holds the strict consumers: independent modules that import the library interfaces and check public theorem types, definitional unfolding and small-instance conclusions. `AxiomAudit.lean` audits the axiom closure of every theorem in the library at compile time; only `propext`, `Classical.choice` and `Quot.sound` are allowed, and any other axiom fails the build.
 
