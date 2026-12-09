@@ -1,6 +1,6 @@
 # QuantumAlgorithmResearch
 
-Lean 4 formalization of the general quantum algorithm research line; the units cover quantum amplitude estimation and search, quantum linear-system solving, quantum signal processing, open-system and HAM-T simulation, graph queries, finite-field search, and spectral gaps of Gibbs parent Hamiltonians. This repository is a public snapshot exported from the QuantumAtlas open-question research repository: it contains only Lean sources, strict consumers and a short formalization note — no question cards, research drafts or internal review records.
+Lean 4 formalization of the general quantum algorithm research line; the units cover quantum amplitude estimation and search, quantum linear-system solving, quantum signal processing, open-system and HAM-T simulation, graph queries, finite-field search, spectral gaps of Gibbs parent Hamiltonians, zero-margin spectral factorization of quantum signal processing polynomials, and quantum access to periodic Q1 finite-element operators. This repository is a public snapshot exported from the QuantumAtlas open-question research repository: it contains only Lean sources, strict consumers and a short formalization note — no question cards, research drafts or internal review records.
 
 - Package: `QuantumAlgorithmResearch`; test library: `QuantumAlgorithmResearchTests`.
 - Toolchain: `leanprover/lean4:v4.35.0`, `autoImplicit = false`.
@@ -9,7 +9,7 @@ Lean 4 formalization of the general quantum algorithm research line; the units c
 
 ## Contents
 
-791 library modules and 338 strict consumers, organized by research unit:
+1760 library modules and 644 strict consumers, organized by research unit:
 
 | Unit | Modules | Contents |
 | --- | ---: | --- |
@@ -34,8 +34,13 @@ Lean 4 formalization of the general quantum algorithm research line; the units c
 | `FiniteFieldZeroSum` | 6 | Finite-field vector zero-sum search: the problem model and threshold bounds, Olson's nonvanishing lemma and ideal-power filtration, EGZ block search, the recursion state machine and a computable selection rule |
 | `GibbsParentHamiltonian` | 393 | Spectrum-preserving weight simplification of Gibbs parent Hamiltonians: energy and least positive gap comparisons of the parents under the CKG continuous weight, the DLL time average and their damped forms; finite-word certificates and single-node gaps, collision-face gaps of the three-level fixed projection family, harmonic and finite-node clocks, commuting and genuinely noncommuting Pauli-product models, CAR squared-gradient recovery, slow-subspace leakage and two-qubit cell domination |
 | `GibbsParentForm` | 2 | Compatibility names for the finite-index Pauli commutant: `FormAlgebra.PauliCommutantFin` forwards three declarations of the public library, and `FormAlgebra.PauliCommutant` proves that the single-site Pauli commutant is scalar |
+| `QSPZeroMarginDeflation` | 625 | Spectral factorization of quantum signal processing polynomials with zero margin: exact recognition of the unit-circle Cayley boundary block, the three-way classification of quadratic inputs with finite dyadic outputs, and deflation and reinsertion of boundary roots; four-FFT coefficient generation for convex and positive Laurent profiles, with the optimal Gram-Cauchy and Chebyshev annulus widths; scan costs and space bounds of the Gaussian dyadic integer pipeline (division, logarithm, exponential, phase reduction, split exponential); noisy contact location, the Hermitian native sampling chain, and the Hankel reference solve for real even Chebyshev responses with its QSP circuit correspondence |
+| `RitzAccess` | 10 | Boolean-DAG parts of the Ritz numerical pipeline: value, resources and coherent legality of the square root, the signed expression, the table threshold and the word encoding, continuing the layer of the same name in the public library |
+| `MultivarQsp` | 3 | Supplementary results of the multivariate QSP encoding core: scaling of mass, preparation and LCU unitary when the coefficients are scaled by a positive constant, dyadic values and bit widths of rational weight data, and the Hadamard and phase words of the paired-prepare readout |
+| `RitzQuantumAccess` | 325 | Quantum access to periodic Q1 finite-element operators: the Fourier diagonalization of the mass and stiffness matrices; block encodings of the reduced Ritz, Green, new-node lift, mass-amplitude and transfer operators with their QFT and mean circuits; polynomial gate and width bounds with absolute precision; weighted cell assembly, and the stability and inverse of the Schur complement; the shifted Schur weight search, the reference root and paid powers, and the geometric selector |
+| `Concepts/GraphDecomposition` | 6 | Cost bounds for graph decomposition: rank bounds of GF(2) cut signatures, upper bounds for the bag dynamic-programming transition and join costs and for the table size of a decomposition tree, and the localized shell and incidence bounds for the cubic defect of symmetric products |
 
-The scope of each unit and the boundaries that are not covered are in [docs/formalization.md](docs/formalization.md). `verification/QuantumAlgorithmResearchTests/` holds the strict consumers: independent modules that import the library interfaces and check public theorem types, definitional unfolding and small-instance conclusions. `AxiomAudit.lean` audits the axiom closure of every theorem in the library at compile time; only `propext`, `Classical.choice` and `Quot.sound` are allowed, and any other axiom fails the build.
+The scope of each unit and the boundaries that are not covered are in [docs/formalization.md](docs/formalization.md). `verification/QuantumAlgorithmResearchTests/` holds the strict consumers: independent modules that import the library interfaces and check public theorem types, definitional unfolding and small-instance conclusions. `AxiomAudit.lean` audits the axiom closure of every theorem in the library at compile time; only `propext`, `Classical.choice` and `Quot.sound` are allowed, and any other axiom fails the build. `GraphDecomposition/AxiomAudit.lean` additionally lists `#print axioms` for the 33 named theorems of the graph-decomposition unit.
 
 ## Build
 

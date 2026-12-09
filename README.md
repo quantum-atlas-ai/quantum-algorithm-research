@@ -1,6 +1,6 @@
 # QuantumAlgorithmResearch
 
-通用量子算法研究主线的 Lean 4 形式化，单元覆盖量子振幅估计与搜索、量子线性系统求解、量子信号处理、开放系统与 HAM-T 模拟、图上查询、有限域搜索，以及 Gibbs 父 Hamiltonian 的谱隙比较。本仓是从 QuantumAtlas 开放问题研究仓按主线抽出的公开快照：只含 Lean 源码、严格消费者与一份简要的形式化笔记，不含问题卡、研究稿或内部评审记录。
+通用量子算法研究主线的 Lean 4 形式化，单元覆盖量子振幅估计与搜索、量子线性系统求解、量子信号处理、开放系统与 HAM-T 模拟、图上查询、有限域搜索、Gibbs 父 Hamiltonian 的谱隙比较，以及量子信号处理多项式的零裕量谱分解和周期 Q1 有限元算子的量子访问。本仓是从 QuantumAtlas 开放问题研究仓按主线抽出的公开快照：只含 Lean 源码、严格消费者与一份简要的形式化笔记，不含问题卡、研究稿或内部评审记录。
 
 - 包名：`QuantumAlgorithmResearch`；测试库：`QuantumAlgorithmResearchTests`。
 - 工具链：`leanprover/lean4:v4.35.0`，`autoImplicit = false`。
@@ -9,7 +9,7 @@
 
 ## 内容
 
-791 个库模块、338 个严格消费者，按研究单元组织：
+1760 个库模块、644 个严格消费者，按研究单元组织：
 
 | 单元 | 模块 | 内容 |
 | --- | ---: | --- |
@@ -34,8 +34,13 @@
 | `FiniteFieldZeroSum` | 6 | 有限域向量零和搜索：问题模型与阈值界、Olson 非消失引理与理想幂过滤、EGZ 块搜索、递归状态机与可计算选择规则 |
 | `GibbsParentHamiltonian` | 393 | Gibbs 父 Hamiltonian 的保谱权重简化：CKG 连续权重、DLL 时间平均及各自阻尼形式下父算子的能量和最小正谱隙比较；含有限字证书与单节点谱隙、三能级固定投影族的碰撞面谱隙、谐波与有限节点时钟、交换和真正非交换的 Pauli 积模型、CAR 平方梯度恢复、慢子空间泄漏与两比特胞元支配 |
 | `GibbsParentForm` | 2 | Pauli 交换子的有限指标相容命名：`FormAlgebra.PauliCommutantFin` 转发公开库的三个声明，`FormAlgebra.PauliCommutant` 证明单站点 Pauli 交换子是标量 |
+| `QSPZeroMarginDeflation` | 625 | 量子信号处理多项式的零裕量谱分解：单位圆 Cayley 边界块的精确识别、二次输入的三分分类与有限 dyadic 输出，边界根的缩减与重插入；凸剖面与正 Laurent 剖面的四次 FFT 系数生成、Gram–Cauchy 与 Chebyshev 环带的最优宽度；Gaussian dyadic 整数流水线（除法、对数、指数、相位归约、分离指数）的扫描费用与空间界；带噪接触定位、Hermitian 原生采样链，以及实偶 Chebyshev 响应的 Hankel 参考求解与 QSP 线路对应 |
+| `RitzAccess` | 10 | Ritz 数值流水线的布尔 DAG 部件：平方根、带符号表达式、查表阈值与字编码的数值读回、资源与相干合法性，接续公开库的同名线路层 |
+| `MultivarQsp` | 3 | 多变量 QSP 编码核心的补充结论：系数按正常数缩放时质量、制备与 LCU 酉的缩放，有理权重数据的 dyadic 值与位宽，成对制备读出的 Hadamard 与相位字 |
+| `RitzQuantumAccess` | 325 | 周期 Q1 有限元算子的量子访问：质量与刚度矩阵的 Fourier 对角化；约化 Ritz、Green、新节点提升、质量振幅与转移算子的块编码及其 QFT、均值线路；门数与线宽的多项式界和绝对精度；加权胞元装配、Schur 补的稳定性与逆；移位 Schur 权搜索、参考根与付费幂、几何选择器 |
+| `Concepts/GraphDecomposition` | 6 | 图分解的费用界：GF(2) 割签名的秩界、袋动态规划转移与汇合费用的上界、分解树表规模界，以及对称乘积三次缺陷的局部化壳层和关联界 |
 
-各单元的形式化范围与未覆盖边界见 [docs/formalization.md](docs/formalization.md)。`verification/QuantumAlgorithmResearchTests/` 下是严格消费者：它们以独立模块导入库接口，核对公开定理的类型、定义展开与小实例结论。`AxiomAudit.lean` 在编译期审计库中全部定理的公理闭包，只允许 `propext`、`Classical.choice`、`Quot.sound`，遇到其他公理会使构建失败。
+各单元的形式化范围与未覆盖边界见 [docs/formalization.md](docs/formalization.md)。`verification/QuantumAlgorithmResearchTests/` 下是严格消费者：它们以独立模块导入库接口，核对公开定理的类型、定义展开与小实例结论。`AxiomAudit.lean` 在编译期审计库中全部定理的公理闭包，只允许 `propext`、`Classical.choice`、`Quot.sound`，遇到其他公理会使构建失败。`GraphDecomposition/AxiomAudit.lean` 另对图分解单元的 33 个具名定理逐条列出 `#print axioms`。
 
 ## 构建
 

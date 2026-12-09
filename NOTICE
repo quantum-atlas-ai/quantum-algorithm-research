@@ -117,3 +117,37 @@ repository: GibbsParentHamiltonian (393) and GibbsParentForm (2). Changes:
 After this batch the transitive Qatlib import closure of this repository has
 592 modules, all byte-identical between the two Qatlib revisions
 named above.
+
+Fourth batch (2026-12-10): five units with 969 library modules and 306 strict
+consumers were added from commit 35f0d26d7a0f7f9a0ea94d0f6fc05e5c4bf98527 of the same source
+repository: QSPZeroMarginDeflation (625), RitzAccess (10), MultivarQsp (3),
+RitzQuantumAccess (325) and Concepts/GraphDecomposition (6). Changes:
+- the namespace prefix QatlibDev.OpenQuestions became
+  QuantumAlgorithmResearch, and so did the public-library root
+  Qatlib.LCHSCommutatorScaling that two modules of Concepts/GraphDecomposition
+  borrow for their sub-namespace GraphRemainder; the test root
+  QatlasOpenQuestionTests became QuantumAlgorithmResearchTests, and module
+  paths follow the same rule. Sub-namespaces without a shared prefix, such as
+  CircuitSimulationCostFrontier of GraphDecomposition and NoReclaim of
+  QSPZeroMarginDeflation, keep their names, as do the consumer namespaces
+  that start with Qatlib.Tests or Tests;
+- 2 research-tracking lines were removed from two files;
+- comments in 11 files were reworded so that they no longer refer to
+  the research drafts of the source repository or to review wording; the
+  wording changes are listed in the pull request;
+- in 59 files the bare root QatlibDev was dropped from 64
+  plain open commands; after the rename it names no namespace, so the entry
+  was redundant;
+- one consumer file and one axiom-audit file that a unit of this batch
+  shares with a unit staying in the source repository were split by line:
+  the seven graph-cost consumers are in
+  verification/QuantumAlgorithmResearchTests/GraphDecomposition/CostConsumers.lean
+  and the 33 audit lines of the graph-decomposition theorems in the
+  neighbouring AxiomAudit.lean; the circuit-cost parts stay in the source
+  repository, and no statement was changed;
+- outside comments, every exported file equals the source file after the
+  module-path and namespace rename, byte for byte, except for the dropped
+  open entries and the two split files.
+After this batch the transitive Qatlib import closure of this repository has
+708 modules, all byte-identical between the two Qatlib revisions
+named above.

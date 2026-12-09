@@ -165,3 +165,46 @@
 ## `GibbsParentForm`（2 个模块）
 
 命名空间 `QuantumAlgorithmResearch.GibbsParentForm.FormAlgebra`。`PauliCommutant` 给出 CSS Pauli 矩阵的基本恒等式，并用 `singleSitePauli_commutant_scalar` 证明与全部单站点 Pauli X、Z 矩阵交换的矩阵是标量；`PauliCommutantFin` 是公开库对应结论的相容命名（`singleSitePauli_commutant_scalar_fin`、`card_regIndexEquiv`），为既有消费者保留原声明名。
+
+## `QSPZeroMarginDeflation`（625 个模块）
+
+命名空间 `QuantumAlgorithmResearch.QSPZeroMarginDeflation`，不回收口径的部分在子命名空间 NoReclaim。研究对象是量子信号处理多项式在单位圆上裕量为零时的谱分解：输入是整数或有理系数的多项式 P，在单位圆上满足 |P| ≤ 1 且有接触点；目标是可执行的有限算法，它返回互补因子 W 的 dyadic 数组，使原多项式的全圆残差不超过 2^-s。各模块围绕同一批实际程序给出正确性、数值精度、扫描费用与空间结论。
+
+- 边界 Cayley 块：`BoundaryCayleyModel` 识别二次整数系数的整个边界块；`BoundaryCayleyClassification` 把有界的二次零裕量输入分成三类（`boundary_cayley_classification_certificate`）；`boundary_cayley_general_source_endpoint` 对每个这样的输入与每个精度给出实际运行的 dyadic 输出，`BoundaryCayleyRotationEndpoint` 把结果旋回原坐标，`BoundaryCayleyKnownPoleComplete` 与 `BoundaryCayleyTailEndpoint` 处理已知极点与严格仿射尾两个子类；`boundary_cayley_rotation_signed_source_endpoint` 另证单位圆上每点的单侧亏量 0 ≤ 1 − ‖P‖² − ‖W‖² ≤ 2^-s。
+- 边界根的缩减与重插入：`BoundaryDeflationSweep`（`boundary_deflation_sweep_certificate`）、`BoundaryDeflationMultiplicity`、`BoundaryReinsertionEndpoint`（`boundary_reinsertion_residual_certificate`）；`WrongRoot` 说明换位的根给不出精确剖面；`exact_completion_sharpness` 说明所给输入族的每个精确补全都有平方根型的端点敏感性，单位球边界处不存在一致的 Lipschitz 补全界，`saturated_completion_not_lipschitz` 在饱和的二次输入类上给出同样的障碍。
+- 剖面与四次 FFT 生成：`ConvexCertificate`（`convex_input_certificate`）、`ZeroMarginFFT`（`convex_zero_margin_fft_residual`）、`CountedCorrectness`、`CountedCost`、`ProfileFFTModel`（`positive_profile_fft_accuracy`）、`ProfileLogSeries`（`positive_profile_log_series_exp`）、`ProfileSchwarz`、`HalfSpectrumModel`、`RegularizedFFTResidual`、`AnnulusFFTError`。
+- 环带界：`gram_chebyshev_maximal_open` 与 `gram_strict_cheb_optimal_certificate` 证明 Cauchy 环带剖面在环带上有正实部当且仅当环带半径不超过相应的 Chebyshev 宽度（`gramChebyshevWidth`、`gramStrictChebyshevWidth`），并给出恰好达到边界的饱和输入；`gram_sharp_annulus_obstruction` 对合法的饱和输入给出闭环带内的零点，说明宽度之外没有一致的无零保证。
+- 严格零下限的有限算法：`StrictFiniteFourierEndpoint`（`strict_finite_residual`）、`StrictFiniteRatioEndpoint`、`StrictRootSafeEndpoint`、`StrictGramFFTAnnulus`、`StrictGramUniformGrid`、`PaidFiniteRatioEndpoint`（`paid_finite_ratio_resource_endpoint`）；有理点查询 `StrictRationalPointCorrectness`、`CompactRationalPointCorrectness`、`RationalPointSensitivityEndpoint`。
+- Gaussian dyadic 整数流水线：`GaussianDyadicAccuracy`（`gaussian_dyadic_round_error`）、`GaussianDyadicOptimized`（基于实部的有限四次 FFT 流水线）、`GaussianDyadicDivision`（`gaussian_natural_division_correct`、`gaussian_natural_division_work_bits`）、`GaussianDyadicReduction`（`gaussian_phase_reduction_correct`）、`GaussianDyadicSplitExp`（`gaussian_split_exp_error`）、`GaussianDyadicSplitResources`（`gaussian_split_all_work_bits`）；NoReclaim 子目录在不回收的位竞技场口径下给出除法、乘法、FFT 与源转换的空间界，例如 `gaussian_division_arena_peak` 与 `gaussian_source_arena_peak_bound`。
+- 噪声输入：`NoisyContactLocator`、`NoisyContactProfile`、`NoisyProfileBounds`、`NoisyQuotientBounds`（`noisy_power_quotient_lipschitz`）、`NoisyProfileGamma`（`noisy_profile_gamma_correct`）、`NoisyLocatorGapFamily`、`RetainedInputRobust`（`table_exp_retained_input_robust`）、`NoisyTableOutput`（`table_exp_noisy_output`），以及 NoisyTable 开头的各阶段费用账本模块。
+- Hermitian 原生采样链：`HermitianNativeSampling`（`hermitian_native_samples_error`）、`HermitianNativeLog`（`hermitian_native_log_correct`）、`HermitianNativeHalf`、`HermitianNativeExp`（`hermitian_native_exp_correct`）、`HermitianNativeCircle`、`HermitianNativeCompletion`、`HermitianNativePrecision`、`HermitianNativeSelectedSource`、`HermitianNativeSplitExp`（`hermitian_native_split_series_parameter_bound`）与 `HermitianNativeSplitSource`（`noisy_profile_native_split_completion_correct`）。
+- 参考求解与 QSP 对应：`RHWHankelSolve`（`rhw_hankel_real_inverse`）、`RHWHankelStability`（`rhw_hankel_solution_stability`）、`RHWHankelEndpoint`、`RHWFixedSolveModel`、`RHWParameterModel`、`RHWFiniteAtanModel`；`rhw_qsp_bridge_original_response` 在实偶 Chebyshev 响应在区间 [0, 1] 上的幅值小于 1 且外因子规格给定时，把该响应等同于 QSP 桥接算子的虚部。
+- 表生成与费用账本：`TableExpLifetime`、`TableExpRetained`（`table_exp_retained_certificate`）、`TableGenerationLifetimeModel`。
+
+边界：多数结论以语句中写明的精度条件、网格、字长或剖面前提成立，例如 `hermitian_native_log_correct` 要求首变换的误差小于剖面的正下界；从目标精度自动选出全部参数，以及任意次数与一般噪声输入下的完整资源界，没有在本单元内闭合。各模块的假设以其声明为准。
+
+## `RitzAccess`（10 个模块）
+
+命名空间 `QuantumAlgorithmResearch.RitzAccess.CircuitPipeline`。五个模块各配一份数据模块，都是带 module 头的文件，只对外导出公开的部分。它们接续公开库 `Qatlib.Concepts.MatrixAccess.RitzPipeline` 的布尔 DAG 线路层：`BooleanDAGRoot`（`boolean_root_value`、`boolean_root_resources`）是平方根字，`BooleanDAGSignedExpression`（`boolean_signed_expr_value`）是带符号表达式，`BooleanDAGTableThreshold`（`boolean_table_threshold_value`）是查表阈值，`BooleanDAGWordEncoding`（`boolean_word_encode_value`、`boolean_signed_word_encode_exact`）与 `BooleanDAGSignedLowWord`（`boolean_signed_word_low_value`）是字编码与低位字。每个部件都证明数值读回、资源与相干合法性。
+
+## `MultivarQsp`（3 个模块）
+
+命名空间 `QuantumAlgorithmResearch.MultivarQsp.EncodingCore`。`PositiveCoefficientScaling` 证明系数乘以正常数 u 后，总质量、相位制备与 LCU 酉按同一因子缩放（`coefficientMass_positive_scale`、`coefficient_lcu_positive_scale`）；`RationalWeightBitWidth` 给出有理权重数据的 dyadic 取值与位宽（`rational_weight_data_actual_bit_width`）；`PairedPrepareConsumers` 是成对制备读出的消费者（`paired_readout_hadamard`、`testPhase_unitary`）。
+
+## `RitzQuantumAccess`（325 个模块）
+
+命名空间 `QuantumAlgorithmResearch.RitzQuantumAccess`。研究对象是二维周期网格上 Q1 有限元离散的算子，以及访问这些算子所需的量子线路；网格规模记为 N，多数结论对任意正 N 成立，块编码结论主要限于 N = 2^n。
+
+- 网格与 Fourier 坐标：`Q1GridCoordinates`、`Q1GridRitz`（`q1_grid8_ritz_inverse_difference`）、`Q1GridSchur` 从装配矩阵出发；`Q1PeriodicFourier`（`q1_grid_fourier_diagonal`）给出周期 Q1 矩阵的完整 Fourier 对角化，`Q1PeriodicTensor` 给出二维张量框架；`Q1ReducedTransfer`（`q1_periodic_reduced_transfer_2d_norm`）证明约化转移是压缩映射并保持常数模。
+- 块编码：`Q1GlobalFrequencyRitz`（`q1_global_frequency_ritz_approximate_block_encoding`）在频率坐标下编码 Ritz 修正；`Q1NodalDirectAccess`（`q1_nodal_direct_access_block_encoding`）在节点坐标下编码约化 Ritz 算子 `q1PeriodicReducedRitz2D`；`Q1NodalGreenAccess`（`q1_nodal_green_access_block_encoding`）、`Q1NodalNewNodeAccess`（`q1_nodal_new_node_access_block_encoding`）、`Q1MassAmplitudeAccess`（`q1_mass_amplitude_access_block_encoding`）、`Q1TransferAccess`（`q1_transfer_access_block_encoding`）与 `Q1TransferTensorAccess`（`q1_transfer_tensor_block_encoding`）以同一方式给出 Green 算子、新节点提升、质量振幅与转移算子的块编码。线路由 `Q1LSBQFT`（`q1_lsb_qft_positive_matrix`）、`Q1NodalQFT`（`q1_nodal_qft_original_W`）的傅里叶字和 `Q1ComputedMean`（`q1_computed_mean_corner`）的均值字组成。
+- 资源：`Q1GeneralAccessResources`、`Q1NodalDirectComplexity`（`q1_nodal_direct_access_polynomial_resources`、`q1_nodal_direct_access_absolute_precision`）、`Q1NodalGreenComplexity`、`Q1NodalNewNodeComplexity` 与 `Q1MassOriginalAbsolutePrecision` 给出全部门数与线宽的多项式界，以及达到绝对精度 2^-b 的参数选择。
+- 加权胞元与 Schur 补：`Q1WeightedCellAssembly`、`Q1WeightedCellTransfer`（`q1_weighted_cell_mass_galerkin`）、`Q1WeightedCellEnergy`（`q1_weighted_cell_mass_posDef`、`q1_weighted_cell_pencil_posDef`）、`Q1WeightedCellParity`、`Q1WeightedCellHarmonic`（`q1PairedCellHarmonic`）与 `Q1WeightedCellRitzCorrection` 从逐胞元的 Gram 和出发，经奇偶坐标与调和延拓得到 Schur 补、它的正定性与 Ritz 修正；`Q1LayeredCellFourier`（`q1_layered_transverse_unitary`）处理分层矩形装配与横向 Fourier 变换；`Q1NodalNewNodeSchurStability`（`q1_nodal_new_node_schur_stability`）证明节点 Schur 矩阵正定、范数不超过 4 且其逆的范数不超过 108。
+- 移位 Schur 与参考根：Q1ShiftedSchur 开头的模块给出移位 Schur 权搜索、概率稳定性（`q1_shifted_schur_actual_probability_error`）与逆目标，`Q1ReferenceRootPower`、`Q1ReferenceRootPhysicalError` 给出参考根与付费幂，`Q1GeometricStoppingLaw` 与 `Q1GeometricSelectorMiddle` 给出几何停止律与选择器。
+
+边界：块编码的归一化与误差以各自语句为准；任意 N 上的廉价 QFT、完整的线路工厂与图灵机费用、输入输出的物理转换，以及一般三维或非均匀系数的情形不在覆盖范围内。各模块的假设以其声明为准。
+
+## `Concepts/GraphDecomposition`（6 个模块）
+
+四个模块在命名空间 CircuitSimulationCostFrontier 中，两个在 `QuantumAlgorithmResearch.LCHSCommutatorScaling.GraphRemainder` 中。`SignatureBound` 研究 GF(2) 上的割签名：`natCard_range_mulVecLin` 给出矩阵值域大小的基数码形式，`signature_card`（`signature_card_le`）给出割矩阵的秩与签名像大小的关系，`cutRank_le_fullRank` 比较子图割与全图割的秩。`BagDPBound`（`stepCost_le`、`totalCost_le`）界定袋动态规划单个节点的转移费用，`JoinCostBound`（`tableSize_le`、`joinCost_le_leaf`）界定分解树的汇合费用，`UpperBoundLaw`（`tableEntries_le`、`total_table_le`）证明内部节点割秩不超过 w、兄弟叶两两不相交且叶集合于 A 时，表项总数不超过 |A|·2^w。`FiniteShellSums`（`localized_pair_sum_le`、`geometric_shell_norm_sum_le`）与 `SymmetricIncidenceCommutatorBudget`（`norm_nested_sum_le_of_overlap_rows`）给出对称乘积三次缺陷的局部化壳层和与关联界。
+
+边界：这些是上界与组合恒等式，不包含把图实际分解成给定割秩的树的算法，也不包含下界。
