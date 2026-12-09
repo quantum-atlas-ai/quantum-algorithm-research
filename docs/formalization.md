@@ -11,7 +11,7 @@
 - 支撑结构：Ramsey 读出与仪器、五阶段读出、相位展开、泄漏修复、已知目标的校准与恢复、逐点与期望查询下界。
 - 边界：结论针对语句中写明的有限原生 CP 树与 Kraus 执行模型，不是任意自适应机器的通用下界；各模块的假设以其声明为准。
 
-命名空间：本仓为 `QuantumAmplitudeSearch.InverseFreeAmplitudeEstimation`（源仓为 `QatlibDev.OpenQuestions.InverseFreeAmplitudeEstimation`）。
+命名空间：本仓为 `QuantumAlgorithmResearch.InverseFreeAmplitudeEstimation`（源仓为 `QatlibDev.OpenQuestions.InverseFreeAmplitudeEstimation`）。
 
 ## `InvFreeAmpRate`（1 个模块）
 
@@ -31,7 +31,7 @@
 
 ## `OrderedSearchConstants`（1 个模块）
 
-`TiSdpConsumer`，命名空间 `QuantumAmplitudeSearch.OrderedSearchConstants.Round01`，声明 `tiSdp60_success95_actual_consumer`。该结论以 SDP 可行性为前提；严格消费者在独立模块中核对其准确类型。
+`TiSdpConsumer`，命名空间 `QuantumAlgorithmResearch.OrderedSearchConstants.Round01`，声明 `tiSdp60_success95_actual_consumer`。该结论以 SDP 可行性为前提；严格消费者在独立模块中核对其准确类型。
 
 ## `HybridQueryCounting`（1 个模块）
 
