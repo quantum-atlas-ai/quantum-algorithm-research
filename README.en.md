@@ -31,6 +31,10 @@ lake exe get_cache   # fetch the prebuilt outputs of the public library and its 
 lake build           # build the library and all strict consumers (including the axiom audit)
 ```
 
+## Optional remote verification
+
+For a small, complete module closure, [Qatlib Lean Verification](https://lean-lsp.qatlas.chenzhaoyun.com) can run a remote build and independent axiom audit. Follow the [shared guide](https://github.com/quantum-atlas-ai/qatlib-tools/blob/main/docs/en/verification.md#remote-verifier) to compare this repository's Qatlib `rev` with the active revision in `/healthz`; submit only when they match. Only `passed` with an actual `AXIOM_AUDIT_OK` diagnostic counts as success. Remote verification does not replace the full build above or this repository's CI.
+
 ## Maintenance
 
 This repository is a snapshot of one research line, frozen at the source commit recorded in `NOTICE`, which also lists every change made during the export. The research itself (question cards, research drafts, later increments) continues in the source repository; module paths and namespaces were renamed as described in `NOTICE`, so use that commit when comparing against the source.
