@@ -224,53 +224,53 @@ theorem source_and_record_counts : SourceAndRecordCountTargets := by
 theorem unreduced_rotation_fields : UnreducedRotationFieldsTarget := by
   unfold UnreducedRotationFieldsTarget
   refine ⟨?_,?_,?_,?_,?_,?_⟩
-  · have hb := (LCHSCommutatorScaling.NativeWord.numeric_backend_projection halfInput oneInput zeroTime oneInput halfInput 57).symm
-    change (LCHSCommutatorScaling.RawSchedulePreparedWord.referenceOutput halfInput oneInput zeroTime oneInput halfInput).tapes 57=
-      LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput 89 at hb
+  · have hb := (QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numeric_backend_projection halfInput oneInput zeroTime oneInput halfInput 57).symm
+    change (QuantumAlgorithmResearch.LCHSCommutatorScaling.RawSchedulePreparedWord.referenceOutput halfInput oneInput zeroTime oneInput halfInput).tapes 57=
+      QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput 89 at hb
     rw [hb]
-    change LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput
-      (LCHSCommutatorScaling.NativeWord.rotationPort 0 0)=_
-    rw [LCHSCommutatorScaling.NativeWord.rotation_tape_eq]
+    change QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput
+      (QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.rotationPort 0 0)=_
+    rw [QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.rotation_tape_eq]
     decide
-  · have hb := (LCHSCommutatorScaling.NativeWord.numeric_backend_projection halfInput oneInput zeroTime oneInput halfInput 58).symm
-    change (LCHSCommutatorScaling.RawSchedulePreparedWord.referenceOutput halfInput oneInput zeroTime oneInput halfInput).tapes 58=
-      LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput 90 at hb
+  · have hb := (QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numeric_backend_projection halfInput oneInput zeroTime oneInput halfInput 58).symm
+    change (QuantumAlgorithmResearch.LCHSCommutatorScaling.RawSchedulePreparedWord.referenceOutput halfInput oneInput zeroTime oneInput halfInput).tapes 58=
+      QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput 90 at hb
     rw [hb]
-    change LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput
-      (LCHSCommutatorScaling.NativeWord.rotationPort 0 1)=_
-    rw [LCHSCommutatorScaling.NativeWord.rotation_tape_eq]
+    change QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput
+      (QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.rotationPort 0 1)=_
+    rw [QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.rotation_tape_eq]
     decide
-  · have hb := (LCHSCommutatorScaling.NativeWord.numeric_backend_projection halfInput oneInput zeroTime oneInput halfInput 59).symm
-    change (LCHSCommutatorScaling.RawSchedulePreparedWord.referenceOutput halfInput oneInput zeroTime oneInput halfInput).tapes 59=
-      LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput 91 at hb
+  · have hb := (QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numeric_backend_projection halfInput oneInput zeroTime oneInput halfInput 59).symm
+    change (QuantumAlgorithmResearch.LCHSCommutatorScaling.RawSchedulePreparedWord.referenceOutput halfInput oneInput zeroTime oneInput halfInput).tapes 59=
+      QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput 91 at hb
     rw [hb]
-    change LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput
-      (LCHSCommutatorScaling.NativeWord.rotationPort 0 2)=_
-    rw [LCHSCommutatorScaling.NativeWord.rotation_tape_eq]
+    change QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput
+      (QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.rotationPort 0 2)=_
+    rw [QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.rotation_tape_eq]
     decide
-  · have hb := (LCHSCommutatorScaling.NativeWord.numeric_backend_projection halfInput oneInput zeroTime oneInput halfInput 68).symm
-    change (LCHSCommutatorScaling.RawSchedulePreparedWord.referenceOutput halfInput oneInput zeroTime oneInput halfInput).tapes 68=
-      LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput 100 at hb
+  · have hb := (QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numeric_backend_projection halfInput oneInput zeroTime oneInput halfInput 68).symm
+    change (QuantumAlgorithmResearch.LCHSCommutatorScaling.RawSchedulePreparedWord.referenceOutput halfInput oneInput zeroTime oneInput halfInput).tapes 68=
+      QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput 100 at hb
     rw [hb]
-    change LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput
-      (LCHSCommutatorScaling.NativeWord.rotationPort 1 0)=_
-    rw [LCHSCommutatorScaling.NativeWord.rotation_tape_eq]
+    change QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput
+      (QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.rotationPort 1 0)=_
+    rw [QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.rotation_tape_eq]
     decide
-  · have hb := (LCHSCommutatorScaling.NativeWord.numeric_backend_projection halfInput oneInput zeroTime oneInput halfInput 69).symm
-    change (LCHSCommutatorScaling.RawSchedulePreparedWord.referenceOutput halfInput oneInput zeroTime oneInput halfInput).tapes 69=
-      LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput 101 at hb
+  · have hb := (QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numeric_backend_projection halfInput oneInput zeroTime oneInput halfInput 69).symm
+    change (QuantumAlgorithmResearch.LCHSCommutatorScaling.RawSchedulePreparedWord.referenceOutput halfInput oneInput zeroTime oneInput halfInput).tapes 69=
+      QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput 101 at hb
     rw [hb]
-    change LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput
-      (LCHSCommutatorScaling.NativeWord.rotationPort 1 1)=_
-    rw [LCHSCommutatorScaling.NativeWord.rotation_tape_eq]
+    change QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput
+      (QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.rotationPort 1 1)=_
+    rw [QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.rotation_tape_eq]
     decide
-  · have hb := (LCHSCommutatorScaling.NativeWord.numeric_backend_projection halfInput oneInput zeroTime oneInput halfInput 70).symm
-    change (LCHSCommutatorScaling.RawSchedulePreparedWord.referenceOutput halfInput oneInput zeroTime oneInput halfInput).tapes 70=
-      LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput 102 at hb
+  · have hb := (QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numeric_backend_projection halfInput oneInput zeroTime oneInput halfInput 70).symm
+    change (QuantumAlgorithmResearch.LCHSCommutatorScaling.RawSchedulePreparedWord.referenceOutput halfInput oneInput zeroTime oneInput halfInput).tapes 70=
+      QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput 102 at hb
     rw [hb]
-    change LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput
-      (LCHSCommutatorScaling.NativeWord.rotationPort 1 2)=_
-    rw [LCHSCommutatorScaling.NativeWord.rotation_tape_eq]
+    change QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.numericTapes halfInput oneInput zeroTime oneInput halfInput
+      (QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.rotationPort 1 2)=_
+    rw [QuantumAlgorithmResearch.LCHSCommutatorScaling.NativeWord.rotation_tape_eq]
     decide
 
 open QuantumAlgorithmResearch.LCHSCommutatorScaling NativeWord

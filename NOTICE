@@ -173,9 +173,17 @@ repository: DenseHistory (300) and LCHSCommutatorScaling (431). Changes:
   namespace under Qatlib.Tests, where the bare name resolved through the
   enclosing Qatlib; after the rename the unit lies under another root and
   the bare entry would not have resolved. The opened namespace is the same
-  as in the source. Apart from the dropped and the replaced open entries,
-  every exported file equals the source file after the module-path and
-  namespace rename, byte for byte.
+  as in the source;
+- in the consumer LCHSNativeWordRegression, 36 dotted names that begin
+  with the same bare unit name, such as
+  LCHSCommutatorScaling.NativeWord.numericTapes, were written with the
+  unit's full former name for the same reason: they also resolved through
+  the enclosing Qatlib, and with the unit under another root they named
+  nothing. Each now names the declaration it named in the source, and no
+  statement was changed.
+Apart from the dropped and the replaced open entries and these 36 names,
+every exported file equals the source file after the module-path and
+namespace rename, byte for byte.
 After this batch the transitive Qatlib import closure of this repository has
 1033 modules; 1032 are byte-identical between the two Qatlib revisions
 named above, and one, Qatlib.Papers.GroverAES15.GroverLedger, differs only in
