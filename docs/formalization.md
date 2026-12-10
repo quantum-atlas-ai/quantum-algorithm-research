@@ -314,3 +314,146 @@
 - 合同：`Contracts`、`StabilityContracts`（`stability_iff`）、`PureOutputContracts` 与 `DeterministicQubitContracts` 等模块以命题的形式重述耗散单元的结论，供独立的消费者核对。
 
 边界：两侧界只在各语句写明的窗口与词族上成立，常数不是最优的；一般偶阶、局部 observable、非酉乘性、时变高阶与有限门、位、空间等情形仍是残余。各模块的假设以其声明为准。
+
+## `Concepts/BitWordCompiler`（3 个模块）
+
+字位词编译器的三个部件。`NativeRotationSearch` 是被作用旋转块的精确有界经典搜索。`PaidPointwiseScale` 是逐点公共尺度的付费二进移位：二进制倒计数把低位零比特放到已有的幅值库上，同一程序清除耗尽的计数器并写正号。`StackMaterializationCost` 给出在按实际栈扫描时钟计费的库上物化缓存的成本。
+## `Concepts/DissipativeDynamics`（5 个模块）
+
+耗散动力学的概念部件。`DarkSpace` 是实际耗散演化的有限暗空间，其相位障碍与实部论证沿用 `TrotterDissipation.DarkState` 与 `TrotterDissipation.Stability` 的证明，有限核交集的归约只用公开依赖。`CayleyDissipation` 是有限 Cayley 能量与谱隙证书。`DarkObservationRank` 是有限暗观测的维数敏感稳定化。`DarkLyapunovMetric` 是耗散度量的中心二次修正。`DarkSquareZeroMetric` 是实平方零链的尖锐度量障碍。
+## `Concepts/Probability`（5 个模块）
+
+概率论的概念部件。
+
+- `AdaptiveGaussianInformation`：一批线性观测的核与每个有限谱子空间的交集，其维数损失以观测维数为界；由此得到自适应记录上 Rayleigh 极小极大论证所用的子空间见证。
+- `ConditionalDensityBias`：归一化乘积有精确的二阶余项；在条件胞元内取平均消去线性部分，只付出加权的余项。
+- `FiniteConditionalEnergy`：有限字母表上的联合参考 `PairRef` 记录边缘与相对于乘积的参考密度；密度缺陷控制交叉相关与两个条件能量之和。本模块还给出正乘积参考的相对熵因子分解。
+- `FiniteRelativeEntropyChain`：严格正有限数组的相对熵链式法则，保留纤维提升所用的原名。
+- `GaussianPrefixPreparation`：相干新息标签的相对区间质量误差；双侧相对界给出线性于独立标签个数的平方振幅误差，归一化步骤直接使用未归一的区间质量。
+## `Concepts/Scheduling`（2 个模块）
+
+两台经典机器的调度与划分的互推。`M1PartitionForward` 由调度提取划分：每条链有专用的量子机器、一次紧接单位反馈操作的单位测量，以及两台经典机器之一上的一个作业，经典截止期为 `B + 2`；这是混合工作流研究稿第 6c 节定理 7 的整数时间族。`M1PartitionBackward` 由两机划分构造调度：见证按原下标顺序从时刻 2 起在每台机器上包装作业，测量从时刻 0 起在各自的量子机器上进行，单位反馈操作从时刻 1 运行到时刻 2。
+## `AdaptiveTwoSourceQuantumInverse`（24 个模块）
+
+自适应双源量子求逆的查询下界。各模块的假设以其声明为准。
+
+- 源与预言机：`SourceFamily`、`RotationOracle`、`MatrixRotation`、`RareModeMixture`。
+- 有限仪器树：`InstrumentDensity`、`InstrumentDilation`、`AdaptiveCompilation`、`FreeInstrument`、`FreeSchedule`、`HistoryControl`。
+- 记录：`RecordAccuracy`、`RecordEnvelope`、`RecordSelection`、`EndpointHybrid`。
+- 预算与外推：`QueryBudget`、`InstrumentBudget`、`ActualBudget`、`ActualLowerBound`、`DyadicHardBudget`、`QueryDerivatives`、`ExtrapolationScale`、`GridInterpolation`、`PurifiedExtrapolation`。
+- 下界：`OperationalLowerBound`。
+
+## `BlaschkeBaxterExtension`（1 个模块）
+
+`OneFactorCoefficient` 是单因子标量 Baxter 系数，来源为 arXiv:2603.02021v1 第 3.3 节。在外层假设下，标量 Baxter 提取使用 `[z^0](A⁻¹) = A⁻¹(∞)`；本模块在一个显式两点符号上核对该识别，其反射因子在 `1/2` 处有单零点。符号是势 `(F₀, F₁) = (2, 1)` 的归一化外因子 `A(z) = 1 - 2z⁻¹`，故 `A⁻¹(z) = z/(z - 2)`；无穷远处的值是 `X` 与 `X - 2` 首系数之比，等于 `1`；在 `0` 处的 Taylor 展开常数项为 `0`、线性项为 `-1/2`。本模块不假设、也不证明该文定理 1 的有限 Blaschke 扩张。
+## `BlochDispersionQuantumPhaseCertification`（55 个模块）
+
+周期材料的 Bloch 色散与量子相位认证。
+
+- 搜索：`BlochSearch` 的线路生成器枚举线与迭代，唯一的材料操作是原始 XOR 读（含逆与终端验证）；`BlochGateIR` 的 IR 与原始位运算使用 Lean 的可执行核心，独立于谱证明；`BlochSearchLaw` 给出已执行搜索的精确 Born 律。
+- 证书与分离：`BlochCertificate` 是原代数相位预算，以外部给定的谱分支为前提；`BlochSeparation` 把量子带与同一物理材料预言机上任意固定的自适应随机经典程序作比较，经典正确性只在端点处作为前提，它由完整的相位要求得到。
+- 变分问题与能量空间：`BlochCell`、`BlochCellFields`、`BlochCellQuadratic`、`BlochCellPoincare`、`BlochTensorFields`、`BlochTensorWeak`、`BlochReflection`、`BlochHalfIntegral`、`BlochGauge`、`BlochEnergySpace`、`BlochEnergyOperators`、`BlochRayleighCoordinates`、`BlochStackFlow`、`BlochPhysical`、`BlochPhysicalSymmetry`、`BlochCoordinateComparison`。
+- 模态与 Schur 消去：`BlochNormalSolve`、`BlochNormalMaximum`、`BlochNormalZero`、`BlochModes`、`BlochModeBounds`、`BlochActualModes`、`BlochActualSchur`、`BlochSchur`、`BlochSchurRayleigh`、`BlochMaterialSchur`、`BlochModalVariational`、`BlochGap`、`BlochTail`。
+- 源与层：`BlochSourceEnergy`、`BlochSourceApproximation`、`BlochSourceStep`、`BlochSeparatedEnergy`、`BlochOddCosines`、`BlochSliceFourier`、`BlochTangentialFold`、`BlochTangentialModeField`、`BlochTangentialPairing`、`BlochLayerBinding`、`BlochLayerEnergy`、`BlochLayerFlow`、`BlochLayerIntervals`、`BlochZeroLayerEnergy`、`BlochCutoffGenerator`、`BlochRaw`、`BlochPeriodicFlux`。
+- 搜索线路与读出：`BlochSearch`、`BlochGateIR`、`BlochGateExecution`、`BlochReadout`、`BlochSearchLaw`、`BlochDiffusion`。
+- 证书与经典比较：`BlochCertificate`、`BlochClassical`、`BlochSeparation`。
+
+## `ConstrainedQaoaMixerAdvantage`（1 个模块）
+
+`K4DepthOne` 是 `K₄` 上两种独立集混合器的深度一 Taylor 账本。可行独立集是空集与四个单点集（下标 `0` 为空集，`i > 0` 为单点集）；flip-or-void 是星形邻接，flip-or-stay 保留这些非对角翻转并在每个单点集上放对角权重 `3`。`quadCoeff` 是深度一期望基数的二次 Taylor 系数，`degreeFourNumerator` 是四次系数的 `12` 倍。两种混合器的二次系数都是 `4`，四次项分子为 `-64` 与 `-100`，故四次间隙为 `3` 且有利于 flip-or-void。本文件不证明闭式与预算上确界。
+## `DynamicFixedCoreResistanceReuse`（75 个模块）
+
+复用固定核心的动态电阻计算。各模块的假设以其声明为准。
+
+- 图与树结构：`BreadthTree`、`RootedTreeCycles`、`HeavyChainLayout`、`WeightedBlockTree`、`PreparedTreeSolve`。
+- 精确参考实现：`GroundedGraphEnergy`、`GroundedGreen`、`GroundedResistance`、`RationalGreen`、`ElectricalFlowOptimum`、`RealMatrixForms`、`ReferenceResistanceMetric`、`GreenWordRound`。
+- 环更新与缓存：`CycleConvergence`、`BlockCycleExecution`、`CycleAccessTrace`、`IntegerCycleSolver`、`IntervalCycleCache`、`CachedCycleRun`、`WordCachedSolver`、`FlowCorrection`、`CoupledElimination`。
+- 电阻与电压读出：`CachedResistanceEnergy`、`CachedVoltageError`、`TreeVoltageReadout`、`ThreeSolveReadout`、`GluedReadout`、`ShiftedBuckets`、`ResistanceParity`、`ResistanceRound3`。
+- 消去：`StarElimination`、`WordStarForest`、`WordStarSpectrum`、`IndexedPivotGraph`、`IndexedPivotHistory`、`PivotCliqueAverage`、`PivotConditionalVariance`、`PivotSpectralHistory`、`WordPivotSpectrum`。
+- 随机种子与票据抽样：`FiniteSeedProbability`、`FiniteTicketSampling`、`FiniteWordRejection`、`BoundedTicketLaw`、`CappedModuloDraw`、`AdaptiveTicketRun`、`TicketCoupling`、`FloatingTickets`、`FloatingHarmonic`、`FloatingSchedule`、`FloatingTicketCoupling`、`FloatingEliminationTape`、`RationalTicketAlignment`。
+- 集中与谱抽样：`SketchConcentration`、`SignedSketch`、`AllPairsSketch`、`SpectralSampling`、`StarSamplingConcentration`、`TicketSpectralSampling`、`IndexedSpectralSampling`、`BoundedSeedConcentration`、`AdaptiveSpectral`、`LayeredEnergy`、`LayeredSeedRun`。
+- 执行与存储：`BatchHierarchy`、`SizedBatchExecution`、`OnlineTableExecution`、`ScoreTree`、`CountedSparseReadout`、`IndexedRoundedOutput`、`IndexedMatchedStar`、`DyadicInterval`、`DyadicWordEmbedding`、`IndexedPrefix`、`CandidateWords`、`GridSearch`。
+
+## `GibbsSampling`（1 个模块）
+
+单元只有 `GibbsSampling/SamplingCost/QuantumMixingSourceBounds` 一个模块，给出吉布斯采样费用部分所引用的量子混合源界：参考纯化吉布斯向量（前两个分量是两个 Gibbs 权重的平方根）、参考代理判别式作用在该向量上的两行取值，以及参考密度到零哈密顿量 Gibbs 密度的 Schatten 一范数距离不能为零等辅助结论。模块没有整体的模块说明；各结论的范围以其声明为准。
+## `KoopmanPopulationResidualQuantumCertification`（45 个模块）
+
+Koopman 算子剩余布居的量子认证。`ExecutionTape` 中理想执行与原始查询计数共用一条带，每个输运指令是填充二进地址上的可逆 XOR 字；`DoubleReflection` 把两个正交投影的游走分解为二维旋转平面；`KoopmanDeviceCertificate` 给出付费设备的有限一致输运与投影相位检验合同；`KoopmanPopulationThreshold` 的布居阈值取在实际字典上，并完整换基到设备读出所依据的奇异方向。各模块的假设以其声明为准。
+
+- 游走与读出：`DoubleReflection`、`LCUWalk`、`InputReflection`、`InputStart`、`InverseFourier`、`FourierOutcome`、`PhaseEstimation`、`PhaseMark`、`SingularWeights`、`ProjectedLCU`、`ProjectedModes`。
+- 设备合同：`KoopmanDeviceCertificate`、`KoopmanPopulationThreshold`、`IdealDetector`、`PhysicalDetector`、`KoopmanComplexGap`、`KoopmanTransparentRound3`。
+- 原生字与可逆输运：`BooleanNative`、`NativeWord`、`PaidNativeWord`、`WordExecution`、`ExecutionTape`、`DeviceXor`、`FlaggedTransport`、`XorNative`、`PrefixControl`、`ClockNative`、`ClockCircuit`、`Synthesis`。
+- 制备与旋转编译：`PreparationNative`、`PreparationSemantics`、`PreparedReflection`、`RotationNative`、`PaidRotation`、`TreePreparation`、`PackedArithmetic`、`SeedConversion`。
+- 检测器与谱界：`MargulisDetector`、`MargulisFrequency`、`MargulisKeep`、`MGG/Correlation`、`MGG/DFT`、`MGG/Young`、`MGG/YoungAssembly`、`MGG/YoungDefs`。
+
+## `LCHSNormalizedPreparation`（48 个模块）
+
+归一化 LCHS 制备。
+
+- 下界：`G14SprintLower` 给出自适应制备预言机在物理奇异标架下的下界，`G14SprintLowerExpected` 是制备控制器实际的最坏情形期望费用，`G14SprintLowerProtocol` 是实际前向–伴随仪器协议的查询截断。
+- 编译障碍：`G14SprintObstruction` 说明当目标概率不是二进环元素时，搜索公用的三字母 Clifford+T 字母表 `{H, T, T†}` 的编译器不可能是多项式位工作的编译器：长度 `ℓ` 的字矩阵的每个元素形如 `(X + Y√2)/2^ℓ`，对目标 `1/3` 概率与 `1/3` 的距离至少为 `1/(6·16^ℓ)`，故满足认证误差 `6/2^b` 的字满足 `2^b ≤ 36·2^(4ℓ)`。
+- 比较：`G14SprintComparison` 在同一编译方案、同一预言机对与同一测量缓存控制器下，与同输入的三项 LCU 实现作比较，不对其他 LCU 实现声称最优性；有限 shot 精度与成功概率下限仍是前提。
+- 制备查询下界：`G14SprintLower`、`G14SprintLowerAdaptive`、`G14SprintLowerControlled`、`G14SprintLowerExpected`、`G14SprintLowerLimit`、`G14SprintLowerMachineTarget`、`G14SprintLowerPair`、`G14SprintLowerPhysical`、`G14SprintLowerProtocol`、`G14SprintLowerReadout`、`G14SprintLowerTarget`。
+- 设置与旋转综合：`G14SprintSetup`、`G14SprintSetupCompile`、`G14SprintSetupRaw`、`G14SprintSetupRotation`、`G14SprintSynthesis`、`G14SprintSynthesisAccuracy`、`G14SprintSynthesisAssembly`、`G14SprintSynthesisBisection`、`G14SprintSynthesisLedger`、`G14SprintSynthesisNode`、`G14SprintObstruction`、`G14SprintObstructionBridge`。
+- 发射字与反射布局：`G14SprintReflectionLayout`、`G14SprintReflections`、`G14SprintReplay`、`G14SprintTotalShot`、`G14SprintExecutionWord`、`G14SprintExecutionState`、`G14SprintActiveObstruction`、`G14SprintActiveObstructionCompiler`、`G14SprintSourceMask`。
+- 测量型执行与 LCU 比较：`G14SprintExecutionCache`、`G14SprintExecutionLCU`、`G14SprintExecutionLCUNative`、`G14SprintExecutionLCUShared`、`G14SprintExecutionRetry`、`G14SprintExecutionTrace`、`G14SprintCoherentBlocks`、`G14SprintComparison`、`G14SprintComparisonCharges`、`G14SprintComparisonFrames`、`G14SprintComparisonWindow`。
+- 原生帧费用与缓存：`NativeCachedDataInput`、`NativeStaticFrameCost`、`NativeTemplatePairLoad`、`PointwiseCachedBootComparison`、`SequentialCacheTape`。
+
+## `MultivarNorm`（286 个模块）
+
+以原始预言机访问合成多变量多项式的范数与费用，共 286 个模块，按前缀分为八族；各族的模块名如下，族的说明取自各模块的模块说明。各模块的假设以其声明为准。
+
+- 变幅与列对偶证书（6 个模块）：可变幅值证书、原查询滤波与不带固定 Frobenius 覆盖的直接算子范数证书；列访问与行访问的伴随对偶。模块：`AdaptiveQuadraticCertificate`、`AdaptiveQuadraticData`、`AdaptiveQuadraticFilter`、`AdaptiveQuadraticNorm`、`ColumnDualData`、`ColumnDuality`。
+- 联合访问、单查询宏与多项式反馈（23 个模块）：四个转移角、单一原始身份通道的存储布局、证书条件化的原始查询多项式线路与滤波、带辅助数值门的一次原始查询宏、实现整个 NC 多项式的系数反馈与实际 heralded 滤波。模块：`JointAmplification`、`JointAmplificationData`、`JointCircuitData`、`JointMemory`、`JointMemoryData`、`JointMemoryFilter`、`JointPacking`、`JointPackingData`、`JointPackingFrames`、`JointPolynomialCircuit`、`JointPolynomialFilter`、`LedgerBitAddition`、`MatrixNormalizationError`、`NormalizationData`、`NormalizationError`、`OneQueryConstructed`、`OneQueryData`、`OneQueryMacro`、`OneQuerySignal`、`OneQuerySignalData`、`PolynomialFeedback`、`PolynomialFeedbackWord`、`PolynomialPostselection`。
+- 二次证书与尖锐范数（34 个模块）：非交换二次型的有理证书、xy 与混合字在原联合域上的尖锐范数与物理可达者、两种混合符号的一致尖锐上界、加权混合范数、归一化与压缩下界、两查询混合变换。模块：`QuadraticBinomialCertificate`、`QuadraticBinomialData`、`QuadraticBinomialFilter`、`QuadraticBinomialNorm`、`QuadraticCertificate`、`QuadraticConsumer`、`QuadraticData`、`QuadraticFamilyCertificate`、`QuadraticFamilyData`、`QuadraticFamilyFilter`、`QuadraticFilter`、`QuadraticGuardBarrier`、`QuadraticJointNorm`、`QuadraticMixedBound`、`QuadraticMixedNorm`、`QuadraticMixedObstruction`、`QuadraticMixedPhysical`、`QuadraticMixedSharpData`、`QuadraticMixedSharpNorm`、`QuadraticMixedSharpObstruction`、`QuadraticMixedSharpPhysical`、`QuadraticMixedWitnessData`、`QuadraticNormAttainer`、`QuadraticNormData`、`QuadraticRaw`、`QuadraticScaledFilter`、`QuadraticScaling`、`QuadraticTwoQuery`、`QuadraticTwoQueryData`、`QuadraticWeightedData`、`QuadraticWeightedFamily`、`QuadraticWeightedNorm`、`QuadraticWeightedObstruction`、`QuadraticWeightedPhysical`。
+- 可执行的二项有理证书（102 个模块）：常数加有序 xy 族的理想证书、布尔长除法与分数归约、有限网格上的有理平方根、Gauss 有理证书、标量 Julia 门、三个标量包与反馈 grade 门，以及逐条的算术工作与存储界。模块：`RationalBinomialAddData`、`RationalBinomialArithmeticCost`、`RationalBinomialBoundaryCalls`、`RationalBinomialBoundaryCodecs`、`RationalBinomialBoundaryData`、`RationalBinomialBoundaryNormalization`、`RationalBinomialBoundaryRatData`、`RationalBinomialCeil`、`RationalBinomialCeilData`、`RationalBinomialCertificate`、`RationalBinomialComplexCertificate`、`RationalBinomialComplexCheck`、`RationalBinomialComplexData`、`RationalBinomialComplexFilter`、`RationalBinomialComplexNorm`、`RationalBinomialComplexScale`、`RationalBinomialConstructedFilter`、`RationalBinomialData`、`RationalBinomialDilationData`、`RationalBinomialDilationPair`、`RationalBinomialDivisionBudget`、`RationalBinomialDivisionData`、`RationalBinomialDivisionProgram`、`RationalBinomialErasedArithmetic`、`RationalBinomialErasedCore`、`RationalBinomialErasedData`、`RationalBinomialErasedProducer`、`RationalBinomialErasure`、`RationalBinomialFilter`、`RationalBinomialFloorDivision`、`RationalBinomialFrameExtension`、`RationalBinomialGateAccuracy`、`RationalBinomialGcdData`、`RationalBinomialGradeCircuit`、`RationalBinomialGradeCircuitData`、`RationalBinomialGradeData`、`RationalBinomialGradeEmitData`、`RationalBinomialGradeEmittedWord`、`RationalBinomialGradePermutation`、`RationalBinomialGradeProjectors`、`RationalBinomialGradeSpaces`、`RationalBinomialGridProgram`、`RationalBinomialInterfaceData`、`RationalBinomialInterfaceGrid`、`RationalBinomialInterfaceInteger`、`RationalBinomialInterfaceRational`、`RationalBinomialInterfaceSemantics`、`RationalBinomialNormArithmetic`、`RationalBinomialNormData`、`RationalBinomialNormProgram`、`RationalBinomialNumericalData`、`RationalBinomialNumericalGate`、`RationalBinomialPacketArithmeticData`、`RationalBinomialPacketAssembly`、`RationalBinomialPacketBounds`、`RationalBinomialPacketData`、`RationalBinomialPacketEncoding`、`RationalBinomialPacketInputBounds`、`RationalBinomialPacketProgram`、`RationalBinomialPacketRational`、`RationalBinomialPacketRoot`、`RationalBinomialPacketSize`、`RationalBinomialParameterArithmetic`、`RationalBinomialParameterData`、`RationalBinomialParameterProgram`、`RationalBinomialPrecisionPreprocess`、`RationalBinomialProgramPacket`、`RationalBinomialProgramPacketData`、`RationalBinomialProgramPacketSize`、`RationalBinomialProgramTrace`、`RationalBinomialReduction`、`RationalBinomialRegisterData`、`RationalBinomialRegisterProgram`、`RationalBinomialRegisterRoot`、`RationalBinomialScalarAccuracy`、`RationalBinomialScalarArithmetic`、`RationalBinomialScalarAssembly`、`RationalBinomialScalarAssemblyData`、`RationalBinomialScalarCircuit`、`RationalBinomialScalarData`、`RationalBinomialScalarGeometry`、`RationalBinomialScalarMatrix`、`RationalBinomialScalarPlanes`、`RationalBinomialScalarTransport`、`RationalBinomialSignedData`、`RationalBinomialSmallDilation`、`RationalBinomialSourcePreprocess`、`RationalBinomialSqrt`、`RationalBinomialSquareCost`、`RationalBinomialStructuralBounds`、`RationalBinomialStructuralConsumers`、`RationalBinomialStructuralData`、`RationalBinomialStructuralLoops`、`RationalBinomialStructuralProduct`、`RationalBinomialStructuralSemantics`、`RationalBinomialUpperBounds`、`RationalBinomialUpperCalculus`、`RationalBinomialUpperData`、`RationalBinomialUpperPrimitives`、`RationalBinomialUpperResources`、`RationalBinomialUpperSemantics`、`RationalBinomialUpperWidths`。
+- 重入、三角与两查询路线（18 个模块）：经端口一重入以使用原加权 y 角、三角反馈与每个有限三角收缩字的饱和刚性、两次无条件原始查询之间的已知收缩、有限窗的定量阻碍。模块：`ReachableFeedback`、`ReenteredQuadraticCertificate`、`ReenteredQuadraticData`、`ReenteredQuadraticFilter`、`ReenteredQuadraticNorm`、`ResponsePortData`、`ResponsePorts`、`SupportedPath`、`SupportedResponse`、`TriangularBoundary`、`TriangularBoundaryData`、`TriangularFeedback`、`TriangularFeedbackData`、`TriangularPostselection`、`TwoQueryRoute`、`TwoQueryRouteData`、`WindowData`、`WindowObstruction`。
+- 反馈字与账本（26 个模块）：零结点与有序幂零层的反馈字、全幺正反馈给出的可达传递多项式、固定标量账本加法及其驱动。模块：`ErasedAddSemantics`、`FeedbackClosure`、`FeedbackData`、`FeedbackLayers`、`FeedbackLayersData`、`FeedbackMacro`、`FeedbackMacroData`、`FeedbackNode`、`FeedbackPathConsumers`、`FeedbackPathData`、`FeedbackPaths`、`FixedLedgerAddition`、`FixedLedgerBitDriver`、`FixedLedgerBitJoin`、`FixedLedgerBitRun`、`FixedLedgerCodecDriver`、`FixedLedgerCodecJoin`、`FixedLedgerCodecRoot`、`FixedLedgerCodecRun`、`FixedLedgerCodecStep`、`FixedLedgerObservedBounds`、`FixedLedgerObservedDriver`、`FixedLedgerRootDriver`、`FixedLedgerStepDriver`、`FixedLedgerStepJoin`、`FixedLedgerStepRun`。
+- 高斯源算术与账本（31 个模块）：原操作数下的精确高斯源算术、带付费折叠的保存表、数值尾程序与带缓存的初始化。模块：`GaussianIndexGeneration`、`GaussianLedgerAssembly`、`GaussianLedgerCommonCap`、`GaussianLedgerCommonFamily`、`GaussianLedgerFold`、`GaussianLedgerHead`、`GaussianLedgerInitialization`、`GaussianLedgerPaidStep`、`GaussianLedgerReturnDriver`、`GaussianLedgerReturnRun`、`GaussianLedgerStageProducers`、`GaussianLedgerStepTables`、`GaussianLedgerTableDriver`、`GaussianLedgerTableRun`、`GaussianLedgerTabulate`、`GaussianSourceArithmetic`、`GaussianSourceArithmeticData`、`GaussianSourceFold`、`GaussianSourceIndices`、`GaussianSourceSum`、`GaussianSourceTables`、`GaussianSourceTabulate`、`GaussianValueBridge`、`GaussianValueProgram`、`GaussianValueRefinement`、`IndexedTailObservedDriver`、`InitializedLedgerDriver`、`ReturnedLedgerAccounting`、`ReturnedLedgerDriver`、`SourceCertificateFilter`、`StagedLedgerDriver`。
+- 紧致尾程序与响应 grade（46 个模块）：原输入上存储度量投影的多项式高度与宽度上界、响应 grade 的认证谱范数求值、保存的尾程序及其算术预算。模块：`CompactCertificateFilter`、`CompactCoordinateHeight`、`CompactCoordinateHeightData`、`CompactGradeEvaluation`、`CompactGradeEvaluationData`、`CompactGradeProgram`、`CompactGradeProgramData`、`CompactOriginalMetric`、`CompactOriginalMetricData`、`CompactScalarHeight`、`CompactScalarHeightData`、`CompactSourceFactor`、`CompactSourceFactorData`、`CompactSourceGradeHeight`、`CompactSourceGradeHeightData`、`CompactSourceGrades`、`CompactSourceGradesData`、`CompactSourceOutputHeight`、`CompactSourceOutputHeightData`、`CompactSourcePacketHeight`、`CompactSourcePlanHeight`、`CompactSourcePlanHeightData`、`CompactTailGram`、`CompactTailGramData`、`CompactTailHeight`、`CompactTailHeightData`、`CompactTailLedgerBounds`、`CompactTailLevelHeight`、`CompactTailList`、`CompactTailObservedDriver`、`CompactTailObservedStages`、`CompactTailProgram`、`CompactTailProgramData`、`CompactTailRunTrace`、`CompactTailSharedCost`、`CompactTailSharedData`、`CompactTailSharedIndices`、`CompactTailSharedStages`、`CompactTailSharedValue`、`CompactTailSourceProducts`、`CompactTailTrace`、`CompactTailTraceData`、`TailGradeData`、`TailGradeFrameData`、`TailGradeFrames`、`TailGrades`。
+
+## `NonlinearFourierBaxter`（23 个模块）
+
+加权 Wiener 代数上的非线性 Fourier 展开。`Pinned` 以 `WienerSummable` 记输入质量的绝对可和性，并证明绝对收敛的 Neumann 级数解加权钉住方程；`Coefficients` 把各阶系数写成投影行、列路径上的和；`Cut` 给出归一化 Wiener 外因子及其解析逆的边界数据；`Witness` 在固定逐点裕度下给出谱矩见证。各模块的假设以其声明为准。
+
+- 级数、系数与迭代：`Coefficients`、`Iterates`、`Regression`、`Bridge`。
+- 外因子与边界数据：`Cut`、`Outer`、`CircleSeries`、`Frequencies`。
+- 谱层、频率与路径：`Layers`、`Grid`、`Paths`、`Words`、`Margin`。
+- 矩、质量与 Wiener 范数：`Moments`、`Mass`、`Wiener`、`WienerSeries`、`Bounds`、`Signs`。
+- 钉住解与见证：`Pinned`、`Sharpness`、`Witness`、`WitnessLimits`。
+
+## `NormalizedKroneckerDequantization`（1 个模块）
+
+`StandardFamily` 认证归一化 Kronecker 问题所用标准表示族的有理算术。对 `n ≥ 4`，`S_n` 标准表示的张量平方的四个成分维数为 `1`、`n - 1`、`n(n - 3)/2` 与 `(n - 1)(n - 2)/2`；它们的归一化质量与精确恢复阈值是与加性容差比较的量。这些维数与 Kronecker 重数的表示论识别在研究稿中证明，不在本模块。本模块不声称一般分拆三元组的经典算法或困难性结果。
+## `NsdeWiener`（74 个模块）
+
+Wiener 噪声驱动的非线性随机微分方程，共 74 个模块，按名称分为八族；族的说明取自各模块的模块说明。`WienerSprintBridge` 研究双轴路径强制的系统 `x₁' = (-1-y)x₁`、`x₂' = (-1-y)x₂`、`y' = -y + x₁² + x₂² + W_t`、`z' = -z`，把桥的好事件质量转化为归一化轴上的密度间隙，再转化为指数型的制备查询阻碍；其中连续 Wiener 测度、Brownian 桥的小球概率、实际 ODE 解的 Volterra 恒等式与有限网格耦合是相应定理的假设，没有在该文件中证明。各模块的假设以其声明为准。
+
+- 带标签的条件矩与读出（8 个模块）：过滤保持的条件三角矩步、五阶条件输出的逆半径控制、两份面积与稳定的 Schmidt 截断、自适应加密的有限费用。模块：`TaggedAdaptiveRefinement`、`TaggedCharacteristicReadout`、`TaggedConditionalMomentStep`、`TaggedEndpointVarianceFloor`、`TaggedFifthMoment`、`TaggedLinearWitness`、`TaggedPolarPurification`、`TaggedSpectralTail`。
+- 桥、多层与 Lévy 面积（16 个模块）：面积匹配 Wiener 胞元的二次补偿、嵌套新息与有限层修正、两个不对易噪声算子的有序二阶水平、稀疏 Carleman 提升的预言机接口。模块：`BridgeAreaCorrected`、`BridgeAreaMidpoint`、`BridgeAreaSquareVariance`、`BridgeEndpointCorrection`、`BridgeResponseVariance`、`LevyAreaSecondLevel`、`NestedBridgeMultilevel`、`NestedOddBridgeMultilevel`、`NodalBridgeFeedback`、`RankOneBridgeTransfer`、`RecenteredBridgeResidual`、`SparseOracleBridge`、`StreamingBridgeResponse`、`TerminalBridgeQueryBand`、`TriangularBridgeInformation`、`WienerSprintBridge`。
+- 矩与 cubature（7 个模块）：Wiener 残差三阶与四阶矩的正 cubature、Gauss 残差多项式的有限独立性、四点协方差匹配。模块：`CovarianceDensityBias`、`CubicBridgeMode`、`GuardedFourthMomentCubature`、`GuardedInnovationMoments`、`GuardedProjectionWick`、`GuardedResidualCubature`、`GuardedThirdMomentCubature`。
+- 占用与查询下界（8 个模块）：终端占用的小球界、二进占用标签前缀层的绝对误差、占用与强输出的查询下界、终值放大与制备查询预算。模块：`ContractiveOccupationFeedback`、`ItoOccupationQueryObstruction`、`LongTimeOracleObstruction`、`OccupationMatrixFourier`、`OccupationNormalization`、`OccupationPrefixMass`、`ReachableOccupation`、`StrongOutputQueryObstruction`。
+- 稳定性与漂移（7 个模块）：能量保持系统中 Wiener 漂移的平衡、方向二次证书、加性 Itô 重启的积分稳定性、斜线性驱动下的参考稳定性。模块：`BalancedWienerDrift`、`DirectionalLyapunov`、`ItoIntegratedStability`、`NegativeOrdinateResponse`、`SkewDrivenStability`、`SkewMultiplicativeEnergy`、`WeightedDirectionalLyapunov`。
+- Carleman 与谱补偿（4 个模块）：精确三角 Carleman 投影与耗散性、重启截断的单侧稳定性、编码 Carleman 读出与谱压缩的正三点补偿。模块：`EncodedCarlemanReadout`、`RestartedCarleman`、`SpectralCumulantCompensation`、`TriangularCarleman`。
+- 密度与壳层（11 个模块）：终值密度的 Gauss 壳层界、强凸切片的径向面积贡献、带符号三角终值的网格余量与归一化。模块：`LayeredWeakMean`、`NodalContrastVariance`、`NodalDirectionDensity`、`PathwiseDensityRecovery`、`PlanarAngularCancellation`、`PlanarConditionalDensity`、`ProjectedDensityShells`、`RadialSublevelWidth`、`SignedTriangularFixedBudget`、`SignedTriangularGridBudget`、`SignedTriangularNormalization`。
+- 核迹、曲率响应与读出（13 个模块）：分离核循环的单调胞元和、投影噪声曲率传递的积分、检查点振幅的比值恢复、相干路径与历史误差、带符号坐标读出、有界终值噪声切片的直径、上游方差保护与正根切线振幅的精度。模块：`CellOrderedKernelTrace`、`CoherentCheckpointReadout`、`CoherentPathOutputError`、`CoherentRestartCleanup`、`ConditionalGramInformation`、`JointCoordinateReadout`、`ProjectedCurvatureResponse`、`RankCoherentOutput`、`RankTerminalSlicing`、`SimplexProjectorReadout`、`StrongOutputSlicing`、`TangentRootVariance`、`UpstreamNormGuard`。
+
+## `OutputMarginalsPathRankWidth`（13 个模块）
+
+路径输出的边缘、秩与宽度。`Reduction` 把整个二部图实例接到共享的路径边缘上：每条边及其每个重复对应一个三顶点块，每个源顶点对应一根孤立线，外端口属于左端点，中心属于右端点；独立的路径块给出各自归一化相关权重的乘积。`Fourier` 给出所用的有限 Walsh 展开，`WidthZero` 与 `ExactWidthZero` 给出无边路径图的精确分量求值与有理坐标。各模块的假设以其声明为准。
+
+- 归约与边缘：`Reduction`、`PathMarginal`、`Fourier`、`Phases`。
+- 秩证书与宽度零：`Cuts`、`WidthZero`、`ExactWidthZero`。
+- 显式线路与布局：`ExplicitCircuit`、`ExplicitLayout`、`Gates`。
+- 费用、读出与计数：`ExplicitCosts`、`Readout`、`Counting`。
+
+## `QaoaClassicalSurrogates`（1 个模块）
+
+单元只有 `QaoaClassicalSurrogates/Pi8PhaseParity` 一个模块，给出 QAOA 中间混合器角 `π/8` 处的宇称算术。
+## `RestrictedMQSPCompletion`（1 个模块）
+
+单元只有 `RestrictedMQSPCompletion` 一个模块：受限单辅助量子比特 M-QSP 模型的两查询角点证书。信号为 `A(z)` 的二乘二分块形式，处理门是对角 Z 旋转。所给的 `P` 的角点系数表满秩，因而不是 `z₁` 的单变量 Laurent 多项式与 `z₂` 的单变量 Laurent 多项式之积；`cornerCircuit_top_row` 说明该角点输入实际由受限两查询线路实现，这强于环面范数恒等式。这是部分证书，不是 P-only 补全的刻画，也不是稳定性定理。
+## `StructuredSdpPrecision`（1 个模块）
+
+`RationalCertificate` 给出单量子比特结构化族的原始–对偶有理证书，来源为 arXiv:2510.08292v1 的归一化 Goemans–Williamson 形式 (5) 与定义 4 的单约束松弛。对每个有理 `t ≥ 1`，费用是 Pauli 组合 `C(t) = x(t)X + z(t)Z`，坐标在单位圆上，故 `C(t)² = I`。精确约束 `⟨Z, ρ⟩ = 0` 的最优值为 `x(t)`；放松预算 `|⟨Z, ρ⟩| ≤ z(t)` 的最优值为 `1`。两个端点都有匹配的有理原始与对偶矩阵，故值差 `(t-1)²/(t²+1)` 是约束预算依赖而优化间隙为零；中间预算 `z(s)` 下的最优值为 `x(t)x(s) + z(t)z(s)`，间隙同样为零。`t = 2` 与 `t = 4` 处两个正有理数的大小关系互换，顶本征态越出预算的量严格大于其目标超出认证值的量。本模块不形式化 Gibbs 制备、矩阵乘法权重迭代、舍入或命题 17 的一般 `ε^(1/3)` 连续性界。

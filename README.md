@@ -9,7 +9,7 @@
 
 ## 内容
 
-3827 个库模块、1493 个严格消费者，按研究单元组织：
+4492 个库模块、1711 个严格消费者，按五十个研究单元组织。前三十行是此前各批的单元，后二十行是 2026-12-10 增量的单元：
 
 | 单元 | 模块 | 内容 |
 | --- | ---: | --- |
@@ -49,8 +49,28 @@
 | `Concepts/TrotterCircuitAlgebra` | 56 | Trotter 线路代数的通用端点：实矩阵坐标与指数字，连通 Ising 链的规范系数与五阶缺陷的 Lie 恒等式，长程相互作用的衰减包络、有理指数与对数区间及 Suzuki 路径，近对角字的多项式质量，以及非二次族的中心与稳定性 |
 | `TrotterDissipation` | 67 | 耗散 LCHS 模拟：虚轴暗态的谱判据与指数稳定的充要条件，单份量子比特与 qutrit 目标的确定性近似的尖锐误差（由 Euclidean 条件数给出），精确投影模拟的成功模型与可达的一致成功率，有限误差下的重数消去与固定 Kraus 仪器，以及归一化目标的精度（LCHS 读出、相位 twirl 与四轨返回） |
 | `TrotterCommutatorTightness` | 229 | Trotter 产品公式交换子误差界的紧性：四个词族上相互匹配的上下界——Pauli 词的系数、配对相位与张量幂饱和，连通 Ising 链的 Jordan–Wigner 表示与一致小窗两侧界，近对角 Strang 字的一阶变分与全 N 饱和，非二次链的首项交换子与饱和时间窗；长程相互作用的衰减截断与原生格点模拟，以及重述耗散单元结论的合同 |
+| `Concepts/BitWordCompiler` | 3 | 字位词编译器的三个部件：被作用旋转块的精确有界经典搜索、逐点公共尺度的付费二进移位、按实际栈扫描时钟计费的缓存物化成本 |
+| `Concepts/DissipativeDynamics` | 5 | 耗散动力学的概念部件：实际耗散演化的有限暗空间、有限 Cayley 能量与谱隙证书、有限暗观测的维数敏感稳定化、耗散度量的中心二次修正、实平方零链的尖锐度量障碍 |
+| `Concepts/Probability` | 5 | 概率论的概念部件：线性高斯观测后的剩余子空间、归一化密度一阶项的中心化、带密度缺陷的有限参考的条件能量、正有限数组的相对熵链式法则、相干新息标签的相对区间质量误差 |
+| `Concepts/Scheduling` | 2 | 两台经典机器的调度与划分的互推：由调度提取划分（混合工作流研究稿定理 7 的整数时间族），由划分构造调度 |
+| `AdaptiveTwoSourceQuantumInverse` | 24 | 双源量子求逆的自适应查询下界：容许的二进源族与旋转酉预言机、有限仪器树的经典–量子语义与相干膨胀、延迟测量与自由仪器折叠、记录包络与外推、实际概率预算下的硬查询下界 |
+| `BlaschkeBaxterExtension` | 1 | 单因子标量 Baxter 系数：在一个显式两点符号上核对 `[z^0](A⁻¹) = A⁻¹(∞)` 的识别（arXiv:2603.02021v1 第 3.3 节）；不假设也不证明该文定理 1 的有限 Blaschke 扩张 |
+| `BlochDispersionQuantumPhaseCertification` | 55 | 周期材料的 Bloch 色散与量子相位认证：Bloch 胞元与能量空间、Schur 消去与连续色散隙的几何、模态与通量界、周期规范变换；可执行的单次交换相干搜索（线路 IR、相干解释器、读出与 Born 律）及其有理区间包围，以及在同一材料预言机上与自适应随机经典程序的分离 |
+| `ConstrainedQaoaMixerAdvantage` | 1 | K₄ 上两种独立集混合器的深度一 Taylor 账本：二次系数相同，四次项分子为 −64 与 −100，间隙为 3 且有利于 flip-or-void；不证明闭式与预算上确界 |
+| `DynamicFixedCoreResistanceReuse` | 75 | 复用固定核心的动态电阻计算：广度优先生成树的可行证书、基本环与取整环更新、电潮流与接地 Green 嵌入、重链布局与缓存的树求解、精确有理参考实现；随机游走票据抽样、有限字拒绝抽样、带签名 sketch 与谱抽样的集中不等式，以及由电阻差距作宇称译码 |
+| `GibbsSampling` | 1 | 吉布斯采样费用部分引用的量子混合源界：参考纯化吉布斯向量、参考代理判别式与两权重 Gibbs 密度的 Schatten 一范数距离等辅助结论 |
+| `KoopmanPopulationResidualQuantumCertification` | 45 | Koopman 算子剩余布居的量子认证：相位寄存器与种子游走的振幅解释器、两个正交投影的反射游走、输入反射与逆 Fourier 读出、付费设备的有限一致输运与投影相位检验合同；到 X、CNOT、Toffoli 的原生字降低、算术 DAG 的布尔降低与旋转制备编译，以及 Margulis 检测器和 MGG 图上经 DFT 与 Young 不等式的谱界 |
+| `LCHSNormalizedPreparation` | 48 | 归一化 LCHS 制备：物理奇异标架下的制备预言机对与自适应制备查询下界（期望费用、受控调用、有限步前缀）、有理输入的精确设置与受限编译、精确有理旋转搜索及其算子范数精度、Clifford+T 核的二进长度下界、发射字的反射布局与付费原生反射、带重试的测量型封顶执行与缓存重放，以及与同输入三项 LCU 实现的测量比较 |
+| `MultivarNorm` | 286 | 以原始预言机访问合成多变量多项式的范数与费用：非交换二次型的有理证书、xy 与混合字的尖锐一致范数及其物理可达者、归一化阻碍、两查询路线与三角收缩的饱和刚性、有限窗的定量阻碍；证书条件化的原始查询滤波与反馈字、可执行的二项有理证书（布尔算术、分数归约、平方根与标量 Julia 门）、高斯源算术与付费账本、紧致尾程序的高度与算术预算 |
+| `NonlinearFourierBaxter` | 23 | 加权 Wiener 代数上的非线性 Fourier 展开：反射符号与卷积散射、容许字与路径系数、Neumann 级数与钉住解、Wiener 外因子的边界数据、谱层与频率选择、谱矩见证与固定逐点裕度下的尖锐性 |
+| `NormalizedKroneckerDequantization` | 1 | 标准表示的分母边界：对 n ≥ 4 核对 S_n 标准表示张量平方四个成分的维数、归一化质量与精确恢复阈值的有理算术；不声称一般分拆三元组的经典算法或困难性结果 |
+| `NsdeWiener` | 74 | Wiener 噪声驱动的非线性随机微分方程：二次能量守恒系统中 Wiener 漂移的平衡与方向 Lyapunov 证书、布朗桥面积与 Lévy 面积的二阶水平、三阶与四阶矩的正 cubature、三角 Carleman 投影与重启稳定性、占用时间与终端分布的壳层界、相干检查点读出，以及占用、强输出与长时间终值估计的查询下界 |
+| `OutputMarginalsPathRankWidth` | 13 | 路径输出的边缘、秩与宽度：把整个二部图实例接到共享路径边缘上的归约、三顶点相位块森林的秩证书、精确八次根相位与无边和三顶点的局部恒等式、有限 Walsh 展开、显式线路与原生门字、读出链以及单查询整数译码的费用界 |
+| `QaoaClassicalSurrogates` | 1 | QAOA 中间混合器角 π/8 处的宇称算术 |
+| `RestrictedMQSPCompletion` | 1 | 单辅助量子比特受限 M-QSP 的两查询角点证书：所给的 P 的角点系数表满秩，因而不是 z₁ 与 z₂ 的两个单变量 Laurent 多项式之积；这是部分证书，不是 P-only 补全的刻画，也不是稳定性定理 |
+| `StructuredSdpPrecision` | 1 | 单量子比特结构化族的原始–对偶有理证书（arXiv:2510.08292v1 的归一化 Goemans–Williamson 形式）：精确、放松与中间预算下的最优值与零优化间隙、值差 `(t-1)²/(t²+1)`，以及顶本征态越出预算与目标超出之间的严格比较；不形式化 Gibbs 制备、矩阵乘法权重迭代、舍入或一般的连续性界 |
 
-各单元的形式化范围与未覆盖边界见 [docs/formalization.md](docs/formalization.md)。`verification/QuantumAlgorithmResearchTests/` 下是严格消费者：它们以独立模块导入库接口，核对公开定理的类型、定义展开与小实例结论。`AxiomAudit.lean` 在编译期审计库中全部定理的公理闭包，只允许 `propext`、`Classical.choice`、`Quot.sound`，遇到其他公理会使构建失败。`GraphDecomposition/AxiomAudit.lean` 另对图分解单元的 33 个具名定理逐条列出 `#print axioms`。
+各单元的形式化范围与未覆盖边界见 [docs/formalization.md](docs/formalization.md)。`verification/QuantumAlgorithmResearchTests/` 下是严格消费者：它们以独立模块导入库接口，核对公开定理的类型、定义展开与小实例结论。`AxiomAudit.lean` 在编译期审计库中全部定理的公理闭包，只允许 `propext`、`Classical.choice`、`Quot.sound`，遇到其他公理会使构建失败。`GraphDecomposition/AxiomAudit.lean` 另对图分解单元的 33 个具名定理逐条列出 `#print axioms`。2026-12-10 的增量来自同一研究仓主分支的一个快照，范围与改动见 `NOTICE`。
 
 ## 构建
 
