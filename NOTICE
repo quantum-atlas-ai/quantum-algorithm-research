@@ -230,3 +230,31 @@ After this batch the transitive Qatlib import closure of this repository has
 1229 modules; 1228 are byte-identical between the two Qatlib revisions
 named above, and the remaining one is the GroverLedger module of the fifth
 batch, which differs in the same single import line.
+
+Seventh batch (2026-12-10): four units with 359 library modules and 95
+strict consumers were added from commit 35f0d26d7a0f7f9a0ea94d0f6fc05e5c4bf98527 of the same source
+repository: Concepts/QuantumCircuit (7), Concepts/TrotterCircuitAlgebra (56),
+TrotterDissipation (67) and TrotterCommutatorTightness (229). This completes
+the connected import component that the fourth batch started. Changes:
+- the public-library root Qatlib.TrotterDissipation that this unit uses for
+  its namespace became QuantumAlgorithmResearch.TrotterDissipation; module
+  paths follow the rule of the earlier batches (the Concepts units keep
+  their Concepts layer), and the research sub-namespaces without a shared
+  prefix keep their names;
+- 6 research-tracking lines were removed from 6 files;
+- comments in 15 files were reworded: internal pull request and
+  comment numbers that located a research draft became "an earlier research
+  draft" (the commit is kept) in seven files, a further internal pull
+  request number and an internal change number of the source repository
+  were dropped in one file each, a path of a research draft kept only the
+  file name, in two files the sentences that named a script of the source
+  repository were removed, the identifier of a statement in the source
+  repository was dropped from two files (the goal labels are kept), and one
+  sentence about who had written a consumer was removed; the wording
+  changes are listed in the pull request.
+Outside comments, every exported file equals the source file after the
+module-path and namespace rename, byte for byte.
+After this batch the transitive Qatlib import closure of this repository has
+1275 modules; 1274 are byte-identical between the two Qatlib revisions
+named above, and the remaining one is the GroverLedger module of the fifth
+batch, which differs in the same single import line.
