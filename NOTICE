@@ -204,9 +204,20 @@ CouplingWarmStart (62) and CouplingCPCharacterization (467). Changes:
   another consumer that is not part of this batch,
   PaidRawMachineCallRegression, was replaced by the import of the
   public-library module that it imports alone; it holds examples only,
-  so the same names are visible. No statement changed.
-Outside comments and that import line, every exported file equals the
-source file after the module-path and namespace rename, byte for byte.
+  so the same names are visible. No statement changed;
+- in two consumers, CouplingWarmStartCenteredChiRegression and
+  CouplingWarmStartLaplacianRegression, 16 dotted names that begin with
+  the bare unit name CouplingCPCharacterization, such as
+  CouplingCPCharacterization.coupling, were written with the unit's full
+  former name Qatlib.CouplingCPCharacterization, which the rename turns
+  into QuantumAlgorithmResearch.CouplingCPCharacterization. These
+  consumers open Qatlib, through which the bare name resolved; after the
+  rename the unit lies under another root and the names would not have
+  resolved. Each now names the declaration it named in the source, and no
+  statement was changed.
+Outside comments, that import line and these 16 names, every exported
+file equals the source file after the module-path and namespace rename,
+byte for byte.
 After this batch the transitive Qatlib import closure of this repository has
 1229 modules; 1228 are byte-identical between the two Qatlib revisions
 named above, and the remaining one is the GroverLedger module of the fifth

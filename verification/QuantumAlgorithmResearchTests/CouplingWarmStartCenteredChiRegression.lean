@@ -259,8 +259,8 @@ theorem nonpositive_input_boundary :
 -- Reuse the independently established existing non-grand source fixture; no CP
 -- theorem is reproved and no full-matrix certificate remains as a caller input.
 theorem existing_non_grand_chi (ρ : Operator 3) (hρ : IsDensityOperator ρ) (m : ℕ) :
-    (¬ CouplingCPCharacterization.IsGrand
-      (CouplingCPCharacterization.coupling (-(1/2 : ℝ)))) ∧
+    (¬ QuantumAlgorithmResearch.CouplingCPCharacterization.IsGrand
+      (QuantumAlgorithmResearch.CouplingCPCharacterization.coupling (-(1/2 : ℝ)))) ∧
       Matrix.traceNorm (couplingIterate IndependentTrineLaplacian.pi
         IndependentTrineLaplacian.trine m ρ - qsampleMatrix IndependentTrineLaplacian.pi) / 2 ≤
       Real.sqrt (couplingChi IndependentTrineLaplacian.pi ρ *

@@ -265,7 +265,7 @@ end IndependentLaplacianTransport
 
 namespace IndependentTrineLaplacian
 
-noncomputable def trine : CouplingMatrix 3 := fun q p => CouplingCPCharacterization.coupling (-(1/2 : ℝ)) q.1 q.2 p.1 p.2
+noncomputable def trine : CouplingMatrix 3 := fun q p => QuantumAlgorithmResearch.CouplingCPCharacterization.coupling (-(1/2 : ℝ)) q.1 q.2 p.1 p.2
 noncomputable def pi : Fin 3 → ℝ := fun _ => 1/3
 
 private theorem weight_constant (i j : Fin 3) : stationaryWeight pi i j = (1/3 : ℂ) := by
@@ -275,21 +275,21 @@ private theorem weight_constant (i j : Fin 3) : stationaryWeight pi i j = (1/3 :
 
 -- Uniform stationary cancellation is proved, not assumed from the two map names.
 theorem actual_original_map :
-    couplingLift pi trine = CouplingCPCharacterization.sourceMap (-(1/2 : ℝ)) := by
+    couplingLift pi trine = QuantumAlgorithmResearch.CouplingCPCharacterization.sourceMap (-(1/2 : ℝ)) := by
   ext A i j
   simp only [couplingLift_apply, weight_constant, trine, Fintype.sum_prod_type]
   change (1/3 : ℂ) * (∑ a : Fin 3, ∑ b : Fin 3,
-    (CouplingCPCharacterization.coupling (-(1/2 : ℝ)) a b i j : ℂ) * (A a b / (1/3 : ℂ))) =
-      ∑ a : Fin 3, ∑ b : Fin 3, (CouplingCPCharacterization.coupling (-(1/2 : ℝ)) a b i j : ℂ) * A a b
+    (QuantumAlgorithmResearch.CouplingCPCharacterization.coupling (-(1/2 : ℝ)) a b i j : ℂ) * (A a b / (1/3 : ℂ))) =
+      ∑ a : Fin 3, ∑ b : Fin 3, (QuantumAlgorithmResearch.CouplingCPCharacterization.coupling (-(1/2 : ℝ)) a b i j : ℂ) * A a b
   simp_rw [← mul_div_assoc, ← Finset.sum_div]
   ring
 
-private theorem classical_legal : CouplingCPCharacterization.IsLegal (CouplingCPCharacterization.coupling (-(1/2 : ℝ))) :=
-  CouplingCPCharacterization.coupling_legal _ (by norm_num) (by norm_num)
+private theorem classical_legal : QuantumAlgorithmResearch.CouplingCPCharacterization.IsLegal (QuantumAlgorithmResearch.CouplingCPCharacterization.coupling (-(1/2 : ℝ))) :=
+  QuantumAlgorithmResearch.CouplingCPCharacterization.coupling_legal _ (by norm_num) (by norm_num)
 
 private theorem actual_CP : CompletelyPositive (couplingLift pi trine) := by
   rw [actual_original_map]
-  exact CouplingCPCharacterization.sourceMap_completelyPositive _ (by norm_num) (by norm_num)
+  exact QuantumAlgorithmResearch.CouplingCPCharacterization.sourceMap_completelyPositive _ (by norm_num) (by norm_num)
 
 private theorem positive_pi : ∀ i, 0 < pi i := by intro i; norm_num [pi]
 private theorem normalized_pi : ∑ i, pi i = 1 := by norm_num [pi, Fin.sum_univ_three]
@@ -303,25 +303,25 @@ private theorem stochastic : trine ∈ Matrix.colStochastic ℝ (Fin 3 × Fin 3)
   intro p
   simp only [Fintype.sum_prod_type, trine]
   simp_rw [classical_legal.2.1]
-  norm_num [CouplingCPCharacterization.kernel, Fin.sum_univ_three]
+  norm_num [QuantumAlgorithmResearch.CouplingCPCharacterization.kernel, Fin.sum_univ_three]
 
 private theorem stationary : ∀ a b : Fin 3,
     ∑ i, pi i * trine (a,b) (i,i) = if a = b then pi a else 0 := by
   intro a b
   simp only [trine]
   simp_rw [classical_legal.2.2.2.1]
-  by_cases hab : a = b <;> simp [hab, pi, CouplingCPCharacterization.kernel]
+  by_cases hab : a = b <;> simp [hab, pi, QuantumAlgorithmResearch.CouplingCPCharacterization.kernel]
 
 -- This explicitly consumes the new original-lift theorem on an already proved
 -- CP coupling which already has a formal obstruction to every grand coupling.
 theorem existing_non_grand_full_trace (ρ : Operator 3) (hρ : IsDensityOperator ρ)
     (κ : ℝ) (hcert : ((κ : ℂ) • couplingCentering 3 -
       couplingCenteredInput pi ρ).PosSemidef) (m : ℕ) :
-    (¬ CouplingCPCharacterization.IsGrand (CouplingCPCharacterization.coupling (-(1/2 : ℝ)))) ∧
+    (¬ QuantumAlgorithmResearch.CouplingCPCharacterization.IsGrand (QuantumAlgorithmResearch.CouplingCPCharacterization.coupling (-(1/2 : ℝ)))) ∧
       Matrix.traceNorm (couplingIterate pi trine m ρ - qsampleMatrix pi) / 2 ≤
         Real.sqrt (κ * stationaryMeanSurvival pi trine m) := by
-  refine ⟨CouplingCPCharacterization.trine_not_grand, ?_⟩
-  exact centered_coupling_trace_bound pi positive_pi normalized_pi CouplingCPCharacterization.kernel trine
+  refine ⟨QuantumAlgorithmResearch.CouplingCPCharacterization.trine_not_grand, ?_⟩
+  exact centered_coupling_trace_bound pi positive_pi normalized_pi QuantumAlgorithmResearch.CouplingCPCharacterization.kernel trine
     stochastic classical_legal.2.1 actual_CP exchange stationary ρ hρ κ hcert m
 
 #print axioms actual_original_map
