@@ -258,3 +258,39 @@ After this batch the transitive Qatlib import closure of this repository has
 1275 modules; 1274 are byte-identical between the two Qatlib revisions
 named above, and the remaining one is the GroverLedger module of the fifth
 batch, which differs in the same single import line.
+
+Eighth batch (2026-12-10): twenty units with 665 library modules and 218
+strict consumers were added from commit 64d8ae580f4649bacbde36f965dcc9f18db15dcf of the same source
+repository: Concepts/BitWordCompiler (3), Concepts/DissipativeDynamics (5),
+Concepts/Probability (5), Concepts/Scheduling (2), AdaptiveTwoSourceQuantumInverse (24),
+BlaschkeBaxterExtension (1), BlochDispersionQuantumPhaseCertification (55),
+ConstrainedQaoaMixerAdvantage (1), DynamicFixedCoreResistanceReuse (75), GibbsSampling (1),
+KoopmanPopulationResidualQuantumCertification (45), LCHSNormalizedPreparation (48),
+MultivarNorm (286), NonlinearFourierBaxter (23), NormalizedKroneckerDequantization (1),
+NsdeWiener (74), OutputMarginalsPathRankWidth (13), QaoaClassicalSurrogates (1),
+RestrictedMQSPCompletion (1) and StructuredSdpPrecision (1). Unlike the earlier
+batches, the snapshot was taken from the current main branch of the source
+repository without a build check there; the CI of the pull request is the build
+check. Changes:
+- module paths and namespaces follow the rule of the earlier batches (the
+  Concepts units keep their Concepts layer), and the research sub-namespaces
+  without a shared prefix keep their names. The declaration roots
+  Qatlib.MultivarNorm and Qatlib.LCHSNormalizedPreparation became
+  QuantumAlgorithmResearch.MultivarNorm and
+  QuantumAlgorithmResearch.LCHSNormalizedPreparation;
+- 287 research-tracking lines were removed from 287 files;
+- comments in 7 files were reworded: in three files of MultivarNorm the
+  internal pull request and comment numbers that located the analytic source
+  were dropped, in one consumer the internal source revision was dropped, in
+  one module doc comment the identifier of a statement of the source
+  repository was dropped, the name of a script of the source repository
+  became "a probe script", and the path of a research draft became "the
+  research draft";
+- ColdPursuitFiniteModels and TenPursueConsolidationRegression were consumers
+  shared with other lines. Every line they had is kept; the four theorems
+  and the one check that use modules of this batch were appended.
+Outside comments, every exported file equals the source file after the
+module-path and namespace rename, byte for byte.
+After this batch the transitive Qatlib import closure of this repository has
+1357 modules (1275 before it). The pinned revision of the public library did
+not change.
