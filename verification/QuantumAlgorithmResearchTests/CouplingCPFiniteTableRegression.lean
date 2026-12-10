@@ -309,85 +309,99 @@ example {L : ℕ} (emb : Fin (3 + 3 + 3) ↪ Fin L) :
       grandBooleanCode runBlock.graph runBlock.out emb := rfl
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_input' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_input' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms matches_input
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_select' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_select' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms matches_select
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_push' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_push' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms matches_push
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_splice' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_splice' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms matches_splice
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_store' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_store' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms matches_store
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_mux' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_mux' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms matches_mux
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_ge' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_ge' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms matches_ge
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_clip' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_clip' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms matches_clip
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_nonzero' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_nonzero' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms matches_nonzero
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_mul' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_mul' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms matches_mul
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_divide' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_divide' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms matches_divide
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_count' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_count' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms matches_count
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_step' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_step' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms matches_step
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_run' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.matches_run' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms matches_run
@@ -412,7 +426,8 @@ info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.lo
 #print axioms lookup_val_lt
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.mem_table_val_lt' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.mem_table_val_lt' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms mem_table_val_lt
@@ -424,13 +439,15 @@ info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.Matches.looku
 #print axioms Matches.lookup_val_lt
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.Matches.mem_table_val_lt' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.Matches.mem_table_val_lt' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms Matches.mem_table_val_lt
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.Matches.code_length_eq' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.Matches.code_length_eq' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms Matches.code_length_eq
@@ -444,31 +461,36 @@ info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.co
 #print axioms code_length_le
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.clip_nodes' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.clip_nodes' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms clip_nodes
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.nonzero_nodes' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.nonzero_nodes' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms nonzero_nodes
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.count_nodes' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.count_nodes' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms count_nodes
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.step_nodes' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.step_nodes' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms step_nodes
 
 /--
-info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.run_nodes' depends on axioms: [propext, Quot.sound]
+info: 'QuantumAlgorithmResearch.CouplingCPCharacterization.General.TableBlock.run_nodes' depends on axioms: [propext,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms run_nodes
