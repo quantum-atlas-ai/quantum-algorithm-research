@@ -1,0 +1,160 @@
+import QuantumAlgorithmResearch.CouplingCPCharacterization.GrandDAGPureDegreeMultiRegimeAndIncrementSynthesis
+set_option backward.isDefEq.respectTransparency false
+/-!
+# Regression Test: Four-Regime Pure $(S_K, U_{\mathrm{bivar}})$ Monomial Degree Envelopes, Cross-Regime Pure-Degree Dominance, and Additive Marginal Degree Splitting
+
+Verifies all declarations, unit-sample factorization and sample-count additivity of
+`cesaroCumulativePureDegreeEnvelope`, the five canonical/parameterized pure-degree envelopes,
+unconditional bivariate-to-pure-degree domination, six-level cumulative Cesàro hierarchies,
+cross-regime pure-degree dominance, $K \mapsto K + 1$ marginal pure-degree splitting, concrete
+`decide` checks, and axiom footprints from `GrandDAGPureDegreeMultiRegimeAndIncrementSynthesis`.
+-/
+
+namespace QuantumAlgorithmResearchTests.CouplingCPPureDegreeMultiRegimeRegression
+
+set_option autoImplicit false
+set_option warningAsError true
+
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGCardinalityPolynomialSynthesis
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGMasterComplexityDominance
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGLogarithmicComplexitySynthesis
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGAsymptoticDegreeSynthesis
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.RegisteredScanLogarithmicMasterSynthesis
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGLogarithmicDegreeDominance
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGCanonicalParameterElimination
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGLazyRefreshAndMultiRegimeLedger
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGPrecisionToGateAndBitCostBridge
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGTwoWayMixtureAndConvexScheduleLedger
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGCesaroHorizonAndTotalBitBudget
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGCesaroCumulativeGateAndHostEnvelope
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGMultiSampleCesaroBitAndGateSynthesis
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGCesaroMarginalIncrementAndDegreeBridge
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGPureDegreeMultiRegimeAndIncrementSynthesis
+
+-- 1. Typecheck all exported declarations
+#check @cesaroCumulativePureDegreeEnvelope_one
+#check @cesaroCumulativePureDegreeEnvelope_eq_scale_one
+#check @cesaroCumulativePureDegreeEnvelope_add_S
+#check @cesaroCumulativePureDegreeEnvelope_succ_S
+#check @le_cesaroCumulativePureDegreeEnvelope_of_pos_S
+#check @pos_cesaroCumulativePureDegreeEnvelope_wordGates
+#check @iteratedConvexMixturePureDegreeEnvelope
+#check @canonicalCoalescingPureDegreeEnvelope
+#check @rationalRefreshHorizonPureDegreeEnvelope
+#check @canonicalSwapRefresh3PureDegreeEnvelope
+#check @canonicalLazyRefresh3PureDegreeEnvelope
+#check @canonicalCoalescingMixingSteps_le_bivariateScale
+#check @canonicalCoalescingCesaroCumulativeBivariate_le_pureDegreeEnvelope
+#check @rationalRefreshHorizonMixingSteps_le_bivariateScale
+#check @rationalRefreshHorizonCesaroCumulativeBivariate_le_pureDegreeEnvelope
+#check @canonicalSwapRefresh3MixingSteps_le_bivariateScale
+#check @canonicalSwapRefresh3CesaroCumulativeBivariate_le_pureDegreeEnvelope
+#check @canonicalLazyRefresh3MixingSteps_le_bivariateScale
+#check @canonicalLazyRefresh3CesaroCumulativeBivariate_le_pureDegreeEnvelope
+#check @iteratedConvexMixture_cesaroCumulative_six_level_pureDegree_chain
+#check @canonicalCoalescing_cesaroCumulative_six_level_pureDegree_chain
+#check @rationalRefreshHorizon_cesaroCumulative_six_level_pureDegree_chain
+#check @iteratedConvexMixturePureDegreeEnvelope_zero
+#check @iteratedConvexMixture_d1_pureDegree_eq_canonicalSwapRefresh3
+#check @iteratedConvexMixture_d2_pureDegree_eq_canonicalLazyRefresh3
+#check @iteratedConvexMixturePureDegreeEnvelope_mono_d
+#check @iteratedConvexMixturePureDegreeEnvelope_mono_K
+#check @canonicalCoalescingPureDegreeEnvelope_mono
+#check @rationalRefreshHorizonPureDegreeEnvelope_mono_den
+#check @rationalRefreshHorizonPureDegreeEnvelope_mono_K
+#check @canonicalCoalescingPureDegree_le_rationalRefreshHorizon
+#check @canonicalSwapRefresh3PureDegree_le_lazyRefresh3
+#check @grandDAG_four_canonical_regimes_pureDegree_chain
+#check @iteratedConvexMixtureMarginalPureDegreeBlock
+#check @canonicalCoalescingMarginalPureDegreeBlock
+#check @rationalRefreshHorizonMarginalPureDegreeBlock
+#check @canonicalSwapRefresh3MarginalPureDegreeBlock
+#check @canonicalLazyRefresh3MarginalPureDegreeBlock
+#check @iteratedConvexMixturePureDegreeEnvelope_succ_K_eq
+#check @iteratedConvexMixturePureDegreeEnvelope_le_reweighted_succ_K
+#check @iteratedConvexMixtureMarginalPureDegreeBlock_le_succ_K
+#check @canonicalCoalescingPureDegreeEnvelope_succ_K_eq
+#check @canonicalCoalescingPureDegreeEnvelope_le_reweighted_succ_K
+#check @canonicalCoalescingMarginalPureDegreeBlock_le_succ_K
+#check @rationalRefreshHorizonPureDegreeEnvelope_succ_K_eq
+#check @rationalRefreshHorizonPureDegreeEnvelope_le_reweighted_succ_K
+#check @rationalRefreshHorizonMarginalPureDegreeBlock_le_succ_K
+#check @canonicalSwapRefresh3PureDegreeEnvelope_succ_K_eq
+#check @canonicalLazyRefresh3PureDegreeEnvelope_succ_K_eq
+#check @grandDAG_pure_degree_multi_regime_and_increment_master_synthesis
+
+-- 2. Concrete numerical evaluations of pure-degree envelopes, cross-regime dominance, and K -> K + 1 splits
+example :
+    (canonicalCoalescingCesaroCumulativeBivariateEnvelope 1 1 2 1).quantumGates <
+      (canonicalCoalescingPureDegreeEnvelope 1 1 2 1).quantumGates ∧
+    (canonicalSwapRefresh3CesaroCumulativeBivariateEnvelope 1 1 4 5 1).quantumGates <
+      (canonicalSwapRefresh3PureDegreeEnvelope 1 1 4 5 1).quantumGates ∧
+    (canonicalLazyRefresh3CesaroCumulativeBivariateEnvelope 1 1 4 5 1).quantumGates <
+      (canonicalLazyRefresh3PureDegreeEnvelope 1 1 4 5 1).quantumGates ∧
+    (canonicalCoalescingPureDegreeEnvelope 1 1 2 1).quantumGates <
+      (rationalRefreshHorizonPureDegreeEnvelope 2 2 2 0 1 1 1 1 3 2 4 1).quantumGates ∧
+    (canonicalSwapRefresh3PureDegreeEnvelope 1 1 4 5 1).quantumGates <
+      (canonicalLazyRefresh3PureDegreeEnvelope 1 1 4 5 1).quantumGates := by
+  decide
+
+example :
+    (canonicalCoalescingPureDegreeEnvelope 1 1 2 2).quantumGates =
+      (addExecutionLedger
+        (cesaroCumulativePureDegreeEnvelope
+          (canonicalCoalescingCesaroSampleCount 2 1)
+          (canonicalCoalescingBivariateScale 2 2)
+          1 1)
+        (canonicalCoalescingMarginalPureDegreeBlock 1 1 2 1)).quantumGates ∧
+    (canonicalSwapRefresh3PureDegreeEnvelope 1 1 4 5 2).wordGates =
+      (addExecutionLedger
+        (cesaroCumulativePureDegreeEnvelope
+          (canonicalSwapRefresh3CesaroSampleCount 5 1)
+          (canonicalSwapRefresh3BivariateScale 4 5 2)
+          1 1)
+        (canonicalSwapRefresh3MarginalPureDegreeBlock 1 1 4 5 1)).wordGates := by
+  decide
+
+-- 3. Axiom footprint checks
+#print axioms cesaroCumulativePureDegreeEnvelope_one
+#print axioms cesaroCumulativePureDegreeEnvelope_eq_scale_one
+#print axioms cesaroCumulativePureDegreeEnvelope_add_S
+#print axioms cesaroCumulativePureDegreeEnvelope_succ_S
+#print axioms le_cesaroCumulativePureDegreeEnvelope_of_pos_S
+#print axioms pos_cesaroCumulativePureDegreeEnvelope_wordGates
+#print axioms canonicalCoalescingMixingSteps_le_bivariateScale
+#print axioms canonicalCoalescingCesaroCumulativeBivariate_le_pureDegreeEnvelope
+#print axioms rationalRefreshHorizonMixingSteps_le_bivariateScale
+#print axioms rationalRefreshHorizonCesaroCumulativeBivariate_le_pureDegreeEnvelope
+#print axioms canonicalSwapRefresh3MixingSteps_le_bivariateScale
+#print axioms canonicalSwapRefresh3CesaroCumulativeBivariate_le_pureDegreeEnvelope
+#print axioms canonicalLazyRefresh3MixingSteps_le_bivariateScale
+#print axioms canonicalLazyRefresh3CesaroCumulativeBivariate_le_pureDegreeEnvelope
+#print axioms iteratedConvexMixture_cesaroCumulative_six_level_pureDegree_chain
+#print axioms canonicalCoalescing_cesaroCumulative_six_level_pureDegree_chain
+#print axioms rationalRefreshHorizon_cesaroCumulative_six_level_pureDegree_chain
+#print axioms iteratedConvexMixturePureDegreeEnvelope_zero
+#print axioms iteratedConvexMixture_d1_pureDegree_eq_canonicalSwapRefresh3
+#print axioms iteratedConvexMixture_d2_pureDegree_eq_canonicalLazyRefresh3
+#print axioms iteratedConvexMixturePureDegreeEnvelope_mono_d
+#print axioms iteratedConvexMixturePureDegreeEnvelope_mono_K
+#print axioms canonicalCoalescingPureDegreeEnvelope_mono
+#print axioms rationalRefreshHorizonPureDegreeEnvelope_mono_den
+#print axioms rationalRefreshHorizonPureDegreeEnvelope_mono_K
+#print axioms canonicalCoalescingPureDegree_le_rationalRefreshHorizon
+#print axioms canonicalSwapRefresh3PureDegree_le_lazyRefresh3
+#print axioms grandDAG_four_canonical_regimes_pureDegree_chain
+#print axioms iteratedConvexMixturePureDegreeEnvelope_succ_K_eq
+#print axioms iteratedConvexMixturePureDegreeEnvelope_le_reweighted_succ_K
+#print axioms iteratedConvexMixtureMarginalPureDegreeBlock_le_succ_K
+#print axioms canonicalCoalescingPureDegreeEnvelope_succ_K_eq
+#print axioms canonicalCoalescingPureDegreeEnvelope_le_reweighted_succ_K
+#print axioms canonicalCoalescingMarginalPureDegreeBlock_le_succ_K
+#print axioms rationalRefreshHorizonPureDegreeEnvelope_succ_K_eq
+#print axioms rationalRefreshHorizonPureDegreeEnvelope_le_reweighted_succ_K
+#print axioms rationalRefreshHorizonMarginalPureDegreeBlock_le_succ_K
+#print axioms canonicalSwapRefresh3PureDegreeEnvelope_succ_K_eq
+#print axioms canonicalLazyRefresh3PureDegreeEnvelope_succ_K_eq
+#print axioms grandDAG_pure_degree_multi_regime_and_increment_master_synthesis
+
+end QuantumAlgorithmResearchTests.CouplingCPPureDegreeMultiRegimeRegression

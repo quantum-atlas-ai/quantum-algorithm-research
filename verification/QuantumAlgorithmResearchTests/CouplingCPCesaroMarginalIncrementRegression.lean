@@ -1,0 +1,167 @@
+import QuantumAlgorithmResearch.CouplingCPCharacterization.GrandDAGCesaroMarginalIncrementAndDegreeBridge
+set_option backward.isDefEq.respectTransparency false
+/-!
+# Regression Test: Cesàro Marginal Sample-Increment Ledgers, Two-Stage Precision Refinement, and Pure $(S_K, U_{\mathrm{bivar}})$ Degree Bounds
+
+Verifies all declarations, five-regime marginal sample-count increments, marginal sample-block
+execution ledgers, two-stage $K \mapsto K + 1$ cumulative Cesàro envelope decompositions and
+dominances, pure two-variable $(S_K, U_{\mathrm{bivar}})$ degree bounds, concrete `decide` checks,
+and axiom footprints from `GrandDAGCesaroMarginalIncrementAndDegreeBridge`.
+-/
+
+namespace QuantumAlgorithmResearchTests.CouplingCPCesaroMarginalIncrementRegression
+
+set_option autoImplicit false
+set_option warningAsError true
+
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGCardinalityPolynomialSynthesis
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGMasterComplexityDominance
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGLogarithmicComplexitySynthesis
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGAsymptoticDegreeSynthesis
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.RegisteredScanLogarithmicMasterSynthesis
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGLogarithmicDegreeDominance
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGCanonicalParameterElimination
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGLazyRefreshAndMultiRegimeLedger
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGPrecisionToGateAndBitCostBridge
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGTwoWayMixtureAndConvexScheduleLedger
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGCesaroHorizonAndTotalBitBudget
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGCesaroCumulativeGateAndHostEnvelope
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGMultiSampleCesaroBitAndGateSynthesis
+open QuantumAlgorithmResearch.CouplingCPCharacterization.General.GrandDAGCesaroMarginalIncrementAndDegreeBridge
+
+-- 1. Typecheck all exported declarations
+#check @iteratedConvexMixtureMarginalSampleIncrement
+#check @canonicalCoalescingMarginalSampleIncrement
+#check @rationalRefreshHorizonMarginalSampleIncrement
+#check @canonicalSwapRefresh3MarginalSampleIncrement
+#check @canonicalLazyRefresh3MarginalSampleIncrement
+#check @iteratedConvexMixtureCesaroSampleCount_eq_add_marginal
+#check @canonicalCoalescingCesaroSampleCount_eq_add_marginal
+#check @rationalRefreshHorizonCesaroSampleCount_eq_add_marginal
+#check @canonicalSwapRefresh3CesaroSampleCount_eq_add_marginal
+#check @canonicalLazyRefresh3CesaroSampleCount_eq_add_marginal
+#check @pos_iteratedConvexMixtureMarginalSampleIncrement
+#check @pos_canonicalCoalescingMarginalSampleIncrement
+#check @pos_rationalRefreshHorizonMarginalSampleIncrement
+#check @pos_canonicalSwapRefresh3MarginalSampleIncrement
+#check @pos_canonicalLazyRefresh3MarginalSampleIncrement
+#check @iteratedConvexMixtureMarginalSampleIncrement_mono
+#check @rationalRefreshHorizonMarginalSampleIncrement_mono
+#check @canonicalSwapRefresh3MarginalSampleIncrement_mono
+#check @canonicalLazyRefresh3MarginalSampleIncrement_mono
+#check @iteratedConvexMixtureMarginalSampleBlockLedger
+#check @canonicalCoalescingMarginalSampleBlockLedger
+#check @rationalRefreshHorizonMarginalSampleBlockLedger
+#check @canonicalSwapRefresh3MarginalSampleBlockLedger
+#check @canonicalLazyRefresh3MarginalSampleBlockLedger
+#check @scaleExecutionLedger_iteratedConvexMixture_eq_add_marginalBlock
+#check @scaleExecutionLedger_canonicalCoalescing_eq_add_marginalBlock
+#check @scaleExecutionLedger_rationalRefreshHorizon_eq_add_marginalBlock
+#check @scaleExecutionLedger_canonicalSwapRefresh3_eq_add_marginalBlock
+#check @scaleExecutionLedger_canonicalLazyRefresh3_eq_add_marginalBlock
+#check @iteratedConvexMixtureMarginalSampleBlockLedger_mono
+#check @canonicalCoalescingMarginalSampleBlockLedger_mono
+#check @rationalRefreshHorizonMarginalSampleBlockLedger_mono
+#check @iteratedConvexMixtureMarginalBivariateBlockEnvelope
+#check @canonicalCoalescingMarginalBivariateBlockEnvelope
+#check @rationalRefreshHorizonMarginalBivariateBlockEnvelope
+#check @canonicalSwapRefresh3MarginalBivariateBlockEnvelope
+#check @canonicalLazyRefresh3MarginalBivariateBlockEnvelope
+#check @iteratedConvexMixtureCesaroCumulativeBivariateEnvelope_succ_K_eq
+#check @iteratedConvexMixtureCesaroCumulativeBivariateEnvelope_le_reweighted_succ_K
+#check @iteratedConvexMixtureMarginalBivariateBlockEnvelope_le_succ_K
+#check @canonicalCoalescingCesaroCumulativeBivariateEnvelope_succ_K_eq
+#check @canonicalCoalescingCesaroCumulativeBivariateEnvelope_le_reweighted_succ_K
+#check @canonicalCoalescingMarginalBivariateBlockEnvelope_le_succ_K
+#check @rationalRefreshHorizonCesaroCumulativeBivariateEnvelope_succ_K_eq
+#check @rationalRefreshHorizonCesaroCumulativeBivariateEnvelope_le_reweighted_succ_K
+#check @rationalRefreshHorizonMarginalBivariateBlockEnvelope_le_succ_K
+#check @canonicalSwapRefresh3CesaroCumulativeBivariateEnvelope_succ_K_eq
+#check @canonicalLazyRefresh3CesaroCumulativeBivariateEnvelope_succ_K_eq
+#check @iteratedConvexMixtureMixingSteps_le_bivariateScale
+#check @cesaroCumulativePureDegreeEnvelope
+#check @cesaroCumulativePureDegreeEnvelope_mono
+#check @iteratedConvexMixtureCesaroCumulativeBivariate_le_pureDegreeEnvelope
+#check @iteratedConvexMixtureCesaroCumulativeBivariate_descriptor_and_hostScale_eq
+#check @iteratedConvexMixtureCesaroCumulativeBivariate_layoutWidth_degree_bound
+#check @iteratedConvexMixtureCesaroCumulativeBivariate_wordGates_degree_bound
+#check @iteratedConvexMixtureCesaroCumulativeBivariate_controllerSteps_degree_bound
+#check @iteratedConvexMixtureCesaroCumulativeBivariate_driverBudgetBits_degree_bound
+#check @iteratedConvexMixtureCesaroCumulativeBivariate_quantumGates_degree_bound
+#check @iteratedConvexMixtureCesaroCumulativeBivariate_quantumMeasurements_degree_bound
+#check @grandDAG_cesaro_marginal_increment_and_degree_master_synthesis
+
+-- 2. Concrete numerical evaluations of marginal increments, K -> K + 1 splits, and degree bounds
+example :
+    iteratedConvexMixtureMarginalSampleIncrement 1 5 = 10 ∧
+    canonicalCoalescingMarginalSampleIncrement = 2 ∧
+    rationalRefreshHorizonMarginalSampleIncrement 1 3 = 6 ∧
+    canonicalSwapRefresh3MarginalSampleIncrement 5 = 10 ∧
+    canonicalLazyRefresh3MarginalSampleIncrement 5 = 10 ∧
+    canonicalSwapRefresh3CesaroSampleCount 5 2 =
+      canonicalSwapRefresh3CesaroSampleCount 5 1 +
+        canonicalSwapRefresh3MarginalSampleIncrement 5 := by
+  decide
+
+example :
+    (canonicalCoalescingCesaroCumulativeBivariateEnvelope 1 1 2 2).wordGates =
+      (addExecutionLedger
+        (scaleExecutionLedger (canonicalCoalescingCesaroSampleCount 2 1)
+          (canonicalCoalescingBivariateEnvelope 1 1 2 2))
+        (canonicalCoalescingMarginalBivariateBlockEnvelope 1 1 2 1)).wordGates ∧
+    (canonicalCoalescingCesaroCumulativeBivariateEnvelope 1 1 2 1).wordGates <
+      (scaleExecutionLedger (canonicalCoalescingCesaroSampleCount 2 1)
+        (canonicalCoalescingBivariateEnvelope 1 1 2 2)).wordGates ∧
+    (iteratedConvexMixtureCesaroCumulativeBivariateEnvelope 2 2 1 0 0 1 1 1 1 2 2 4 1).quantumGates ≤
+      1300004 * iteratedConvexMixtureCesaroSampleCount 1 2 2 1 *
+        (iteratedConvexMixtureBivariateScale 2 2 1 0 0 1 1 2 2 4 1) ^ 5 := by
+  decide
+
+-- 3. Axiom footprint checks
+#print axioms iteratedConvexMixtureCesaroSampleCount_eq_add_marginal
+#print axioms canonicalCoalescingCesaroSampleCount_eq_add_marginal
+#print axioms rationalRefreshHorizonCesaroSampleCount_eq_add_marginal
+#print axioms canonicalSwapRefresh3CesaroSampleCount_eq_add_marginal
+#print axioms canonicalLazyRefresh3CesaroSampleCount_eq_add_marginal
+#print axioms pos_iteratedConvexMixtureMarginalSampleIncrement
+#print axioms pos_canonicalCoalescingMarginalSampleIncrement
+#print axioms pos_rationalRefreshHorizonMarginalSampleIncrement
+#print axioms pos_canonicalSwapRefresh3MarginalSampleIncrement
+#print axioms pos_canonicalLazyRefresh3MarginalSampleIncrement
+#print axioms iteratedConvexMixtureMarginalSampleIncrement_mono
+#print axioms rationalRefreshHorizonMarginalSampleIncrement_mono
+#print axioms canonicalSwapRefresh3MarginalSampleIncrement_mono
+#print axioms canonicalLazyRefresh3MarginalSampleIncrement_mono
+#print axioms scaleExecutionLedger_iteratedConvexMixture_eq_add_marginalBlock
+#print axioms scaleExecutionLedger_canonicalCoalescing_eq_add_marginalBlock
+#print axioms scaleExecutionLedger_rationalRefreshHorizon_eq_add_marginalBlock
+#print axioms scaleExecutionLedger_canonicalSwapRefresh3_eq_add_marginalBlock
+#print axioms scaleExecutionLedger_canonicalLazyRefresh3_eq_add_marginalBlock
+#print axioms iteratedConvexMixtureMarginalSampleBlockLedger_mono
+#print axioms canonicalCoalescingMarginalSampleBlockLedger_mono
+#print axioms rationalRefreshHorizonMarginalSampleBlockLedger_mono
+#print axioms iteratedConvexMixtureCesaroCumulativeBivariateEnvelope_succ_K_eq
+#print axioms iteratedConvexMixtureCesaroCumulativeBivariateEnvelope_le_reweighted_succ_K
+#print axioms iteratedConvexMixtureMarginalBivariateBlockEnvelope_le_succ_K
+#print axioms canonicalCoalescingCesaroCumulativeBivariateEnvelope_succ_K_eq
+#print axioms canonicalCoalescingCesaroCumulativeBivariateEnvelope_le_reweighted_succ_K
+#print axioms canonicalCoalescingMarginalBivariateBlockEnvelope_le_succ_K
+#print axioms rationalRefreshHorizonCesaroCumulativeBivariateEnvelope_succ_K_eq
+#print axioms rationalRefreshHorizonCesaroCumulativeBivariateEnvelope_le_reweighted_succ_K
+#print axioms rationalRefreshHorizonMarginalBivariateBlockEnvelope_le_succ_K
+#print axioms canonicalSwapRefresh3CesaroCumulativeBivariateEnvelope_succ_K_eq
+#print axioms canonicalLazyRefresh3CesaroCumulativeBivariateEnvelope_succ_K_eq
+#print axioms iteratedConvexMixtureMixingSteps_le_bivariateScale
+#print axioms cesaroCumulativePureDegreeEnvelope_mono
+#print axioms iteratedConvexMixtureCesaroCumulativeBivariate_le_pureDegreeEnvelope
+#print axioms iteratedConvexMixtureCesaroCumulativeBivariate_descriptor_and_hostScale_eq
+#print axioms iteratedConvexMixtureCesaroCumulativeBivariate_layoutWidth_degree_bound
+#print axioms iteratedConvexMixtureCesaroCumulativeBivariate_wordGates_degree_bound
+#print axioms iteratedConvexMixtureCesaroCumulativeBivariate_controllerSteps_degree_bound
+#print axioms iteratedConvexMixtureCesaroCumulativeBivariate_driverBudgetBits_degree_bound
+#print axioms iteratedConvexMixtureCesaroCumulativeBivariate_quantumGates_degree_bound
+#print axioms iteratedConvexMixtureCesaroCumulativeBivariate_quantumMeasurements_degree_bound
+#print axioms grandDAG_cesaro_marginal_increment_and_degree_master_synthesis
+
+end QuantumAlgorithmResearchTests.CouplingCPCesaroMarginalIncrementRegression
