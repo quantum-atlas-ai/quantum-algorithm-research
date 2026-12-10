@@ -151,3 +151,41 @@ RitzQuantumAccess (325) and Concepts/GraphDecomposition (6). Changes:
 After this batch the transitive Qatlib import closure of this repository has
 708 modules, all byte-identical between the two Qatlib revisions
 named above.
+
+Fifth batch (2026-12-10): two units with 731 library modules and 192 strict
+consumers were added from commit 35f0d26d7a0f7f9a0ea94d0f6fc05e5c4bf98527 of the same source
+repository: DenseHistory (300) and LCHSCommutatorScaling (431). Changes:
+- the namespace prefix QatlibDev.OpenQuestions became
+  QuantumAlgorithmResearch, and module paths follow the same rule;
+  sub-namespaces keep their names;
+- 23 research-tracking lines were removed from 23 files;
+- comments in 81 files were reworded: a path of a research draft of
+  the source repository keeps only the file name, and a few phrases that
+  named the source repository or its tracking identifiers were dropped;
+  the wording changes are listed in the pull request;
+- in 4 library files the bare root QatlibDev was dropped from
+  4 plain open commands; after the rename it names no
+  namespace, so the entry was redundant;
+- in 51 consumer files the bare unit entry LCHSCommutatorScaling of
+  54 plain open commands was replaced by the entry's full former
+  name Qatlib.LCHSCommutatorScaling, which the rename turns into
+  QuantumAlgorithmResearch.LCHSCommutatorScaling. These consumers sit in a
+  namespace under Qatlib.Tests, where the bare name resolved through the
+  enclosing Qatlib; after the rename the unit lies under another root and
+  the bare entry would not have resolved. The opened namespace is the same
+  as in the source;
+- in the consumer LCHSNativeWordRegression, 36 dotted names that begin
+  with the same bare unit name, such as
+  LCHSCommutatorScaling.NativeWord.numericTapes, were written with the
+  unit's full former name for the same reason: they also resolved through
+  the enclosing Qatlib, and with the unit under another root they named
+  nothing. Each now names the declaration it named in the source, and no
+  statement was changed.
+Apart from the dropped and the replaced open entries and these 36 names,
+every exported file equals the source file after the module-path and
+namespace rename, byte for byte.
+After this batch the transitive Qatlib import closure of this repository has
+1033 modules; 1032 are byte-identical between the two Qatlib revisions
+named above, and one, Qatlib.Papers.GroverAES15.GroverLedger, differs only in
+that a public import of Mathlib.Tactic became a plain import at the newer
+revision. No file of this batch was changed on that account.

@@ -1,6 +1,6 @@
 # QuantumAlgorithmResearch
 
-Lean 4 formalization of the general quantum algorithm research line; the units cover quantum amplitude estimation and search, quantum linear-system solving, quantum signal processing, open-system and HAM-T simulation, graph queries, finite-field search, spectral gaps of Gibbs parent Hamiltonians, zero-margin spectral factorization of quantum signal processing polynomials, and quantum access to periodic Q1 finite-element operators. This repository is a public snapshot exported from the QuantumAtlas open-question research repository: it contains only Lean sources, strict consumers and a short formalization note — no question cards, research drafts or internal review records.
+Lean 4 formalization of the general quantum algorithm research line; the units cover quantum amplitude estimation and search, quantum linear-system solving, quantum signal processing, open-system and HAM-T simulation, graph queries, finite-field search, spectral gaps of Gibbs parent Hamiltonians, zero-margin spectral factorization of quantum signal processing polynomials, quantum access to periodic Q1 finite-element operators, time integration from history states, and joint rates and rescaled preparation for commutator-sensitive LCHS. This repository is a public snapshot exported from the QuantumAtlas open-question research repository: it contains only Lean sources, strict consumers and a short formalization note — no question cards, research drafts or internal review records.
 
 - Package: `QuantumAlgorithmResearch`; test library: `QuantumAlgorithmResearchTests`.
 - Toolchain: `leanprover/lean4:v4.35.0`, `autoImplicit = false`.
@@ -9,7 +9,7 @@ Lean 4 formalization of the general quantum algorithm research line; the units c
 
 ## Contents
 
-1760 library modules and 644 strict consumers, organized by research unit:
+2491 library modules and 836 strict consumers, organized by research unit:
 
 | Unit | Modules | Contents |
 | --- | ---: | --- |
@@ -39,6 +39,8 @@ Lean 4 formalization of the general quantum algorithm research line; the units c
 | `MultivarQsp` | 3 | Supplementary results of the multivariate QSP encoding core: scaling of mass, preparation and LCU unitary when the coefficients are scaled by a positive constant, dyadic values and bit widths of rational weight data, and the Hadamard and phase words of the paired-prepare readout |
 | `RitzQuantumAccess` | 325 | Quantum access to periodic Q1 finite-element operators: the Fourier diagonalization of the mass and stiffness matrices; block encodings of the reduced Ritz, Green, new-node lift, mass-amplitude and transfer operators with their QFT and mean circuits; polynomial gate and width bounds with absolute precision; weighted cell assembly, and the stability and inverse of the Schur complement; the shifted Schur weight search, the reference root and paid powers, and the geometric selector |
 | `Concepts/GraphDecomposition` | 6 | Cost bounds for graph decomposition: rank bounds of GF(2) cut signatures, upper bounds for the bag dynamic-programming transition and join costs and for the table size of a decomposition tree, and the localized shell and incidence bounds for the cubic defect of symmetric products |
+| `DenseHistory` | 300 | Local truncation and dense output from history states: estimation of the time integral J = ∫⟨ψ(t), O(t)ψ(t)⟩dt of a local Z/ZZ chain. The zero-frequency density augmentation and finite-window filtering with a positive sinc-power kernel, Bohr gaps and midpoint quadrature, and locality comparison by light-cone truncation; binary and Pauli clock words, Taylor LCU words, dense-ODE and sparse-action routes to the boundary Majorana integral, amplitude estimation and readout with cost ledgers, and query lower bounds for two hard families |
+| `LCHSCommutatorScaling` | 431 | Joint rates of commutator-sensitive LCHS and the rescaled preparation: the rescaled three-term LCU circuit for a pair of anticommuting unitary involutions, with exact Gram norms and the success probability; comparison and positive-certificate barriers for the joint kernel, quadrature and inner simulation; analysis on connected-kernel Banach scales, rotational normal forms, Pauli weight shells and dark-subspace Schur reduction; Taylor/Horner records, phase and coefficient generation on a bit-by-bit finite-stack machine; the native word compiler, the controller with retries and its time and space bounds; a measured multi-product-formula consumer |
 
 The scope of each unit and the boundaries that are not covered are in [docs/formalization.md](docs/formalization.md). `verification/QuantumAlgorithmResearchTests/` holds the strict consumers: independent modules that import the library interfaces and check public theorem types, definitional unfolding and small-instance conclusions. `AxiomAudit.lean` audits the axiom closure of every theorem in the library at compile time; only `propext`, `Classical.choice` and `Quot.sound` are allowed, and any other axiom fails the build. `GraphDecomposition/AxiomAudit.lean` additionally lists `#print axioms` for the 33 named theorems of the graph-decomposition unit.
 
