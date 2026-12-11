@@ -84,11 +84,11 @@ example (M : BitStack.Machine) (c : BitStack.Configuration M.stacks)
     (SumQLSSat.Classical.stackRun M c fuel).steps = steps + out.length + 2 :=
   SumQLSSat.Classical.stackRun_success_steps M c fuel out steps h
 
-/-- Normalized repeated positive unit clauses from the second independent assessment. -/
+/-- Normalized repeated positive unit clauses. -/
 def repeatedUnits (m : Nat) : List Bool :=
   bitField 1 ++ (List.replicate m (bitField 1 ++ bitField 0 ++ bitField 0)).flatten
 
-/-- The assessment's two-step program emits a zero-width workspace and no preparation gates. -/
+/-- A two-step program that emits a zero-width workspace and no preparation gates. -/
 def emptyReply : BitStack.Machine := ⟨0, #[.emit false 1, .halt]⟩
 
 /-- Every repeated-unit input to a valid compiler gets the same trace-wise total bound. -/

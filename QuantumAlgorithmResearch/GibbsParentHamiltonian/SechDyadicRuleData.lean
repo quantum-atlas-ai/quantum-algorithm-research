@@ -12,7 +12,7 @@ set_option backward.isDefEq.respectTransparency false
 /-!
 # Rational atoms of the three finite sech-time rules
 
-These are the named cases of `experiments/certified_barycentric_rule.json`.
+These are the named cases of the certified barycentric rule data.
 Each positive cell supplies its dyadic centroid node `t` and one-sided
 mass `wflo`. The mass at zero is the stored tail weight. Physical time is
 `β * t` (the positive and negative signs receive the same mass). The

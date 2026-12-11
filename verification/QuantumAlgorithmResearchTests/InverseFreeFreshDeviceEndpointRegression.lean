@@ -22,7 +22,7 @@ open Qatlib.Concepts.AdaptiveCP.BranchTrace
 open Qatlib.Concepts.CopyEvolution.Discriminate
 
 /-!
-Independent literal expectations for `FD17`--`FD28` (`S4-OPEN-FRESH-DEVICE / G46`).
+Independent literal expectations for `FD17`--`FD28` of the `G46` endpoint.
 No canonical Contracts import or type alias.
 -/
 

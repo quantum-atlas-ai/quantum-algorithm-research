@@ -13,7 +13,7 @@ public import QuantumInfo.ForMathlib.MatrixNorm.TraceNorm
 
 # Exact-amplitude lower bound for forward-only amplification
 
-Companion to `questions/inverse-free-amplitude-amplification.md` and G31.
+Companion to G31 of the amplitude-amplification statement.
 -/
 
 open scoped BigOperators
