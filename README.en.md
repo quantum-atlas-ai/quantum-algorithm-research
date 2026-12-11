@@ -85,4 +85,4 @@ For a small, complete module closure, [Qatlib Lean Verification](https://lean-ls
 
 ## Maintenance
 
-This repository is a snapshot of one research line, frozen at the source commit recorded in `NOTICE`, which also lists every change made during the export. The research itself (question cards, research drafts, later increments) continues in the source repository; module paths and namespaces were renamed as described in `NOTICE`, so use that commit when comparing against the source.
+This repository began as a public snapshot of one research line, exported from the QuantumAtlas open-question research repository; the source commit and every change made during the export are recorded in `NOTICE`. The source repository has since removed the Lean sources and strict consumers of the units held here, and they are maintained in this repository: changes are proposed as pull requests to this repository and judged by its GitHub Actions, while question cards and research drafts stay in the source repository. Module paths and namespaces were renamed as described in `NOTICE`; use the source commit when comparing the snapshot with the source repository.
