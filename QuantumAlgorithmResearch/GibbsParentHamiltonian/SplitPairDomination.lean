@@ -33,7 +33,7 @@ open Qatlib.Concepts.QuantumGibbs.FormAlgebra
 **物理实例**：耦合两比特 `H = (g/2)(Z₁+Z₂) + J·Z₁Z₂`（本征值
 `![g+J, −J, −J, −g+J]`，Bohr 频率分裂 `δ± = g∓2J`）的完整单站点 Pauli
 分组装配每站恰为两对（k=2）⟹ **无条件 3/2 支配**——首个超过两个不同频率的
-物理族实例（数值对照 `experiments/res_splitpair_coupled.txt`：全 (β,g,J) 网格
+物理族实例（数值核对：全 (β,g,J) 网格
 0 违背，含 `J > g/2` 强耦合的负 `δ₂` 情形）。 -/
  /- 注：n=3 链（每站 k=4 对）的行条件失败但直接扫描 sup ≈ 1.006 ≪ 3/2
 （数值前沿）；一般 k 的解析化是下一轮目标。 -/
@@ -396,7 +396,7 @@ theorem coupled_X1_eq :
 按真实 Bohr 分量分组装配（X/Y 带分裂频率 `δ± = g∓2J`、Z 单分量 @0），
 在任意 `ρ`（取 `gibbsDiag (coupledLam g J) β` 即物理 Gibbs 态）下
 `E_g ≤ (3/2)·E₀` 无条件成立——每站恰 k=2 对（含 `J > g/2` 的负 δ₂ 情形），
-首个超过两个不同频率的物理族实例（数值对照 `experiments/res_splitpair_coupled.txt`）。 -/
+首个超过两个不同频率的物理族实例（数值核对）。 -/
 theorem coupledTwoQubit_domination (β g J : ℝ) (ρ O : Operator 4) :
     (∑ i, (Qatlib.Concepts.GibbsSource.FormAlgebra.wdampedForm (splitPairW β (g + 2 * J) (g - 2 * J)) β ρ
             (splitPairNu (g + 2 * J) (g - 2 * J)) (coupledSites i) O

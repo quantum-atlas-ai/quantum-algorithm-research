@@ -108,8 +108,8 @@ theorem siteGram_smul (ρ O : Operator D) (c1 c2 : ℂ) (K1 K2 : Operator D) :
 相消）下，只要 Pauli 旋转系数满足
 三个恒等式 (H1)(H2)(H2')，完整单站点 Pauli 站族的逐组件 α-耦合装配满足
 `E_g = E₀` **精确恒等**——对任意 `ρ`、任意 `δ`、任意 `β`，与 phaseKernel 值无关。
-(R71 `pauli2_identity` 对角轴情形的旋转基推广；数值对应
-`experiments/res_noncomm_parent_probe.txt` 的 IDENT 行：n=2,3,4 全 ε ~1e-17。) -/
+(R71 `pauli2_identity` 对角轴情形的旋转基推广；数值核对的
+IDENT 行：n=2,3,4 全 ε ~1e-17。) -/
 theorem site_identity (β δ : ℝ) (S : ℝ → ℝ → ℝ)
     (pc : Fin 3 → ℂ) (pd : Fin 3 → ℝ) (M N Z : Operator D)
     (h1 : ∑ P, pc P * pc P = 0)

@@ -20,7 +20,7 @@ R78 分裂配对组定理（k=2，任意矩阵）的第一层推广组件：任�
 的站组（对角 Gibbs 态 `ρ = gibbsDiag λ β`）的孪生合并恒等式与单元 Gram
 坐标公式。完整支配定理的组装（逐坐标对 2×2 块 + sech 不等式）见后续节。
 
-数值基础：`experiments/res_general_diag_lambda_min.txt`（任意对角 λ 的
+数值基础：研究工作区的数值核对（任意对角 λ 的
 0 违背 + 块分解对照 2.1e−16）。 -/
 
 namespace QuantumAlgorithmResearch.GibbsParentHamiltonian

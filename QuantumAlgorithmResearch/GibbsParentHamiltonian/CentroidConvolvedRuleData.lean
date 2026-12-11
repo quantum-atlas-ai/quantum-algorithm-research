@@ -12,8 +12,8 @@ set_option backward.isDefEq.respectTransparency false
 /-!
 # Literal positive convolved centroid time rules
 
-The atoms and budgets below are exact rationals from
-`experiments/certified_centroid_convolved.json`. Times are dimensionless;
+The atoms and budgets below are exact rationals from the
+certified convolved-centroid rule data. Times are dimensionless;
 the physical time is `β * u`. The displayed atom weights form a probability
 law. In the physical operator each atom is a plain **DLL** time parent
 (which already includes the physical half mass), summed with the common

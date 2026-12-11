@@ -19,7 +19,7 @@ open Qatlib.Foundations.PureStateMath.Reflection
 /-!
 # Unified `G46` Endpoint for Fresh Reflection Device Finite-Query Discrimination
 
-This module packages the complete formal closure of `S4-OPEN-FRESH-DEVICE / G46`:
+This module packages the complete formal closure of the `G46` endpoint:
 
 1. **Optimal Terminal Variational / Half-Trace Distance & General CP Upper Bounds**:
    - In dimension `3 + n` (nonzero active `ran(P)` and dormant `ker(P)` coordinates) for any
@@ -252,7 +252,7 @@ theorem parallelBinary_tv
 
 /-! ## 2. Unified `G46` Master Endpoint Theorem -/
 
-/-- **Master `G46` Endpoint (`S4-OPEN-FRESH-DEVICE`)**:
+/-- **Master `G46` Endpoint**:
 Simultaneously certifies for every data dimension `3 + n` (with active-plus-dormant coordinates)
 and dimension `2` (`P = I`), every known unitary `K_dim ∈ unitaryGroup (Fin (3 + n)) ℂ` and
 `K_2 ∈ unitaryGroup (Fin 2) ℂ`, every hypothesis pair `(theta, phi)` with

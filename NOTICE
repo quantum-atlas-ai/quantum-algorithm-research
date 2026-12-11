@@ -294,3 +294,16 @@ module-path and namespace rename, byte for byte.
 After this batch the transitive Qatlib import closure of this repository has
 1357 modules (1275 before it). The pinned revision of the public library did
 not change.
+
+Cleanup of the first snapshots (2026-12-11):
+- Four comments of InverseFreeAmplitudeEstimation and of its fresh-device
+  regression no longer carry an internal research-tracking identifier.
+- One module doc comment of InverseFreeAmplitudeAmplification names the
+  statement instead of the path of an internal document.
+- Eight comments of GibbsParentHamiltonian speak of numerical checks of the
+  research workspace instead of naming files of that workspace.
+- docs/formalization.md no longer names the namespace of the source
+  repository.
+- Two doc comments of one SumQLS regression no longer refer to an internal
+  review round.
+No proof was changed.

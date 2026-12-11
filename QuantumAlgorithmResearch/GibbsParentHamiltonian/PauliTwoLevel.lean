@@ -44,7 +44,7 @@ theorem pauli2_identity {β δ : ℝ} {ρ O : Operator 2} (W : ℝ → ℝ → �
   rw [Qatlib.Concepts.GibbsSource.CkgBounds.pairFamily_cancel W, Qatlib.Concepts.GibbsSource.CkgBounds.singleFamily_eq W]
 
 /-- **R3 首个正例（常数 1）**：d=2 完整 Pauli 实例上 `E_g ≤ 1·E_0`（实为恒等）。
-数值对应：`experiments/res_pauli2_identity.txt`（α\* ≡ 1.000000，30 例随机/对角 H×β）。 -/
+数值对应：研究工作区的数值核对（α\* ≡ 1.000000，30 例随机/对角 H×β）。 -/
 theorem pauli2_domination {β δ : ℝ} {ρ O : Operator 2} (W : ℝ → ℝ → ℝ) :
     ((Qatlib.Concepts.GibbsSource.FormAlgebra.wdampedForm (fun a b => W (![δ, -δ] a) (![δ, -δ] b)) β ρ ![δ, -δ] ![pauli2M, pauli2N] O
         + Qatlib.Concepts.GibbsSource.FormAlgebra.wdampedForm (fun a b => W (![δ, -δ] a) (![δ, -δ] b)) β ρ ![δ, -δ]

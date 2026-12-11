@@ -17,7 +17,7 @@ open Qatlib.Concepts.CopyEvolution.Discriminate
 # General Finite-Dimensional Reflection-Square Generators ($H^2 = P$) and Operational Trace-Norm Supremum
 
 This module closes the remaining generality and operational trace-norm gaps for
-`S4-OPEN-FRESH-DEVICE / G46`:
+the `G46` endpoint:
 
 1. **General Finite-Dimensional Reflection-Square Generator $H$ on `Fin d` (`Hᴴ = H`, `H * H = P`)**:
    Defines `IsReflectionSquareGenerator H P`, the Euler-formula unitary response

@@ -665,7 +665,7 @@ theorem ckgQubitDampedGap_attained (β g : ℝ) :
 /-- **R71 可达性主定理**：单比特完整单站点 Pauli proposals（DLL/CKG 分组
 装配：X ↦ (M,N)、Y ↦ (iM,−iN)、Z ↦ (Z)，组间无交叉）在 CKG 源权重下
 `E_g ≤ 1·E₀`（`pauli2_domination` 的权重实例化，恒等）——远强于 3/2。
-经核验的无约束三频负方向（`experiments/res_reachability.txt` ①）属于
+经核验的无约束三频负方向（数值核对记录 ①）属于
 全交叉分量口径，不在本分组口径内；数值确认本口径恒等（②）。 -/
 theorem ckgPauli2Full_domination (β δ : ℝ) (ρ O : Operator 2) :
     ((Qatlib.Concepts.GibbsSource.FormAlgebra.wdampedForm (w := fun a b => Qatlib.Concepts.GibbsSource.CkgBounds.ckgSourceWeight β (![δ, -δ] a) (![δ, -δ] b))
